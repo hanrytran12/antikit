@@ -1,109 +1,165 @@
 {
-  "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-02",
-  "status": "PROPOSED_PENDING_GATE_A",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-03",
+  "status": "GATE_A_APPROVED",
+  "repositoryLicense": "Apache-2.0",
+  "gateADecisions": {
+    "A1_repositoryLicense": "Apache-2.0 for original AntiKit artifacts; upstream component licenses preserved without relicensing",
+    "A2_vercelHold": "Option A conservative hold (LICENSE_BLOCKED for redistribution due to missing root LICENSE text; not conclusive proof of non-licensing; re-evaluate periodically)",
+    "A3_v1Consolidations": {
+      "approved": [
+        "content-script->browser-extension-development",
+        "dom-observation->browser-extension-development",
+        "browser-messaging->browser-extension-development"
+      ],
+      "rejected": [
+        "architecture-decision->technical-documentation",
+        "structured-output->llm-integration"
+      ]
+    },
+    "A4_catalogConsolidations": {
+      "approved": [
+        "browser-service-worker->browser-extension-development",
+        "visual-design->ui-design",
+        "owasp-security->secure-coding",
+        "regression-testing->testing-strategy"
+      ],
+      "rejected": [
+        "responsive-design->ui-design",
+        "dashboard-design->ui-design",
+        "embedding-retrieval->rag-engineering",
+        "deployment-strategy->ci-cd"
+      ],
+      "canonicalSharedOwnership": [
+        "security-review (owned by security, referenced by security and core)"
+      ]
+    },
+    "A5_phase3Trio": [
+      "project-ideation",
+      "fastapi",
+      "code-review"
+    ],
+    "A6_localGit": "Initialized locally on main with zero remotes"
+  },
   "summary": {
     "totalBundles": 12,
     "totalProposedSkills": 120,
     "strategyCounts": {
-      "ADAPT": 39,
-      "AUTHOR": 68,
-      "MERGE": 13
+      "ADAPT": 44,
+      "AUTHOR": 69,
+      "MERGE": 7
     },
     "priorityCounts": {
-      "V1_P0": 23,
-      "V1_P1": 2,
-      "V1_CONSOLIDATED": 5,
+      "V1_P0": 24,
+      "V1_P1": 3,
       "V2_BACKLOG": 49,
-      "V3_BACKLOG": 41
+      "V3_BACKLOG": 41,
+      "V1_CONSOLIDATED": 3
     },
     "typeCounts": {
       "PROCESS": 22,
       "EVALUATION": 12,
       "KNOWLEDGE": 86
     },
-    "proposedDistinctSkillsAfterMerges": 107,
-    "proposedV1DistinctSkills": 25,
-    "proposedV1ConsolidatedSkills": 5
+    "approvedDistinctSkills": 113,
+    "approvedV1DistinctSkills": 27,
+    "approvedV1ConsolidatedSkills": 3
   },
   "bundles": [
     {
       "id": "core",
       "number": "01",
       "name": "Core Engineering",
-      "skillCount": 12
+      "skillCount": 12,
+      "bundleMemberCount": 13
     },
     {
       "id": "frontend",
       "number": "02",
       "name": "Frontend Engineering",
-      "skillCount": 10
+      "skillCount": 10,
+      "bundleMemberCount": 10
     },
     {
       "id": "backend",
       "number": "03",
       "name": "Backend Engineering",
-      "skillCount": 13
+      "skillCount": 13,
+      "bundleMemberCount": 13
     },
     {
       "id": "ai-engineering",
       "number": "04",
       "name": "AI Engineering",
-      "skillCount": 15
+      "skillCount": 15,
+      "bundleMemberCount": 15
     },
     {
       "id": "database",
       "number": "05",
       "name": "Database Engineering",
-      "skillCount": 10
+      "skillCount": 10,
+      "bundleMemberCount": 10
     },
     {
       "id": "ui-ux",
       "number": "06",
       "name": "UI/UX Design",
-      "skillCount": 8
+      "skillCount": 8,
+      "bundleMemberCount": 8
     },
     {
       "id": "devops",
       "number": "07",
       "name": "DevOps and Infrastructure",
-      "skillCount": 10
+      "skillCount": 10,
+      "bundleMemberCount": 10
     },
     {
       "id": "security",
       "number": "08",
       "name": "Security Engineering",
-      "skillCount": 8
+      "skillCount": 8,
+      "bundleMemberCount": 8
     },
     {
       "id": "browser-extension",
       "number": "09",
       "name": "Browser Extension and Automation",
-      "skillCount": 8
+      "skillCount": 8,
+      "bundleMemberCount": 8
     },
     {
       "id": "mobile-desktop",
       "number": "10",
       "name": "Mobile and Desktop Engineering",
-      "skillCount": 8
+      "skillCount": 8,
+      "bundleMemberCount": 8
     },
     {
       "id": "testing",
       "number": "11",
       "name": "Testing and Quality Engineering",
-      "skillCount": 9
+      "skillCount": 9,
+      "bundleMemberCount": 9
     },
     {
       "id": "architecture",
       "number": "12",
       "name": "Software Architecture",
-      "skillCount": 9
+      "skillCount": 9,
+      "bundleMemberCount": 9
     }
   ],
   "skills": [
     {
       "id": "project-ideation",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/project-ideation/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
       "purpose": "Guide idea discovery, requirement clarification, technical feasibility, POC planning, alternatives, MVP scoping, risk analysis, decision tracking, human approval, and non-implementing handoff.",
@@ -141,6 +197,11 @@
     {
       "id": "requirement-analysis",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/requirement-analysis/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
       "purpose": "Transform validated ideas or requests into unambiguous functional/non-functional requirements, capability maps, testable acceptance criteria, boundaries, and out-of-scope lists.",
@@ -174,6 +235,11 @@
     {
       "id": "system-design",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/system-design/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
       "purpose": "Design pragmatic system architectures covering component boundaries, data flow, storage/API contracts, NFRs, failure modes, and simplicity-first trade-offs.",
@@ -185,7 +251,7 @@
         "official-architecture-principles"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No clean vendor-neutral general system-design skill found; Microsoft cloud-solution-architect is Azure-centric and BasedKit planning is Claude-hook coupled.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -208,6 +274,11 @@
     {
       "id": "implementation-planning",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/implementation-planning/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
       "purpose": "Break approved requirements into dependency-ordered, right-sized implementation plans with exact file scopes, interfaces, acceptance criteria, and verification checkpoints.",
@@ -243,6 +314,11 @@
     {
       "id": "technical-research",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/technical-research/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
       "purpose": "Conduct evidence-driven technical research comparing libraries, specs, APIs, security advisories, and trade-offs with source verification and honest unknown reporting.",
@@ -253,7 +329,7 @@
         "official-research-methodology"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "BasedKit research/SKILL.md (170 lines) is heavily coupled to .claude/.basedkit.json, bash gemini -y invocations, docs-seeker, and arbitrary 5-call caps.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -274,6 +350,11 @@
     {
       "id": "code-review",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/code-review/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "EVALUATION",
       "purpose": "Perform multi-axis code review (correctness, readability, architecture, security, performance) with severity classification, structural remedies, and evidence-backed findings.",
@@ -310,6 +391,11 @@
     {
       "id": "systematic-debugging",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/systematic-debugging/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
       "purpose": "Diagnose bugs, test failures, and regressions using root-cause investigation, pattern comparison, minimal hypothesis testing, failing reproduction tests, and 3-fix architectural escalation.",
@@ -345,6 +431,11 @@
     {
       "id": "refactoring",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/refactoring/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
       "purpose": "Simplify and restructure existing code for readability and maintainability while strictly preserving observable behavior, project conventions, and bounded diff scope.",
@@ -378,6 +469,11 @@
     {
       "id": "testing-strategy",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/testing-strategy/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
       "purpose": "Select appropriate test levels (unit, integration, contract, E2E, regression), define risk-based coverage criteria, and design deterministic verification plans.",
@@ -389,7 +485,7 @@
         "official-testing-methodology"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Existing MIT repos cover TDD execution but lack a framework-agnostic strategy skill choosing between test levels and regression gating.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -412,6 +508,11 @@
     {
       "id": "verification",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/verification/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "EVALUATION",
       "purpose": "Enforce fresh command execution and concrete evidence collection (exact paths, test names, exit codes, hashes) before any completion, fix, or pass claim.",
@@ -445,9 +546,14 @@
     {
       "id": "technical-documentation",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/technical-documentation/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
-      "purpose": "Author and maintain accurate READMEs, API docs, changelogs, ADRs, and inline intent comments while detecting documentation drift against source history.",
+      "purpose": "Author and maintain accurate READMEs, API docs, changelogs, runbooks, and inline intent comments while detecting documentation drift against source history.",
       "candidateSourceRepositories": [
         "addyosmani/agent-skills",
         "anthropics/skills (doc-coauthoring LICENSE_BLOCKED)"
@@ -458,14 +564,14 @@
       "sourceRevision": "addyosmani/agent-skills@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "applicableLicense": "MIT",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Very strong (320 lines): covers ADRs, prose preservation checks, git-based staleness verification, and convention matching. Anthropic doc-coauthoring lacks LICENSE.txt (LICENSE_BLOCKED).",
-      "platformSpecificAssumptions": "Mentions CLAUDE.md and TypeScript-first examples.",
+      "qualityAssessment": "Very strong (320 lines): covers prose preservation checks, git-based staleness verification, API/README structure, and convention matching. Anthropic doc-coauthoring lacks LICENSE.txt (LICENSE_BLOCKED).",
+      "platformSpecificAssumptions": "Mentions CLAUDE.md and TypeScript-first examples; bundles ADRs alongside general documentation (split per Gate A Decision A3).",
       "harnessCompatibilityConcerns": "Respect Harness < 200-line human-doc policy and pure LF endings when active.",
       "recommendedStrategy": "ADAPT",
       "mergeTarget": null,
       "requiredModifications": [
         "Replace CLAUDE.md with AGENTS.md/project rules",
-        "Extract ADR template/lifecycle into references/adr-workflow.md (supporting proposed merge of architecture-decision)",
+        "Scope to technical documentation and drift detection; defer architecture trade-offs and ADRs to standalone architecture-decision (Gate A Decision A3)",
         "Add Antigravity negative triggers"
       ],
       "overlapWithOtherSkills": [
@@ -478,9 +584,14 @@
     {
       "id": "architecture-decision",
       "bundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/architecture-decision/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
-      "purpose": "Record, review, and supersede Architecture Decision Records (ADRs) capturing context, evaluated alternatives, decisions, and consequences.",
+      "purpose": "Conduct architecture trade-off analysis, compare options against explicit constraints, and author, review, and supersede Architecture Decision Records (ADRs).",
       "candidateSourceRepositories": [
         "addyosmani/agent-skills"
       ],
@@ -490,25 +601,32 @@
       "sourceRevision": "addyosmani/agent-skills@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "applicableLicense": "MIT",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Already cohesively covered inside addyosmani/agent-skills documentation-and-adrs (lines 23-101) with convention detection and lifecycle rules.",
-      "platformSpecificAssumptions": "Same minor CLAUDE.md reference as technical-documentation.",
-      "harnessCompatibilityConcerns": "Must follow repository ADR conventions without altering Harness governance docs.",
-      "recommendedStrategy": "MERGE",
-      "mergeTarget": "technical-documentation",
+      "qualityAssessment": "Strong ADR convention detection and lifecycle rules inside addyosmani/agent-skills documentation-and-adrs (lines 23-101, MIT); expanded independently per Gate A Decision A3 to cover architecture decision-making and trade-off analysis distinct from general documentation.",
+      "platformSpecificAssumptions": "Mentions CLAUDE.md and bundles ADRs inside general documentation-and-adrs.",
+      "harnessCompatibilityConcerns": "Must follow repository ADR conventions without altering Harness governance docs or committing ADRs without authorization.",
+      "recommendedStrategy": "ADAPT",
+      "mergeTarget": null,
       "requiredModifications": [
-        "Consolidate into technical-documentation (references/adr-workflow.md) to save Antigravity customization token budget and prevent trigger overlap; keep standalone only if Gate A prefers"
+        "Retain as independent V1 skill per Gate A Decision A3 (rejected merge into technical-documentation)",
+        "Expand with structured option-comparison trade-off matrix, reversibility/risk assessment, and ADR superseding workflow",
+        "Replace CLAUDE.md references and add Antigravity negative triggers excluding general README/API docs"
       ],
       "overlapWithOtherSkills": [
         "technical-documentation",
         "system-design"
       ],
-      "implementationPriority": "V1_CONSOLIDATED",
-      "researchEvidence": "Inspected addyosmani/agent-skills/skills/documentation-and-adrs/SKILL.md lines 23-101 (MIT).",
-      "remainingUncertainties": "Requires Gate A approval on merging architecture-decision into technical-documentation vs keeping standalone."
+      "implementationPriority": "V1_P1",
+      "researchEvidence": "Inspected addyosmani/agent-skills/skills/documentation-and-adrs/SKILL.md lines 23-101 (320 lines total, MIT); Gate A Decision A3 approved standalone V1 retention.",
+      "remainingUncertainties": "Antigravity runtime trigger boundary between architecture-decision, system-design, and technical-documentation requires Phase 3/4 behavioral verification."
     },
     {
       "id": "frontend-architecture",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/frontend-architecture/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Structure maintainable frontend codebases with clean component boundaries, data/presentation separation, routing, and modular UI composition.",
@@ -543,26 +661,31 @@
     {
       "id": "react",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/react/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Build and review idiomatic React 18/19 applications covering component composition, hook invariants, derived state, Suspense/transitions, and rendering performance.",
       "candidateSourceRepositories": [
         "official-react-docs",
-        "vercel-labs/agent-skills (LICENSE_BLOCKED hold)"
+        "vercel-labs/agent-skills (LICENSE_BLOCKED conservative hold)"
       ],
       "sourcePaths": [
         "https://react.dev/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Vercel react-best-practices & composition-patterns have strong rules but omit a root LICENSE file (conservative hold pending Gate A); authoring from official react.dev guarantees clean provenance.",
+      "qualityAssessment": "Vercel react-best-practices & composition-patterns declare MIT in README and 4 frontmatters but lack a root LICENSE file/copyright holder; under Gate A Decision A2 conservative hold (not conclusive proof individual components are unlicensed), AntiKit authors cleanly from official react.dev docs and periodically re-evaluates if Vercel clarifies licensing.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Respect project's existing React version (18 vs 19) and build tooling; never introduce Next.js or extra state libs unless requested.",
       "recommendedStrategy": "AUTHOR",
       "mergeTarget": null,
       "requiredModifications": [
-        "Author concise React 18/19 skill with references/composition.md and references/hooks-and-rendering.md from official react.dev documentation"
+        "Author research-driven React 18/19 skill with references/composition.md and references/hooks-and-rendering.md from official react.dev documentation"
       ],
       "overlapWithOtherSkills": [
         "nextjs",
@@ -571,44 +694,54 @@
         "frontend-performance"
       ],
       "implementationPriority": "V1_P0",
-      "researchEvidence": "Verified https://react.dev/ (HTTP 200); inspected vercel-labs/agent-skills (5a37a6329fba) and verified absence of root LICENSE file.",
-      "remainingUncertainties": "Gate A decision: keep AUTHOR from react.dev or authorize adapting vercel-labs/agent-skills based on README/frontmatter MIT declaration."
+      "researchEvidence": "Verified https://react.dev/ (HTTP 200); inspected vercel-labs/agent-skills (5a37a6329fba) and recorded Gate A Decision A2 conservative hold.",
+      "remainingUncertainties": "Reconsider vercel-labs/agent-skills periodically if upstream publishes complete license text; Antigravity runtime trigger accuracy and DeepSeek eval are NOT_RUN."
     },
     {
       "id": "nextjs",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/nextjs/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Implement Next.js App Router applications covering Server/Client Component boundaries, caching/revalidation, Server Actions security, routing, and streaming.",
       "candidateSourceRepositories": [
         "official-nextjs-docs",
-        "vercel-labs/agent-skills (LICENSE_BLOCKED hold)"
+        "vercel-labs/agent-skills (LICENSE_BLOCKED conservative hold)"
       ],
       "sourcePaths": [
         "https://nextjs.org/docs"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "BasedKit web-frameworks bundles Next/Astro/Turborepo coarsely; Vercel repo lacks root LICENSE file -> author cleanly from official Next.js docs.",
+      "qualityAssessment": "BasedKit web-frameworks bundles Next/Astro/Turborepo coarsely; Vercel repo is under Gate A Decision A2 conservative hold (missing root LICENSE text, not conclusive proof of non-licensing) -> author cleanly from official Next.js docs.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
       "recommendedStrategy": "AUTHOR",
       "mergeTarget": null,
       "requiredModifications": [
-        "Author focused App Router vs Pages Router guidance with RSC serialization and Server Action auth checklists"
+        "Author research-driven App Router vs Pages Router guidance with RSC serialization and Server Action auth checklists"
       ],
       "overlapWithOtherSkills": [
         "react",
         "frontend-performance"
       ],
       "implementationPriority": "V2_BACKLOG",
-      "researchEvidence": "Inspected basedkit/web-frameworks frontmatter and vercel-labs/agent-skills license gap.",
+      "researchEvidence": "Inspected basedkit/web-frameworks frontmatter and recorded vercel-labs/agent-skills licensing uncertainty (Gate A Decision A2).",
       "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "vue",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/vue/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Build and refactor Vue 3 applications using Composition API, <script setup lang='ts'>, reactive data flow, composables, and scoped boundaries.",
@@ -641,6 +774,11 @@
     {
       "id": "typescript",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/typescript/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Write type-safe strict TypeScript across frontend and backend projects using discriminated unions, narrowing, generics, ESM module resolution, and validated unknown boundaries.",
@@ -651,7 +789,7 @@
         "https://www.typescriptlang.org/docs/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive TypeScript language skill found across inspected repositories.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -673,6 +811,11 @@
     {
       "id": "state-management",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/state-management/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Select and structure client state (local, URL, server-cache, context, external stores) avoiding stale caches, redundant derived state, and unnecessary global stores.",
@@ -683,7 +826,7 @@
         "official-frontend-state-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Only brief selection tables exist inside broader frontend skills; dedicated framework-agnostic state design skill adds clear value in V2.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -705,6 +848,11 @@
     {
       "id": "frontend-performance",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/frontend-performance/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Measure and optimize Core Web Vitals (LCP, INP, CLS), request waterfalls, bundle size, and rendering bottlenecks using evidence-first profiling.",
@@ -741,6 +889,11 @@
     {
       "id": "responsive-design",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/responsive-design/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design mobile-first adaptive layouts using fluid grids, container queries, responsive typography, touch targets, and breakpoint verification.",
@@ -753,13 +906,15 @@
       "sourceRevision": "addyosmani/agent-skills@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "applicableLicense": "MIT",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Core responsive rules fit concisely as a reference inside ui-design/frontend-architecture without competing as a standalone trigger.",
-      "platformSpecificAssumptions": "Examples in frontend-ui-engineering assume React/Tailwind utility breakpoints and CSS custom properties; strip framework lock-in when merging into ui-design.",
+      "qualityAssessment": "Strong responsive breakpoint and adaptive layout fundamentals in addyosmani/frontend-ui-engineering (lines 259-274, MIT); retained as an independent skill per Gate A Decision A4 because responsive layout engineering activates independently from general UI visual design.",
+      "platformSpecificAssumptions": "Examples in frontend-ui-engineering assume React/Tailwind utility breakpoints and CSS custom properties; strip framework lock-in when adapting into a framework-agnostic skill.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
-      "recommendedStrategy": "MERGE",
-      "mergeTarget": "ui-design",
+      "recommendedStrategy": "ADAPT",
+      "mergeTarget": null,
       "requiredModifications": [
-        "Merge into ui-design as references/responsive-layouts.md to avoid activation collision and preserve Antigravity token budget"
+        "Retain as independent V2 skill per Gate A Decision A4 (rejected merge into ui-design)",
+        "Expand with container queries, fluid clamp() typography, touch-target minimums, and viewport verification checklists",
+        "Strip React/Tailwind lock-in; preserve MIT notice"
       ],
       "overlapWithOtherSkills": [
         "ui-design",
@@ -767,12 +922,17 @@
         "web-accessibility"
       ],
       "implementationPriority": "V2_BACKLOG",
-      "researchEvidence": "Inspected addyosmani/frontend-ui-engineering/SKILL.md lines 259-274 (346 lines total, MIT).",
-      "remainingUncertainties": "Requires Gate A confirmation on merging responsive-design into ui-design."
+      "researchEvidence": "Inspected addyosmani/frontend-ui-engineering/SKILL.md lines 259-274 (346 lines total, MIT); Gate A Decision A4 retained as independent skill.",
+      "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "web-accessibility",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/web-accessibility/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Audit and remediate web interfaces for WCAG 2.2 AA conformance across automated checks, keyboard navigation, focus management, contrast, and screen reader semantics.",
@@ -806,6 +966,11 @@
     {
       "id": "frontend-testing",
       "bundle": "frontend",
+      "bundles": [
+        "frontend"
+      ],
+      "canonicalPath": "skills/frontend/frontend-testing/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Write resilient UI component and client-state tests using user-centric queries, accessible roles, network stubbing, and zero implementation-detail coupling.",
@@ -816,7 +981,7 @@
         "official-testing-library-docs"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "awesome-copilot/javascript-typescript-jest (44 lines) is brief and Jest-only; broader framework-neutral UI testing skill should be authored.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -838,6 +1003,11 @@
     {
       "id": "backend-architecture",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/backend-architecture/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Structure backend services with clean transport/domain/persistence separation, configuration validation, error boundaries, graceful shutdown, and operational health checks.",
@@ -848,7 +1018,7 @@
         "official-backend-architecture-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "BasedKit backend-development (95 lines) bundles 10+ domains shallowly with unverified statistics ('98% SQL injection reduction', '83% migrations fail').",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -870,6 +1040,11 @@
     {
       "id": "aspnet-core",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/aspnet-core/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Build, review, and refactor modern ASP.NET Core (.NET 8-10) Minimal APIs, controllers, middleware, DI, EF Core, Identity, ProblemDetails, and integration tests.",
@@ -905,6 +1080,11 @@
     {
       "id": "fastapi",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/fastapi/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Build and review production FastAPI services with Pydantic v2 schemas, async/sync concurrency safety, Depends() DI, lifespan management, structured errors, and TestClient/httpx tests.",
@@ -915,7 +1095,7 @@
         "https://fastapi.tiangolo.com/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone high-quality permissive FastAPI skill found across all 17 inspected repositories; authoring from official FastAPI + Pydantic v2 docs avoids stale v1/Starlette pitfalls.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -937,6 +1117,11 @@
     {
       "id": "nestjs",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/nestjs/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Build modular NestJS services using DI providers, DTO validation pipes, guards/interceptors, exception filters, lifecycle hooks, and module testing.",
@@ -947,7 +1132,7 @@
         "https://docs.nestjs.com/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive NestJS skill found in inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -969,6 +1154,11 @@
     {
       "id": "spring-boot",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/spring-boot/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Develop and review Spring Boot 3/4 services covering controllers, Bean Validation, ProblemDetail errors, Spring Data JPA/JDBC, RestClient, configuration properties, and testing.",
@@ -1002,6 +1192,11 @@
     {
       "id": "rest-api-design",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/rest-api-design/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design consistent, backward-compatible HTTP/REST APIs covering resource modeling, status codes, error envelopes, boundary validation, pagination, atomic idempotency keys, and evolution.",
@@ -1038,6 +1233,11 @@
     {
       "id": "graphql",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/graphql/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Design and secure GraphQL schemas covering Relay pagination, DataLoader N+1 prevention, query depth/complexity limits, error union modeling, and authorization.",
@@ -1048,7 +1248,7 @@
         "https://graphql.org/learn/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive GraphQL skill found in inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1069,6 +1269,11 @@
     {
       "id": "grpc",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/grpc/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Author and review Protobuf/gRPC service contracts covering binary/JSON wire compatibility, field reservations, deadlines, cancellation, idempotent retries, and rollout order.",
@@ -1102,6 +1307,11 @@
     {
       "id": "authentication-authorization",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/authentication-authorization/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design and verify authentication and authorization flows covering OAuth 2.1/OIDC, secure session cookies vs JWT trade-offs, Argon2id password hashing, MFA, and RBAC/ABAC/resource ownership checks.",
@@ -1113,7 +1323,7 @@
         "https://owasp.org/www-project-top-ten/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "BasedKit better-auth is tied to one JS library; dedicated vendor-neutral authn/authz skill is critical for V1 backend apps (Scenario A).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1135,6 +1345,11 @@
     {
       "id": "realtime-communication",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/realtime-communication/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Choose and implement WebSockets, Server-Sent Events (SSE), or webhooks with authenticated handshakes, heartbeats, backpressure, reconnection, and multi-instance fan-out.",
@@ -1145,7 +1360,7 @@
         "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive realtime communication skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1166,6 +1381,11 @@
     {
       "id": "background-jobs",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/background-jobs/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design reliable asynchronous workers covering idempotency, retry backoff with jitter, dead-letter handling, concurrency limits, timeouts, and graceful shutdown.",
@@ -1176,7 +1396,7 @@
         "official-worker-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive background-jobs skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1197,6 +1417,11 @@
     {
       "id": "message-queue",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/message-queue/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design brokered messaging topologies (queues vs topics/streams), partitioning/ordering guarantees, delivery semantics, schema compatibility, and consumer lag monitoring.",
@@ -1207,7 +1432,7 @@
         "official-messaging-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "Only high-level tables exist inside cloud-solution-architect; dedicated broker-neutral messaging skill belongs in V3.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1228,6 +1453,11 @@
     {
       "id": "backend-performance",
       "bundle": "backend",
+      "bundles": [
+        "backend"
+      ],
+      "canonicalPath": "skills/backend/backend-performance/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Profile and optimize backend throughput and tail latency across connection pooling, N+1 queries, caching strategies, async I/O, payload sizing, and backpressure.",
@@ -1261,6 +1491,11 @@
     {
       "id": "ai-system-design",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/ai-system-design/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Decide when AI is warranted vs deterministic code, define latency/cost/quality budgets, fallback paths, human oversight, and evaluation-first architecture.",
@@ -1271,7 +1506,7 @@
         "official-ai-system-design"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No vendor-neutral AI system design skill found across inspected repos; crucial guardrail against forcing AI/RAG/agents unnecessarily (Scenario A vs C).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1293,9 +1528,14 @@
     {
       "id": "llm-integration",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/llm-integration/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
-      "purpose": "Integrate LLM APIs cleanly and model-agnostically with provider boundaries, timeouts, bounded retries, streaming, token/cost tracking, structured outputs, and error handling.",
+      "purpose": "Integrate LLM APIs cleanly and model-agnostically with provider boundaries, timeouts, bounded retries, streaming, token/cost tracking, and resilient error handling.",
       "candidateSourceRepositories": [
         "anthropics/skills (claude-api is provider-locked)"
       ],
@@ -1303,15 +1543,16 @@
         "official-llm-api-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Anthropic's claude-api is strictly Anthropic SDK specific; AntiKit requires a strictly model-agnostic integration skill (Section 4).",
+      "qualityAssessment": "Anthropic's claude-api is strictly Anthropic SDK specific; AntiKit requires a strictly model-agnostic integration skill (Section 4) composing cleanly with standalone structured-output (Gate A Decision A3).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Never hardcode DeepSeek, OpenAI, Anthropic, or Gemini model IDs as mandatory defaults; keep provider adapters isolated.",
       "recommendedStrategy": "AUTHOR",
       "mergeTarget": null,
       "requiredModifications": [
-        "Author model-agnostic LLM integration skill + references/structured-outputs.md (absorbing structured-output if Gate A approves) + references/resilience-and-streaming.md"
+        "Author research-driven model-agnostic LLM integration skill + references/resilience-and-streaming.md",
+        "Defer schema design, constrained decoding, and output validation/repair to standalone structured-output (Gate A Decision A3)"
       ],
       "overlapWithOtherSkills": [
         "structured-output",
@@ -1325,6 +1566,11 @@
     {
       "id": "prompt-engineering",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/prompt-engineering/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design maintainable application prompts with role separation, explicit output contracts, untrusted-input delimiters, few-shot calibration, and versioned regression tests.",
@@ -1335,7 +1581,7 @@
         "official-prompt-engineering-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "awesome-copilot/prompt-optimizer explicitly targets chat-UI prompts ('NOT the API'); production engineering needs programmatic prompt design.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1357,6 +1603,11 @@
     {
       "id": "context-engineering",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/context-engineering/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Curate, budget, order, and compact model/agent context windows across rules, specs, retrieved snippets, tool outputs, trust boundaries, and session handoffs.",
@@ -1391,9 +1642,14 @@
     {
       "id": "structured-output",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/structured-output/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
-      "purpose": "Enforce reliable typed JSON/schema outputs from LLMs using constrained decoding, Pydantic/Zod validation at boundaries, retry/repair loops, and refusal/null handling.",
+      "purpose": "Design and enforce typed structured LLM outputs covering schema design, structured generation, constrained decoding where supported, output parsing, schema and semantic validation, malformed output handling, retry strategies, and schema evolution across LLM apps, RAG, agents, extraction pipelines, and tool calling.",
       "candidateSourceRepositories": [
         "official-json-schema-pydantic-zod-docs"
       ],
@@ -1401,27 +1657,33 @@
         "official-structured-output-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Highly focused capability tightly coupled to llm-integration; consolidating as a progressive reference reduces trigger collision while preserving 100% coverage.",
+      "qualityAssessment": "Retained as an independent V1 AI Engineering skill per Gate A Decision A3 because structured generation, semantic validation, repair loops, and schema evolution are independently reusable across LLM apps, RAG, agents, extraction pipelines, and tool-calling systems.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
-      "recommendedStrategy": "MERGE",
-      "mergeTarget": "llm-integration",
+      "recommendedStrategy": "AUTHOR",
+      "mergeTarget": null,
       "requiredModifications": [
-        "PROPOSED merge into llm-integration as references/structured-outputs.md (keep standalone in V1 only if Gate A prefers)"
+        "Author research-driven standalone V1 skill from JSON Schema Draft 2020-12, Pydantic v2, and Zod official docs (rejected merge into llm-integration per Gate A Decision A3)",
+        "Cover schema design, constrained decoding capability detection, parsing, schema+semantic validation, malformed output retry/repair, and schema evolution"
       ],
       "overlapWithOtherSkills": [
         "llm-integration",
         "prompt-engineering"
       ],
-      "implementationPriority": "V1_CONSOLIDATED",
-      "researchEvidence": "Surveyed all 17 inspected repos; no standalone permissive skill exists; tightly coupled to API call & validation boundary.",
-      "remainingUncertainties": "Requires Gate A approval on consolidating structured-output into llm-integration vs keeping standalone in V1."
+      "implementationPriority": "V1_P0",
+      "researchEvidence": "Surveyed all 17 inspected repos (confirmed gap); Gate A Decision A3 approved standalone V1 retention.",
+      "remainingUncertainties": "Antigravity runtime trigger boundary between structured-output and llm-integration requires Phase 4/5 behavioral evaluation."
     },
     {
       "id": "rag-engineering",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/rag-engineering/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Build and debug Retrieval-Augmented Generation pipelines covering document ingestion, chunking, hybrid lexical+dense retrieval, reranking, citation grounding, and tenant isolation.",
@@ -1433,15 +1695,16 @@
         "official-rag-engineering-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Existing OSS skills are tied to Pinecone or model training; vendor-neutral RAG engineering skill should be authored.",
+      "qualityAssessment": "Existing OSS skills are tied to Pinecone or model training; vendor-neutral RAG engineering skill should be authored and compose cleanly with standalone embedding-retrieval (Gate A Decision A4).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
       "recommendedStrategy": "AUTHOR",
       "mergeTarget": null,
       "requiredModifications": [
-        "Author vendor-neutral RAG skill incorporating retrieval evaluation (Recall@k, faithfulness) and tenant-isolation security (OWASP LLM08)"
+        "Author vendor-neutral RAG skill incorporating retrieval evaluation (Recall@k, faithfulness) and tenant-isolation security (OWASP LLM08)",
+        "Compose cleanly with standalone embedding-retrieval rather than absorbing it"
       ],
       "overlapWithOtherSkills": [
         "embedding-retrieval",
@@ -1455,9 +1718,14 @@
     {
       "id": "embedding-retrieval",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/embedding-retrieval/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
-      "purpose": "Select embedding models, similarity metrics, hybrid BM25+vector fusion, cross-encoder reranking, and optional bi-encoder/cross-encoder fine-tuning.",
+      "purpose": "Select embedding models, similarity metrics, hybrid BM25+vector fusion, cross-encoder reranking, retrieval evaluation, and optional bi-encoder/cross-encoder fine-tuning.",
       "candidateSourceRepositories": [
         "huggingface/skills"
       ],
@@ -1467,25 +1735,32 @@
       "sourceRevision": "huggingface/skills@b76dfd959d2b2efdd4ccd385df702a962b659cf2",
       "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "train-sentence-transformers (109 lines, Apache-2.0) is an excellent training router, while day-to-day retrieval design overlaps directly with rag-engineering.",
-      "platformSpecificAssumptions": "Requires Python sentence-transformers[train]>=5.0, GPU or Hugging Face Jobs, hf auth login with write HF_TOKEN, automatic public model.push_to_hub(...) publishing, and monitor-scraped VERDICT: stdout lines; strip HF Hub publishing and mandatory upfront reading when distilling optional fine-tuning guidance into rag-engineering.",
+      "qualityAssessment": "train-sentence-transformers (109 lines, Apache-2.0) provides strong embedding/reranker training guidance; retained as an independent skill per Gate A Decision A4 because semantic search, deduplication, clustering, and reranking extend beyond RAG pipelines.",
+      "platformSpecificAssumptions": "Requires Python sentence-transformers[train]>=5.0, GPU or Hugging Face Jobs, hf auth login with write HF_TOKEN, automatic public model.push_to_hub(...) publishing, and monitor-scraped VERDICT: stdout lines; strip auto Hub publishing and mandatory upfront reading during adaptation.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
-      "recommendedStrategy": "MERGE",
-      "mergeTarget": "rag-engineering",
+      "recommendedStrategy": "ADAPT",
+      "mergeTarget": null,
       "requiredModifications": [
-        "Consolidate into rag-engineering as references/embeddings-and-retrieval.md (citing Apache-2.0 HF fine-tuning patterns only when custom training is needed, without auto Hub publishing)"
+        "Retain as independent V2 skill per Gate A Decision A4 (rejected merge into rag-engineering)",
+        "Broaden beyond fine-tuning to cover embedding selection, similarity metrics, hybrid fusion, and cross-encoder reranking, moving HF training patterns to on-demand references/fine-tuning.md",
+        "Strip auto push_to_hub and mandatory upfront reading; preserve Apache-2.0 notices"
       ],
       "overlapWithOtherSkills": [
         "rag-engineering",
         "vector-database"
       ],
       "implementationPriority": "V2_BACKLOG",
-      "researchEvidence": "Inspected huggingface/skills/skills/train-sentence-transformers/SKILL.md in full (109 lines, Apache-2.0).",
+      "researchEvidence": "Inspected huggingface/skills/skills/train-sentence-transformers/SKILL.md in full (109 lines, Apache-2.0); Gate A Decision A4 retained as independent skill.",
       "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "agent-development",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/agent-development/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Build application-level AI agents with clear tool schemas, bounded step/token loops, state checkpoints, untrusted-tool-output isolation, and human confirmation for destructive tools.",
@@ -1497,7 +1772,7 @@
         "official-agent-architecture-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Existing skills are SDK-locked (Google ADK, Microsoft Agent Framework, Cloudflare Agents SDK); AntiKit requires framework-neutral engineering patterns.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1520,6 +1795,11 @@
     {
       "id": "multi-agent-systems",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/multi-agent-systems/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design multi-agent architectures only when justified, covering delegation contracts, fresh-context isolation, parallel fan-out/fan-in error handling, and cost ceilings.",
@@ -1530,7 +1810,7 @@
         "official-multi-agent-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No clean framework-neutral multi-agent engineering skill found; must warn against premature multi-agent complexity.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1551,6 +1831,11 @@
     {
       "id": "agent-harness-engineering",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/agent-harness-engineering/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design deterministic verification harnesses, quality gates, bounded retries, snapshot binding, crash recovery, and audit logging for autonomous coding/task agents.",
@@ -1561,7 +1846,7 @@
         "official-harness-engineering-principles"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Conceptual engineering discipline distinct from Antigravity Harness runtime implementation.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1583,6 +1868,11 @@
     {
       "id": "mcp-development",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/mcp-development/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Design, implement, and evaluate Model Context Protocol (MCP) servers in TypeScript (SDK v2) and Python (FastMCP) covering tool schemas, annotations, transports, and security.",
@@ -1617,6 +1907,11 @@
     {
       "id": "llm-evaluation",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/llm-evaluation/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Design and execute reproducible evaluations for LLM applications and prompts using golden datasets, deterministic assertions, calibrated judge rubrics, and baseline-vs-experiment deltas.",
@@ -1628,7 +1923,7 @@
         "https://agentskills.io/skill-creation/evaluating-skills.md"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "awesome-copilot/eval-driven-dev (210 lines) was REJECTED after direct inspection because it hard-couples to pixie-qa, runs an auto-updating setup.sh, and starts a background web server.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1650,6 +1945,11 @@
     {
       "id": "ai-guardrails",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/ai-guardrails/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Harden AI applications against prompt injection, insecure output handling, excessive agency, data leakage, and runaway token consumption mapped to OWASP LLM Top 10 (2025) and OWASP ASI 2026.",
@@ -1686,6 +1986,11 @@
     {
       "id": "local-llm",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/local-llm/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Select, size, serve, and evaluate local/self-hosted LLMs covering quantization trade-offs, VRAM budgets, OpenAI-compatible runtimes (Ollama/vLLM/llama.cpp), and latency constraints.",
@@ -1696,7 +2001,7 @@
         "official-local-llm-serving-docs"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "Hugging Face skills focus on SageMaker/Hub rather than general local serving.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1717,6 +2022,11 @@
     {
       "id": "multimodal-ai",
       "bundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/multimodal-ai/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design model-agnostic vision, audio, and document-understanding pipelines covering preprocessing, token/cost caps, privacy scrubbing, and grounded extraction validation.",
@@ -1727,7 +2037,7 @@
         "official-multimodal-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "BasedKit ai-multimodal hardcodes Gemini API/Python scripts; AntiKit requires model-agnostic guidance.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1748,6 +2058,11 @@
     {
       "id": "database-design",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/database-design/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Model relational and document schemas covering entities, keys, normalization vs intentional denormalization, constraints, multi-tenancy, and auditability.",
@@ -1758,7 +2073,7 @@
         "official-database-modeling-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "BasedKit databases bundles MongoDB + PostgreSQL + unverified Python scripts in one skill; dedicated engine-agnostic modeling process is cleaner.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1780,6 +2095,11 @@
     {
       "id": "postgresql",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/postgresql/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Design, optimize, and operate PostgreSQL databases covering indexing (B-tree/GIN/partial), JSONB, CTEs, EXPLAIN ANALYZE, connection pooling, vacuum, locking, and RLS.",
@@ -1816,6 +2136,11 @@
     {
       "id": "sql-server",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/sql-server/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Develop and optimize Microsoft SQL Server schemas and T-SQL queries covering clustered/nonclustered indexes, parameter sniffing, execution plans, and RCSI concurrency.",
@@ -1826,7 +2151,7 @@
         "https://learn.microsoft.com/en-us/sql/sql-server/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive SQL Server skill found across inspected repos (awesome-copilot only has narrow reconciliation skill).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1848,6 +2173,11 @@
     {
       "id": "mysql",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/mysql/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Design and tune MySQL/InnoDB schemas and queries covering primary-key clustering, gap/next-key locks, utf8mb4 collations, online DDL, and EXPLAIN analysis.",
@@ -1858,7 +2188,7 @@
         "https://dev.mysql.com/doc/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive MySQL skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1879,6 +2209,11 @@
     {
       "id": "mongodb",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/mongodb/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Model document schemas, ESR compound indexes, aggregation pipelines, schema validation, and multi-document transaction boundaries in MongoDB.",
@@ -1889,7 +2224,7 @@
         "https://www.mongodb.com/docs/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "BasedKit databases mixes Mongo+PG and unverified Python scripts; clean standalone MongoDB skill should be authored from official docs.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1910,6 +2245,11 @@
     {
       "id": "redis",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/redis/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Use Redis safely for caching, rate limiting, distributed locks, pub/sub, and queues covering TTL/eviction policies, cache stampedes, key design, and persistence trade-offs.",
@@ -1920,7 +2260,7 @@
         "https://redis.io/docs/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "awesome-copilot/upstash-redis is Upstash-specific; vendor-neutral Redis skill should be authored.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1941,6 +2281,11 @@
     {
       "id": "query-optimization",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/query-optimization/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Diagnose and resolve slow database queries using EXPLAIN/ANALYZE plans, index selectivity, N+1 elimination, keyset pagination, and measurable before/after latency verification.",
@@ -1951,7 +2296,7 @@
         "official-query-tuning-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Engine-agnostic evaluation rubric requiring actual execution plans rather than speculative index guesses.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -1972,6 +2317,11 @@
     {
       "id": "database-migration",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/database-migration/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Execute zero-downtime, reversible schema and data migrations using expand-and-contract phases, lock-timeout guards, batched backfills, and migration tests.",
@@ -1982,7 +2332,7 @@
         "official-migration-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive zero-downtime migration skill found (awesome-copilot focuses on Oracle-to-Postgres migration).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2004,6 +2354,11 @@
     {
       "id": "transaction-management",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/transaction-management/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Ensure data consistency with proper isolation levels, optimistic/pessimistic locking, deadlock avoidance, short transaction scopes, and idempotent write patterns.",
@@ -2014,7 +2369,7 @@
         "official-transaction-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive transaction-management skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2036,6 +2391,11 @@
     {
       "id": "vector-database",
       "bundle": "database",
+      "bundles": [
+        "database"
+      ],
+      "canonicalPath": "skills/database/vector-database/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Design and tune vector indexes (HNSW, IVFFlat, pgvector vs dedicated stores) covering recall/latency/memory trade-offs, metadata filtering, quantization, and tenant isolation.",
@@ -2046,7 +2406,7 @@
         "official-vector-indexing-docs"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "Existing OSS skills lock into Qdrant or Pinecone; vendor-neutral vector store engineering skill should be authored.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2068,9 +2428,14 @@
     {
       "id": "ui-design",
       "bundle": "ui-ux",
+      "bundles": [
+        "ui-ux"
+      ],
+      "canonicalPath": "skills/ui-ux/ui-design/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
-      "purpose": "Design purposeful, production-grade interfaces with clear visual hierarchy, interaction states, surface-mode restraint, anti-AI-generic rules, and responsive layouts.",
+      "purpose": "Design purposeful, production-grade interfaces with clear visual hierarchy, typography, interaction states, surface-mode restraint, and anti-AI-generic rules.",
       "candidateSourceRepositories": [
         "addyosmani/agent-skills",
         "pbakaus/impeccable",
@@ -2091,7 +2456,7 @@
       "mergeTarget": null,
       "requiredModifications": [
         "Extract pure UI design methodology (zero binary launcher or hooks)",
-        "Absorb visual-design, dashboard-design, and responsive-design as progressive references/",
+        "Absorb approved visual-design consolidation as references/visual-hierarchy-and-typography.md (responsive-design and dashboard-design remain independent per Gate A Decision A4)",
         "Preserve MIT and Apache-2.0 notices"
       ],
       "overlapWithOtherSkills": [
@@ -2107,6 +2472,11 @@
     {
       "id": "ux-research",
       "bundle": "ui-ux",
+      "bundles": [
+        "ui-ux"
+      ],
+      "canonicalPath": "skills/ui-ux/ux-research/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Synthesize user problems, jobs-to-be-done, usability findings, and task hypotheses while separating observed evidence from unvalidated product assumptions.",
@@ -2117,7 +2487,7 @@
         "official-ux-research"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No permissive UX research skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2139,6 +2509,11 @@
     {
       "id": "user-flow-design",
       "bundle": "ui-ux",
+      "bundles": [
+        "ui-ux"
+      ],
+      "canonicalPath": "skills/ui-ux/user-flow-design/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Map end-to-end user journeys covering entry points, happy paths, empty/loading/error/permission states, edge recoveries, and step minimization.",
@@ -2149,7 +2524,7 @@
         "official-user-flow-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive user-flow skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2171,6 +2546,11 @@
     {
       "id": "design-system",
       "bundle": "ui-ux",
+      "bundles": [
+        "ui-ux"
+      ],
+      "canonicalPath": "skills/ui-ux/design-system/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Architect reusable design tokens, spacing/type scales, accessible component primitives, theming/dark-mode contracts, and design-to-code governance.",
@@ -2181,7 +2561,7 @@
         "official-design-system-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Existing Figma skills in openai/skills are Figma-tool-specific; tool-agnostic token and primitive architecture should be authored.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2203,6 +2583,11 @@
     {
       "id": "visual-design",
       "bundle": "ui-ux",
+      "bundles": [
+        "ui-ux"
+      ],
+      "canonicalPath": null,
+      "originType": "UPSTREAM_CONSOLIDATED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Apply typography scale, color contrast, spacing rhythm, elevation restraint, and visual hierarchy to digital interfaces.",
@@ -2236,6 +2621,11 @@
     {
       "id": "wireframing",
       "bundle": "ui-ux",
+      "bundles": [
+        "ui-ux"
+      ],
+      "canonicalPath": "skills/ui-ux/wireframing/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Produce rapid low-fidelity text/ASCII/Mermaid wireframes validating layout priority, content hierarchy, and navigation before UI implementation.",
@@ -2246,7 +2636,7 @@
         "official-wireframing"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive wireframing skill found.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2267,6 +2657,11 @@
     {
       "id": "dashboard-design",
       "bundle": "ui-ux",
+      "bundles": [
+        "ui-ux"
+      ],
+      "canonicalPath": "skills/ui-ux/dashboard-design/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design operational dashboards and data-dense views covering KPI hierarchy, chart selection, filtering, empty/loading states, and scannability.",
@@ -2279,31 +2674,38 @@
       "sourceRevision": "pbakaus/impeccable@4832897cc8393c2000e5f0c6d92b85bb1cd7940a",
       "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Specialized Operate-mode subset of ui-design; best delivered as an on-demand reference rather than an always-competing skill.",
-      "platformSpecificAssumptions": "pbakaus/impeccable invokes a compiled binary (${CLAUDE_SKILL_DIR}/scripts/impeccable) and multi-provider hooks — extract Operate-mode visual principles only when merging into ui-design.",
+      "qualityAssessment": "Strong Operate-mode operational UI principles in pbakaus/impeccable (lines 37-41, Apache-2.0); retained as an independent skill per Gate A Decision A4 because analytics/admin dashboards have distinct information-density and visualization activation boundaries.",
+      "platformSpecificAssumptions": "pbakaus/impeccable invokes a compiled binary (${CLAUDE_SKILL_DIR}/scripts/impeccable) and multi-provider hooks — extract Operate-mode prose principles only and expand with data-visualization/filtering checklists.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
-      "recommendedStrategy": "MERGE",
-      "mergeTarget": "ui-design",
+      "recommendedStrategy": "ADAPT",
+      "mergeTarget": null,
       "requiredModifications": [
-        "Merge into ui-design as references/dashboard-and-data-views.md (prose only, zero binary/hooks)"
+        "Retain as independent V3 skill per Gate A Decision A4 (rejected merge into ui-design)",
+        "Extract Operate-mode prose principles only (zero binary/hooks) and add KPI/chart-selection, table density, and empty/loading/error state guidance",
+        "Preserve Apache-2.0 notice"
       ],
       "overlapWithOtherSkills": [
         "ui-design",
         "visual-design"
       ],
       "implementationPriority": "V3_BACKLOG",
-      "researchEvidence": "Inspected pbakaus/impeccable Operate mode guidance (lines 37-41 of 90-line SKILL.md, Apache-2.0).",
+      "researchEvidence": "Inspected pbakaus/impeccable Operate mode guidance (lines 37-41 of 90-line SKILL.md, Apache-2.0); Gate A Decision A4 retained as independent skill.",
       "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "ux-audit",
       "bundle": "ui-ux",
+      "bundles": [
+        "ui-ux"
+      ],
+      "canonicalPath": "skills/ui-ux/ux-audit/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Conduct heuristic UX audits identifying usability friction, missing states, broken navigation, copy ambiguity, and severity-ranked remediations.",
       "candidateSourceRepositories": [
         "microsoft/skills (frontend-design-review)",
-        "vercel-labs/agent-skills (LICENSE_BLOCKED hold)"
+        "vercel-labs/agent-skills (LICENSE_BLOCKED conservative hold)"
       ],
       "sourcePaths": [
         ".github/skills/frontend-design-review/SKILL.md"
@@ -2311,7 +2713,7 @@
       "sourceRevision": "microsoft/skills@47eb3888eb42aef074fcb617931bf6e5934e45d9",
       "applicableLicense": "MIT",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Concise 138-line MIT review rubric (3 pillars: Frictionless <=3 clicks, Quality Craft, Trustworthy Building); needs creation mode stripped and structured Nielsen-heuristic evidence rubrics added. Vercel web-design-guidelines held pending root LICENSE file.",
+      "qualityAssessment": "Concise 138-line MIT review rubric (3 pillars: Frictionless <=3 clicks, Quality Craft, Trustworthy Building); needs creation mode stripped and structured Nielsen-heuristic evidence rubrics added. Vercel web-design-guidelines remains under Gate A Decision A2 conservative hold pending license clarification.",
       "platformSpecificAssumptions": "Assumes Storybook and Figma Dev Mode in design-system review steps and mixes a Creative Frontend Design generation mode alongside Design Review mode.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
       "recommendedStrategy": "ADAPT",
@@ -2326,12 +2728,17 @@
         "ui-design"
       ],
       "implementationPriority": "V2_BACKLOG",
-      "researchEvidence": "Inspected microsoft/skills/.github/skills/frontend-design-review/SKILL.md in full (138 lines, MIT LICENSE verified); confirmed vercel-labs lacks root LICENSE.",
+      "researchEvidence": "Inspected microsoft/skills/.github/skills/frontend-design-review/SKILL.md in full (138 lines, MIT LICENSE verified); recorded Gate A Decision A2 conservative hold on vercel-labs.",
       "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "docker",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/docker/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Author secure, reproducible multi-stage Dockerfiles and Docker Compose setups with minimal base images, non-root users, deterministic layer caching, and health checks.",
@@ -2365,6 +2772,11 @@
     {
       "id": "kubernetes",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/kubernetes/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Author and troubleshoot cloud-agnostic Kubernetes workloads covering probes, resource limits, PodDisruptionBudgets, RBAC, NetworkPolicies, and safe rollouts.",
@@ -2376,7 +2788,7 @@
         "https://kubernetes.io/docs/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Microsoft AKS skills are Azure-locked; BasedKit devops is coarse -> author clean cloud-agnostic K8s skill.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2398,9 +2810,14 @@
     {
       "id": "ci-cd",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/ci-cd/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
-      "purpose": "Design shift-left CI/CD quality-gate pipelines, artifact promotion, environment/secret separation, staged rollouts, and reversible rollback workflows.",
+      "purpose": "Design shift-left CI/CD quality-gate pipelines, artifact promotion, environment/secret separation, caching, and automated build/test verification.",
       "candidateSourceRepositories": [
         "addyosmani/agent-skills"
       ],
@@ -2410,14 +2827,14 @@
       "sourceRevision": "addyosmani/agent-skills@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "applicableLicense": "MIT",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Very strong (395 lines): covers quality gates, DB integration services, caching, parallelism, feature flags, staged rollouts, and injection-safe rollback.",
+      "qualityAssessment": "Very strong (395 lines): covers quality gates, DB integration services, caching, parallelism, and artifact promotion; composes cleanly with standalone deployment-strategy (Gate A Decision A4).",
       "platformSpecificAssumptions": "Rollback/preview examples assume Vercel CLI; keep pipeline design vendor-neutral.",
       "harnessCompatibilityConcerns": "Never disable or weaken existing Harness CI gates or add continue-on-error bypasses.",
       "recommendedStrategy": "ADAPT",
       "mergeTarget": null,
       "requiredModifications": [
-        "Generalize preview/rollback examples beyond Vercel",
-        "Absorb deployment-strategy as references/deployment-and-rollback.md",
+        "Generalize preview/pipeline examples beyond Vercel",
+        "Defer rollout/canary/rollback release planning to standalone deployment-strategy (Gate A Decision A4)",
         "Add Antigravity negative triggers deferring Actions security to github-actions"
       ],
       "overlapWithOtherSkills": [
@@ -2431,6 +2848,11 @@
     {
       "id": "github-actions",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/github-actions/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Author and harden GitHub Actions workflows covering least-privilege permissions, SHA-pinned third-party actions, script-injection defense, OIDC auth, and caching/matrix hygiene.",
@@ -2464,6 +2886,11 @@
     {
       "id": "cloud-architecture",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/cloud-architecture/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design reliable, cost-aware, cloud-agnostic architectures using Well-Architected pillars, resilience patterns, networking/identity boundaries, and RTO/RPO trade-offs.",
@@ -2498,6 +2925,11 @@
     {
       "id": "infrastructure-as-code",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/infrastructure-as-code/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Author modular, reviewable IaC (Terraform/OpenTofu/Pulumi) with remote state locking, drift checks, plan-before-apply gates, least-privilege IAM, and secret isolation.",
@@ -2508,7 +2940,7 @@
         "official-iac-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "awesome-copilot/terraform-azurerm-set-diff-analyzer is narrowly AzureRM-focused; general IaC skill should be authored.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2530,6 +2962,11 @@
     {
       "id": "linux-administration",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/linux-administration/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Administer and troubleshoot Linux hosts covering systemd services, filesystem permissions, networking/TLS diagnostics, process/resource inspection, and safe shell scripting.",
@@ -2540,7 +2977,7 @@
         "official-linux-admin"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive Linux administration skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2562,6 +2999,11 @@
     {
       "id": "reverse-proxy",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/reverse-proxy/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Configure Nginx/Caddy/Traefik reverse proxies covering TLS termination, Host/X-Forwarded headers, timeouts, buffering, WebSocket/SSE upgrades, and rate limiting.",
@@ -2572,7 +3014,7 @@
         "official-reverse-proxy-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive reverse-proxy skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2594,6 +3036,11 @@
     {
       "id": "observability",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/observability/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Instrument services with structured JSON logging, correlation IDs, entry-point attribution, RED/USE metrics with bounded cardinality, OpenTelemetry tracing, and actionable runbook alerts.",
@@ -2627,6 +3074,11 @@
     {
       "id": "deployment-strategy",
       "bundle": "devops",
+      "bundles": [
+        "devops"
+      ],
+      "canonicalPath": "skills/devops/deployment-strategy/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Plan and verify zero-downtime releases using rolling, blue-green, canary, feature-flag, and tested rollback strategies.",
@@ -2639,25 +3091,33 @@
       "sourceRevision": "addyosmani/agent-skills@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "applicableLicense": "MIT",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Directly covered inside ci-cd-and-automation (lines 193-275); merging avoids redundant triggers while preserving full deployment/rollback depth.",
-      "platformSpecificAssumptions": "Rollback and preview-environment examples in ci-cd-and-automation assume Vercel CLI and GitHub Actions; generalize deployment/rollback patterns when merging into ci-cd.",
+      "qualityAssessment": "Strong release/rollback guidance inside ci-cd-and-automation (lines 193-275, MIT); retained as an independent skill per Gate A Decision A4 because production rollout/rollback planning has distinct activation boundaries from CI pipeline authoring.",
+      "platformSpecificAssumptions": "Rollback and preview-environment examples in ci-cd-and-automation assume Vercel CLI and GitHub Actions; generalize deployment/rollback patterns for containers, VMs, and cloud platforms.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
-      "recommendedStrategy": "MERGE",
-      "mergeTarget": "ci-cd",
+      "recommendedStrategy": "ADAPT",
+      "mergeTarget": null,
       "requiredModifications": [
-        "Consolidate into ci-cd as references/deployment-and-rollback.md (vendor-neutral beyond Vercel)"
+        "Retain as independent V3 skill per Gate A Decision A4 (rejected merge into ci-cd)",
+        "Generalize blue-green, canary, feature-flag, and rollback verification beyond Vercel CLI",
+        "Preserve MIT notice and add negative triggers excluding CI build workflow authoring"
       ],
       "overlapWithOtherSkills": [
         "ci-cd",
         "database-migration"
       ],
       "implementationPriority": "V3_BACKLOG",
-      "researchEvidence": "Inspected addyosmani/agent-skills/skills/ci-cd-and-automation/SKILL.md lines 193-275 (395 lines total, MIT).",
+      "researchEvidence": "Inspected addyosmani/agent-skills/skills/ci-cd-and-automation/SKILL.md lines 193-275 (395 lines total, MIT); Gate A Decision A4 retained as independent skill.",
       "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "security-review",
       "bundle": "security",
+      "bundles": [
+        "security",
+        "core"
+      ],
+      "canonicalPath": "skills/security/security-review/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Perform data-flow-based codebase security audits covering injection, auth/BOLA, secrets, SSRF, cryptography, and supply-chain risks with false-positive verification and human-reviewed patch proposals.",
@@ -2673,7 +3133,7 @@
       "sourceRevision": "github/awesome-copilot@248b8a4c2574212218cf6b219c9d8c6eca1eefca; openai/skills@49f948faa9258a0c61caceaf225e179651397431",
       "applicableLicense": "MIT / Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Strong 8-step cross-file taint-analysis and self-verification workflow (168 lines MIT) complemented by OpenAI's language-scoped router (86 lines Apache-2.0). Trail of Bits excluded due to CC-BY-SA-4.0 ShareAlike.",
+      "qualityAssessment": "Strong 8-step cross-file taint-analysis and self-verification workflow (168 lines MIT) complemented by OpenAI's language-scoped router (86 lines Apache-2.0). Trail of Bits excluded due to CC-BY-SA-4.0 ShareAlike. Per Gate A Decision A4, one canonical implementation is owned by security and referenced by both security and core bundles.",
       "platformSpecificAssumptions": "OpenAI skill mentions 'reviewed by codex'; awesome-copilot references /security-review slash syntax.",
       "harnessCompatibilityConcerns": "CRITICAL: Review is read-only; never auto-apply patches or bypass Harness scope/human approval.",
       "recommendedStrategy": "ADAPT",
@@ -2681,8 +3141,8 @@
       "requiredModifications": [
         "Strip Codex wording",
         "Combine cross-file data-flow review with strict evidence/line-number citations and human-approval patch gate",
-        "Preserve MIT & Apache-2.0 attributions",
-        "Add Antigravity negative triggers excluding general code-review"
+        "Maintain single canonical skill at skills/security/security-review/SKILL.md referenced by both security and core bundles",
+        "Preserve MIT & Apache-2.0 attributions; add Antigravity negative triggers excluding general code-review"
       ],
       "overlapWithOtherSkills": [
         "code-review",
@@ -2691,12 +3151,17 @@
         "browser-extension-security"
       ],
       "implementationPriority": "V1_P0",
-      "researchEvidence": "Inspected awesome-copilot/security-review (168 lines, MIT), openai/security-best-practices (86 lines, Apache-2.0), and verified trailofbits/LICENSE is CC-BY-SA-4.0.",
+      "researchEvidence": "Inspected awesome-copilot/security-review (168 lines, MIT), openai/security-best-practices (86 lines, Apache-2.0), verified trailofbits/LICENSE is CC-BY-SA-4.0; Gate A Decision A4 confirmed canonical cross-bundle ownership.",
       "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "threat-modeling",
       "bundle": "security",
+      "bundles": [
+        "security"
+      ],
+      "canonicalPath": "skills/security/threat-modeling/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Conduct structured STRIDE threat modeling mapping trust boundaries, assets, data-flow diagrams, abuse cases, and prioritized mitigations before implementation.",
@@ -2732,6 +3197,11 @@
     {
       "id": "owasp-security",
       "bundle": "security",
+      "bundles": [
+        "security"
+      ],
+      "canonicalPath": null,
+      "originType": "UPSTREAM_CONSOLIDATED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Apply OWASP Top 10 (2025) mitigations across access control, cryptography, injection, insecure design, misconfiguration, and supply-chain risks.",
@@ -2764,6 +3234,11 @@
     {
       "id": "api-security",
       "bundle": "security",
+      "bundles": [
+        "security"
+      ],
+      "canonicalPath": "skills/security/api-security/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Secure HTTP/GraphQL/gRPC APIs against OWASP API Top 10 threats: BOLA/BOPLA, broken auth, mass assignment, SSRF, CORS misconfiguration, webhook spoofing, and distributed rate limiting.",
@@ -2774,7 +3249,7 @@
         "https://owasp.org/API-Security/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Focused API-surface security patterns merit a concise Layer 2 skill composing with rest-api-design and authentication-authorization.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2796,6 +3271,11 @@
     {
       "id": "secrets-management",
       "bundle": "security",
+      "bundles": [
+        "security"
+      ],
+      "canonicalPath": "skills/security/secrets-management/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Prevent secret exposure across code, logs, CI, and containers; enforce env/vault injection, redaction, pre-commit checks, and rotate-first incident remediation.",
@@ -2830,6 +3310,11 @@
     {
       "id": "dependency-security",
       "bundle": "security",
+      "bundles": [
+        "security"
+      ],
+      "canonicalPath": "skills/security/dependency-security/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Audit software dependencies and supply-chain risks covering lockfile integrity, install-script gating, reachability-based CVE triage, typosquatting, and signature checks.",
@@ -2862,6 +3347,11 @@
     {
       "id": "privacy-engineering",
       "bundle": "security",
+      "bundles": [
+        "security"
+      ],
+      "canonicalPath": "skills/security/privacy-engineering/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Embed privacy-by-design covering PII classification, data minimization, retention TTLs, cascading deletion/export (including caches/backups/LLM vendors), and auditable consent.",
@@ -2895,6 +3385,11 @@
     {
       "id": "secure-coding",
       "bundle": "security",
+      "bundles": [
+        "security"
+      ],
+      "canonicalPath": "skills/security/secure-coding/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Apply secure-by-default coding practices while implementing features: boundary validation, parameterized queries, output encoding, symlink-safe file ops, SSRF defense, and OWASP 2025 controls.",
@@ -2931,6 +3426,11 @@
     {
       "id": "browser-extension-development",
       "bundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": "skills/browser-extension/browser-extension-development/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Architect and implement Manifest V3 browser extensions covering manifest.json, permissions minimization, content scripts, DOM observation, service worker lifecycle, messaging, storage, and build/test workflows.",
@@ -2941,7 +3441,7 @@
         "https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Zero suitable permissive MV3 extension skills found across all 17 inspected repositories or GitHub search; authoring directly from Chrome Extensions MV3 + MDN WebExtensions docs ensures current accuracy.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -2949,7 +3449,7 @@
       "recommendedStrategy": "AUTHOR",
       "mergeTarget": null,
       "requiredModifications": [
-        "Author canonical MV3 skill with progressive references/content-scripts-and-dom.md, references/service-worker-lifecycle.md, and references/messaging-and-storage.md (absorbing 4 fragmented sub-skills if Gate A approves)"
+        "Author canonical research-driven MV3 skill with explicit reference-loading triggers for approved consolidated references/content-scripts-and-dom.md, references/service-worker-lifecycle.md, and references/messaging-and-storage.md (Gate A Decisions A3 & A4)"
       ],
       "overlapWithOtherSkills": [
         "content-script",
@@ -2959,12 +3459,17 @@
         "browser-extension-security"
       ],
       "implementationPriority": "V1_P0",
-      "researchEvidence": "Verified Chrome MV3 official docs (HTTP 200); GitHub search and 17-repo audit confirmed complete ecosystem gap.",
+      "researchEvidence": "Verified Chrome MV3 official docs (HTTP 200); GitHub search and 17-repo audit confirmed complete ecosystem gap; Gate A approved 4 MV3 reference consolidations.",
       "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "content-script",
       "bundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": null,
+      "originType": "ORIGINAL_CONSOLIDATED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Implement MV3 content scripts safely covering isolated-world execution, Shadow DOM CSS encapsulation, programmatic vs declarative injection, and SPA route cleanup.",
@@ -2975,15 +3480,15 @@
         "https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Too narrow as a separate trigger when always composed with MV3 extension architecture; consolidating into browser-extension-development/references/ prevents 5-skill context bloat.",
+      "qualityAssessment": "Gate A Decision A3 APPROVED consolidation into browser-extension-development as a dedicated reference with explicit load-trigger conditions.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
       "recommendedStrategy": "MERGE",
       "mergeTarget": "browser-extension-development",
       "requiredModifications": [
-        "PROPOSED merge into browser-extension-development as references/content-scripts-and-dom.md (retain standalone in V1 only if Gate A prefers)"
+        "APPROVED consolidation into browser-extension-development/references/content-scripts-and-dom.md with explicit load condition ('Read when injecting or debugging page scripts or Shadow DOM UI')"
       ],
       "overlapWithOtherSkills": [
         "browser-extension-development",
@@ -2991,12 +3496,17 @@
         "browser-messaging"
       ],
       "implementationPriority": "V1_CONSOLIDATED",
-      "researchEvidence": "Verified Chrome MV3 docs and Antigravity 20k-token budget + agentskills.io coherent-unit best practice.",
-      "remainingUncertainties": "Requires Gate A decision on consolidating 4 MV3 sub-skills into browser-extension-development/references/."
+      "researchEvidence": "Verified Chrome MV3 docs; Gate A Decision A3 approved consolidation into browser-extension-development.",
+      "remainingUncertainties": "Reference-loading trigger precision requires Phase 5/6 behavioral evaluation."
     },
     {
       "id": "dom-observation",
       "bundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": null,
+      "originType": "ORIGINAL_CONSOLIDATED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Observe dynamic webpage DOM mutations safely using scoped MutationObserver/IntersectionObserver, debouncing, lifecycle disconnection, and memory-leak guards.",
@@ -3007,27 +3517,32 @@
         "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Highly specific content-script capability; consolidating with content-script inside browser-extension-development/references/ avoids fragmented skill triggers.",
+      "qualityAssessment": "Gate A Decision A3 APPROVED consolidation into browser-extension-development as a dedicated reference with explicit load-trigger conditions.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
       "recommendedStrategy": "MERGE",
       "mergeTarget": "browser-extension-development",
       "requiredModifications": [
-        "PROPOSED merge into browser-extension-development as references/content-scripts-and-dom.md (retain standalone in V1 only if Gate A prefers)"
+        "APPROVED consolidation into browser-extension-development/references/content-scripts-and-dom.md with explicit load condition ('Read when observing dynamic page mutations or SPA navigation')"
       ],
       "overlapWithOtherSkills": [
         "browser-extension-development",
         "content-script"
       ],
       "implementationPriority": "V1_CONSOLIDATED",
-      "researchEvidence": "Surveyed 17 repos (gap confirmed) and aligned with agentskills.io progressive-disclosure guidance.",
-      "remainingUncertainties": "Requires Gate A confirmation on MV3 consolidation."
+      "researchEvidence": "Surveyed 17 repos (gap confirmed); Gate A Decision A3 approved consolidation into browser-extension-development.",
+      "remainingUncertainties": "Reference-loading trigger precision requires Phase 5/6 behavioral evaluation."
     },
     {
       "id": "browser-service-worker",
       "bundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": null,
+      "originType": "ORIGINAL_CONSOLIDATED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Manage ephemeral MV3 service workers using top-level synchronous listener registration, chrome.storage persistence, chrome.alarms scheduling, and offscreen documents.",
@@ -3038,27 +3553,32 @@
         "https://developer.chrome.com/docs/extensions/develop/concepts/service-workers"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Core MV3 runtime constraint best loaded on demand from browser-extension-development.",
+      "qualityAssessment": "Gate A Decision A4 APPROVED consolidation into browser-extension-development as a dedicated reference with explicit load-trigger conditions.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
       "recommendedStrategy": "MERGE",
       "mergeTarget": "browser-extension-development",
       "requiredModifications": [
-        "PROPOSED merge into browser-extension-development as references/service-worker-lifecycle.md"
+        "APPROVED consolidation into browser-extension-development/references/service-worker-lifecycle.md with explicit load condition ('Read when implementing background event listeners, alarms, or offscreen documents')"
       ],
       "overlapWithOtherSkills": [
         "browser-extension-development",
         "browser-messaging"
       ],
       "implementationPriority": "V2_BACKLOG",
-      "researchEvidence": "Surveyed 17 repos (gap confirmed); MV3 lifecycle is inseparable from extension architecture.",
+      "researchEvidence": "Surveyed 17 repos (gap confirmed); Gate A Decision A4 approved consolidation into browser-extension-development.",
       "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "browser-messaging",
       "bundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": null,
+      "originType": "ORIGINAL_CONSOLIDATED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Design typed, validated message passing across content scripts, popups, side panels, service workers, and offscreen docs with async sendResponse and Port reconnect handling.",
@@ -3069,15 +3589,15 @@
         "https://developer.chrome.com/docs/extensions/develop/concepts/messaging"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Essential MV3 sub-capability that always co-activates with browser-extension-development; merging into references/ saves discovery tokens and eliminates duplicate context.",
+      "qualityAssessment": "Gate A Decision A3 APPROVED consolidation into browser-extension-development as a dedicated reference with explicit load-trigger conditions.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
       "recommendedStrategy": "MERGE",
       "mergeTarget": "browser-extension-development",
       "requiredModifications": [
-        "PROPOSED merge into browser-extension-development as references/messaging-and-storage.md (retain standalone in V1 only if Gate A prefers)"
+        "APPROVED consolidation into browser-extension-development/references/messaging-and-storage.md with explicit load condition ('Read when designing cross-context message contracts, Ports, or chrome.storage sync')"
       ],
       "overlapWithOtherSkills": [
         "browser-extension-development",
@@ -3085,12 +3605,17 @@
         "browser-extension-security"
       ],
       "implementationPriority": "V1_CONSOLIDATED",
-      "researchEvidence": "Surveyed 17 repos (gap confirmed) and verified MV3 messaging patterns.",
-      "remainingUncertainties": "Requires Gate A confirmation on MV3 consolidation."
+      "researchEvidence": "Surveyed 17 repos (gap confirmed); Gate A Decision A3 approved consolidation into browser-extension-development.",
+      "remainingUncertainties": "Reference-loading trigger precision requires Phase 5/6 behavioral evaluation."
     },
     {
       "id": "browser-automation",
       "bundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": "skills/browser-extension/browser-automation/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design reliable, ethical browser automation workflows covering headless/CDP architecture, session isolation, anti-flakiness waits, and strict refusal of CAPTCHA/anti-bot bypasses.",
@@ -3101,7 +3626,7 @@
         "official-browser-automation"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Higher-level automation design distinct from Playwright-specific API usage.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3122,6 +3647,11 @@
     {
       "id": "playwright",
       "bundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": "skills/browser-extension/playwright/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Write, debug, and run Playwright E2E tests and browser workflows using semantic locators, auto-waiting, network mocking, tracing, storage state, and cross-platform CLI execution.",
@@ -3159,6 +3689,11 @@
     {
       "id": "browser-extension-security",
       "bundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": "skills/browser-extension/browser-extension-security/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Audit Manifest V3 extensions for permission minimization, CSP compliance (no remote code/eval), untrusted DOM/postMessage sanitization, XSS/CSRF/exfiltration prevention, and store privacy rules.",
@@ -3169,7 +3704,7 @@
         "https://developer.chrome.com/docs/extensions/develop/security-privacy"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Zero permissive MV3 extension security audit skills found in the ecosystem; essential standalone V1 EVALUATION skill (Scenario D).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3191,6 +3726,11 @@
     {
       "id": "mobile-architecture",
       "bundle": "mobile-desktop",
+      "bundles": [
+        "mobile-desktop"
+      ],
+      "canonicalPath": "skills/mobile-desktop/mobile-architecture/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design resilient mobile applications covering offline-first state, lifecycle/background limits, deep linking, secure keychain/keystore storage, and network resilience.",
@@ -3201,7 +3741,7 @@
         "official-mobile-architecture-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "BasedKit mobile-development (212 lines) mixes Flutter/RN broadly; framework-neutral mobile architecture skill should be authored.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3223,26 +3763,31 @@
     {
       "id": "react-native",
       "bundle": "mobile-desktop",
+      "bundles": [
+        "mobile-desktop"
+      ],
+      "canonicalPath": "skills/mobile-desktop/react-native/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Build React Native applications covering New Architecture/bridging, list virtualization, safe areas, gesture/animation threading, and iOS/Android platform parity.",
       "candidateSourceRepositories": [
         "official-react-native-docs",
-        "vercel-labs/agent-skills (LICENSE_BLOCKED hold)"
+        "vercel-labs/agent-skills (LICENSE_BLOCKED conservative hold)"
       ],
       "sourcePaths": [
         "https://reactnative.dev/docs/getting-started"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
-      "qualityAssessment": "Vercel react-native-skills held pending root LICENSE file; author from official React Native docs unless Gate A clears Vercel.",
+      "qualityAssessment": "Vercel react-native-skills remains under Gate A Decision A2 conservative hold (missing root LICENSE text, not conclusive proof individual components are unlicensed); author from official React Native docs and periodically re-evaluate if upstream publishes license text.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
       "harnessCompatibilityConcerns": "Must respect Harness V2 active feature scope, never modify .harness/ state, and never self-authorize feature PASS.",
       "recommendedStrategy": "AUTHOR",
       "mergeTarget": null,
       "requiredModifications": [
-        "Author React Native New Architecture, navigation, and native-boundary patterns"
+        "Author research-driven React Native New Architecture, navigation, and native-boundary patterns"
       ],
       "overlapWithOtherSkills": [
         "expo",
@@ -3250,12 +3795,17 @@
         "mobile-performance"
       ],
       "implementationPriority": "V3_BACKLOG",
-      "researchEvidence": "Inspected vercel-labs/agent-skills/skills/react-native-skills frontmatter (121 lines, no repo LICENSE file).",
+      "researchEvidence": "Inspected vercel-labs/agent-skills/skills/react-native-skills frontmatter (121 lines) and recorded Gate A Decision A2 conservative hold.",
       "remainingUncertainties": "Antigravity runtime trigger accuracy and DeepSeek comparative behavioral eval are NOT_RUN."
     },
     {
       "id": "expo",
       "bundle": "mobile-desktop",
+      "bundles": [
+        "mobile-desktop"
+      ],
+      "canonicalPath": "skills/mobile-desktop/expo/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Develop and maintain Expo apps using Expo Router, managed/CNG config plugins, dev clients, native UI modules, and SDK upgrade hygiene.",
@@ -3290,6 +3840,11 @@
     {
       "id": "flutter",
       "bundle": "mobile-desktop",
+      "bundles": [
+        "mobile-desktop"
+      ],
+      "canonicalPath": "skills/mobile-desktop/flutter/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Build Flutter applications covering widget composition, state management, immutable models, platform channels, null safety, and widget/integration tests.",
@@ -3300,7 +3855,7 @@
         "https://docs.flutter.dev/"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "Note Antigravity Marketplace offers an official Google Flutter plugin (25 skills + MCP); AntiKit provides a lightweight standalone skill for users not installing the plugin.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3321,6 +3876,11 @@
     {
       "id": "mobile-performance",
       "bundle": "mobile-desktop",
+      "bundles": [
+        "mobile-desktop"
+      ],
+      "canonicalPath": "skills/mobile-desktop/mobile-performance/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Profile and resolve mobile frame drops, cold-start latency, memory leaks, bundle/binary bloat, and battery/network drain with device profiler evidence.",
@@ -3331,7 +3891,7 @@
         "official-mobile-performance"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive mobile-performance evaluation skill found.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3353,6 +3913,11 @@
     {
       "id": "mobile-distribution",
       "bundle": "mobile-desktop",
+      "bundles": [
+        "mobile-desktop"
+      ],
+      "canonicalPath": "skills/mobile-desktop/mobile-distribution/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Manage mobile build signing, Apple App Store & Google Play policy checklists, staged rollouts, OTA update safety, and crash/release monitoring.",
@@ -3386,6 +3951,11 @@
     {
       "id": "desktop-development",
       "bundle": "mobile-desktop",
+      "bundles": [
+        "mobile-desktop"
+      ],
+      "canonicalPath": "skills/mobile-desktop/desktop-development/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Architect cross-platform desktop applications covering OS filesystem/path conventions, IPC security, code signing, crash recovery, and safe update channels.",
@@ -3396,7 +3966,7 @@
         "official-desktop-architecture"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive cross-platform desktop architecture skill found.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3416,6 +3986,11 @@
     {
       "id": "electron",
       "bundle": "mobile-desktop",
+      "bundles": [
+        "mobile-desktop"
+      ],
+      "canonicalPath": "skills/mobile-desktop/electron/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
       "purpose": "Build secure Electron apps enforcing contextIsolation, nodeIntegration=false, narrow preload contextBridge APIs, CSP, navigation restrictions, and IPC validation.",
@@ -3426,7 +4001,7 @@
         "https://www.electronjs.org/docs/latest/tutorial/security"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive Electron skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3448,6 +4023,11 @@
     {
       "id": "test-driven-development",
       "bundle": "testing",
+      "bundles": [
+        "testing"
+      ],
+      "canonicalPath": "skills/testing/test-driven-development/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
       "purpose": "Apply disciplined RED-GREEN-REFACTOR TDD: write a failing behavior test first, observe the expected failure, implement minimal passing code, run full suite, then refactor.",
@@ -3483,6 +4063,11 @@
     {
       "id": "unit-testing",
       "bundle": "testing",
+      "bundles": [
+        "testing"
+      ],
+      "canonicalPath": "skills/testing/unit-testing/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Write fast, isolated, deterministic unit tests asserting public behavior, boundary/error inputs, and invariants with minimal mocking and clear failure diagnostics.",
@@ -3494,7 +4079,7 @@
         "official-unit-testing-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Inspected OSS unit test skills are framework-locked (Jest 44 lines, pytest 28 lines) or focus on coverage-gaming ('increase coverage to 100%'); AntiKit needs language-agnostic unit test craft.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3516,6 +4101,11 @@
     {
       "id": "integration-testing",
       "bundle": "testing",
+      "bundles": [
+        "testing"
+      ],
+      "canonicalPath": "skills/testing/integration-testing/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Test real component boundaries (HTTP handlers, databases, filesystems, queues, CLI processes) in isolated temporary environments verifying error paths and cleanup.",
@@ -3526,7 +4116,7 @@
         "official-integration-testing"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive integration-testing skill found across inspected repos; essential V1 skill (Scenario A & E).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3548,6 +4138,11 @@
     {
       "id": "end-to-end-testing",
       "bundle": "testing",
+      "bundles": [
+        "testing"
+      ],
+      "canonicalPath": "skills/testing/end-to-end-testing/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design resilient end-to-end tests covering critical user journeys with deterministic state setup, failure artifact capture, and minimal brittle selectors.",
@@ -3558,7 +4153,7 @@
         "official-e2e-testing"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Tool-neutral E2E architecture skill that composes cleanly with playwright.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3580,6 +4175,11 @@
     {
       "id": "api-testing",
       "bundle": "testing",
+      "bundles": [
+        "testing"
+      ],
+      "canonicalPath": "skills/testing/api-testing/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Verify HTTP/REST/GraphQL APIs across schema contracts, status codes, auth/RBAC matrices, pagination, idempotency, and malformed payload rejection.",
@@ -3590,7 +4190,7 @@
         "official-api-testing"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive API testing skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3612,6 +4212,11 @@
     {
       "id": "contract-testing",
       "bundle": "testing",
+      "bundles": [
+        "testing"
+      ],
+      "canonicalPath": "skills/testing/contract-testing/SKILL.md",
+      "originType": "UPSTREAM_ADAPTED",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Detect and prevent breaking API/event contract drift between providers and consumers using OpenAPI, Protobuf, JSON Schema, or consumer-driven contract tests.",
@@ -3645,6 +4250,11 @@
     {
       "id": "performance-testing",
       "bundle": "testing",
+      "bundles": [
+        "testing"
+      ],
+      "canonicalPath": "skills/testing/performance-testing/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "EVALUATION",
       "purpose": "Design and evaluate load, stress, spike, and soak benchmarks with realistic workload distributions, warm-up phases, percentile SLOs (p95/p99), and resource saturation checks.",
@@ -3655,7 +4265,7 @@
         "official-performance-testing"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive performance-testing skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3676,6 +4286,11 @@
     {
       "id": "test-data-management",
       "bundle": "testing",
+      "bundles": [
+        "testing"
+      ],
+      "canonicalPath": "skills/testing/test-data-management/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Manage test fixtures, builders/factories, deterministic seeds, synthetic non-PII datasets, and parallel-safe database state cleanup.",
@@ -3686,7 +4301,7 @@
         "official-test-data-management"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive test-data-management skill found.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3708,6 +4323,11 @@
     {
       "id": "regression-testing",
       "bundle": "testing",
+      "bundles": [
+        "testing"
+      ],
+      "canonicalPath": null,
+      "originType": "UPSTREAM_CONSOLIDATED",
       "layer": "L2_DOMAIN",
       "skillType": "PROCESS",
       "purpose": "Prevent bug recurrence by pairing every resolved defect with an automated failing-then-passing regression test and gating critical paths in CI.",
@@ -3741,6 +4361,11 @@
     {
       "id": "clean-architecture",
       "bundle": "architecture",
+      "bundles": [
+        "architecture"
+      ],
+      "canonicalPath": "skills/architecture/clean-architecture/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Apply dependency inversion and ports-and-adapters boundaries pragmatically when domain complexity warrants decoupling, with explicit guards against needless indirection.",
@@ -3751,7 +4376,7 @@
         "official-clean-architecture"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive clean-architecture skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3773,6 +4398,11 @@
     {
       "id": "domain-driven-design",
       "bundle": "architecture",
+      "bundles": [
+        "architecture"
+      ],
+      "canonicalPath": "skills/architecture/domain-driven-design/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Apply strategic DDD (bounded contexts, context mapping, ubiquitous language) and selective tactical patterns (aggregates, value objects, domain events) only for complex domains.",
@@ -3783,7 +4413,7 @@
         "official-ddd"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive DDD skill found across inspected repos.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3805,6 +4435,11 @@
     {
       "id": "modular-monolith",
       "bundle": "architecture",
+      "bundles": [
+        "architecture"
+      ],
+      "canonicalPath": "skills/architecture/modular-monolith/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Structure single-deployable applications into loosely coupled domain modules with explicit public APIs, isolated data ownership, and automated boundary enforcement.",
@@ -3815,7 +4450,7 @@
         "official-modular-monolith"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "High-value default architecture skill preventing premature microservices (Scenario A).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3837,6 +4472,11 @@
     {
       "id": "microservices",
       "bundle": "architecture",
+      "bundles": [
+        "architecture"
+      ],
+      "canonicalPath": "skills/architecture/microservices/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Evaluate whether microservices are justified by team/scaling boundaries and design autonomous services with contract versioning, resilience, and distributed observability.",
@@ -3847,7 +4487,7 @@
         "official-microservices-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Must include strict entry criteria preventing unnecessary microservices in small/single-team applications (Scenario A).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3869,6 +4509,11 @@
     {
       "id": "event-driven-architecture",
       "bundle": "architecture",
+      "bundles": [
+        "architecture"
+      ],
+      "canonicalPath": "skills/architecture/event-driven-architecture/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Design event-driven systems covering event taxonomy, transactional outbox, idempotent consumers, schema compatibility, ordering, and eventual-consistency UX.",
@@ -3879,7 +4524,7 @@
         "official-eda-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Focused EDA skill complementing message-queue without Azure Event Grid/Hubs lock-in.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3901,6 +4546,11 @@
     {
       "id": "cqrs",
       "bundle": "architecture",
+      "bundles": [
+        "architecture"
+      ],
+      "canonicalPath": "skills/architecture/cqrs/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Separate read and write models only when query and command scalability/shape diverge, handling projection lag, idempotency, and avoiding unnecessary event-sourcing coupling.",
@@ -3911,7 +4561,7 @@
         "official-cqrs"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "MEDIUM",
       "qualityAssessment": "No standalone permissive CQRS skill found; strong anti-overengineering guardrails needed.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3932,6 +4582,11 @@
     {
       "id": "distributed-systems",
       "bundle": "architecture",
+      "bundles": [
+        "architecture"
+      ],
+      "canonicalPath": "skills/architecture/distributed-systems/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Handle partial failures and network uncertainty using timeouts, bounded retries with jitter, circuit breakers, bulkheads, idempotency, leases, and graceful degradation.",
@@ -3942,7 +4597,7 @@
         "official-distributed-systems-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Foundational reliability patterns applicable across microservices, queues, and external API integrations.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3964,6 +4619,11 @@
     {
       "id": "design-patterns",
       "bundle": "architecture",
+      "bundles": [
+        "architecture"
+      ],
+      "canonicalPath": "skills/architecture/design-patterns/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Select pragmatic software design patterns (strategy, adapter, factory, state machine, repository) when concrete variation exists while rejecting speculative abstractions.",
@@ -3974,7 +4634,7 @@
         "official-design-patterns"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "No standalone permissive modern design-patterns skill found (awesome-copilot/dotnet-design-pattern-review is .NET-only).",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",
@@ -3995,6 +4655,11 @@
     {
       "id": "scalability-engineering",
       "bundle": "architecture",
+      "bundles": [
+        "architecture"
+      ],
+      "canonicalPath": "skills/architecture/scalability-engineering/SKILL.md",
+      "originType": "ORIGINAL_ANTIKIT",
       "layer": "L2_DOMAIN",
       "skillType": "KNOWLEDGE",
       "purpose": "Plan capacity and scale bottlenecks pragmatically (measure first, vertical before horizontal, caching, read replicas, partitioning, backpressure, load shedding).",
@@ -4005,7 +4670,7 @@
         "official-scalability-practices"
       ],
       "sourceRevision": "official-docs-2026-12-02",
-      "applicableLicense": "ORIGINAL_PENDING_GATE_A",
+      "applicableLicense": "Apache-2.0",
       "technicalRelevance": "HIGH",
       "qualityAssessment": "Measurement-driven scaling guide preventing premature sharding or distributed complexity.",
       "platformSpecificAssumptions": "None when authored natively for Antigravity.",

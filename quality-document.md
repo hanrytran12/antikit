@@ -12,3 +12,4 @@
 |------------|-------------------|-----------|----------------|-------------------|
 | `initial-setup` | `initial-setup-iter-1` | `4.89 / 5.00` | `4` / `5 (SPECIFIC)` | [evaluation-report-initial-setup-iter-1.md](evaluations/evaluation-report-initial-setup-iter-1.md) |
 | `phase-0-1-research` | `phase-0-1-research-iter-2` | `4.89 / 5.00` | `4` / `5 (SPECIFIC)` | [evaluation-report-phase-0-1-research-iter-2.md](evaluations/evaluation-report-phase-0-1-research-iter-2.md) |
+| `phase-2a-gate-a-reconciliation` | `phase-2a-gate-a-reconciliation-iter-1` | `4.78 / 5.00` | `4` / `5 (SPECIFIC)` | [evaluation-report-phase-2a-gate-a-reconciliation-iter-1.md](evaluations/evaluation-report-phase-2a-gate-a-reconciliation-iter-1.md) |

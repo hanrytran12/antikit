@@ -52,6 +52,83 @@
       "snapshotHash": "sha256:306f434623c12e5fbe343e40b834f8c00927693fc6c1f91b82eb56f1264602ab",
       "evaluationRecordPath": "evaluations/evaluation-record-phase-0-1-research-iter-2.json",
       "evaluatorNotes": "PASS (Iter 2, avg 4.89/5, min 4, Evidence Quality 5/SPECIFIC, 0 blocking). Independently verified bound snapshot, scope-check, npm run check (44/0), npm test (8/8), init.sh (27/0), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, resolution of all 4 Iter-1 blocking + 3 non-blocking items, 0 cross-doc mismatches across 120 skills/13 merges/25+5 V1 skills, 16/16 upstream SKILL.md line counts & hazards live via GitHub API, and 28 in-memory + isolated tmpdir adversarial probes. Non-blocking notes: move summary.totalBundles/totalProposedSkills checks into validateSkillInventoryData, trim boilerplate check, enforce OFFICIAL_DOCS_REV on original AUTHOR entries."
+    },
+    {
+      "id": "phase-2a-gate-a-reconciliation",
+      "name": "Phase 2A: Gate A Research Reconciliation and Validator Hardening",
+      "description": "Record all approved Gate A decisions (A1-A6) across research artifacts, enforce canonical security-review ownership across security and core bundles, recalculate exact catalog and V1 counts (113 distinct catalog skills, 27 distinct V1 skills + 3 consolidated), and resolve all three non-blocking validator findings with negative tests.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-0-1-research"
+      ],
+      "acceptanceCriteria": [
+        "research/skill-inventory.json and research/SKILL_INVENTORY.md reflect Gate A decisions A1-A4: Apache-2.0 for original artifacts, 7 approved MERGEs, 6 rejected consolidations restored as independent skills, canonical security-review owned by security and referenced by both security and core bundles, 113 distinct catalog skills, and 27 distinct V1 + 3 consolidated V1 skills",
+        "research/GAP_ANALYSIS.md, LICENSE_AUDIT.md, ARCHITECTURE_PROPOSAL.md, V1_BACKLOG_PROPOSAL.md, COMPATIBILITY_REPORT.md, and REPOSITORY_ASSESSMENT.md record approved decisions, rejected proposals, nuanced Vercel hold rationale, machine-path cleanup, and local Git baseline without modifying historical evaluations/*",
+        "tests/research-inventory.test.mjs resolves all 3 Phase 1 Evaluator non-blocking findings (totalBundles/totalProposedSkills inside validateSkillInventoryData, trimmed boilerplate check, OFFICIAL_DOCS_REV on AUTHOR) plus canonical multi-bundle membership validation and negative regression tests",
+        "scripts/verify-repo.mjs enforces LF and <200-line hygiene across docs, research, scripts, src, tests, and plans (plus LF on LICENSE/NOTICE) without modifying Harness Core, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-2a-gate-a-reconciliation-iter-1.md",
+      "evidence": "Updated plans/phase-2a-gate-a-reconciliation.md (35L), research/skill-inventory.json (4693L, schemaVersion 1.1.0, status GATE_A_APPROVED, Apache-2.0 original license, 12 bundles, 120 capability entries -> 113 distinct skills [69 AUTHOR, 44 ADAPT, 7 MERGE], 27 distinct V1 + 3 V1 consolidated = 30 V1 capabilities, canonical security-review owned by security and referenced by ['security','core']), research/SKILL_INVENTORY.md (139L), research/GAP_ANALYSIS.md (47L), research/LICENSE_AUDIT.md (36L), research/ARCHITECTURE_PROPOSAL.md (35L), research/V1_BACKLOG_PROPOSAL.md (52L), research/COMPATIBILITY_REPORT.md (43L), research/REPOSITORY_ASSESSMENT.md (35L), scripts/verify-repo.mjs (98L), tests/repo-baseline.test.mjs (64L), and tests/research-inventory.test.mjs (190L; closed all 3 Phase 1 Evaluator non-blocking findings + canonical multi-bundle & path checks + negative regression tests). Verified via: npm run check (46 files, 0 issues), npm test (8/8 pass: 5 baseline tests + 3 inventory tests including 'research/skill-inventory.json matches Gate A reconciled counts and canonical security-review ownership' and 'validateSkillInventoryData fails closed on license, trimmed boilerplate, AUTHOR rev, summary, bundles, and chained MERGE'), bash init.sh (27/0), bash tools/audit-harness.sh . (35/0), bash tools/ci-verify.sh --static . (12/0), bash tools/ci-verify.sh --state . (2/0), npx harness scope-check --json (inScope: true, violations: []), npx harness verify --json (valid: true).",
+      "testedAt": "2026-12-02T20:29:16.844Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-02T20:34:56.798Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261202201954-0bbb862f",
+      "snapshotHash": "sha256:e2e9c8b6fa99dd0855d7f50822de54ece2709397c40b5907c28efe5ce13544f4",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-2a-gate-a-reconciliation-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.78/5, min 4, Evidence Quality 5/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 33, gitHead a9c06b51), scope-check (inScope: true), npm run check (47/0), npm test (8/8), init.sh (27/0), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, 120/120 SKILL_INVENTORY row parity, Gate A A1-A6 reconciliation (113 distinct, 27+3 V1, canonical security-review, Apache-2.0 originals, nuanced Vercel hold), all 3 Phase 1 validator findings resolved, 15/15 adversarial probes, untouched evaluations/*, zero Harness Core or Phase 3 edits. Non-blocking notes: '21-field' vs 23-key wording in SKILL_INVENTORY.md L139, optional originType/MERGE-priority cross-checks in Phase 3 validator refactor, optional Gate A2 pointer in SOURCE_INVENTORY.md L12."
+    },
+    {
+      "id": "phase-2b-standards-and-licensing",
+      "name": "Phase 2B: Architecture, Standards, Compatibility, and Legal Artifacts",
+      "description": "Deliver AntiKit foundational standards, architecture updates, Antigravity/Harness compatibility specs, canonical skill ownership, security boundaries, context-efficiency policy, and root Apache-2.0 LICENSE, NOTICE, and THIRD_PARTY_LICENSES.md.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-2a-gate-a-reconciliation"
+      ],
+      "acceptanceCriteria": [
+        "Root LICENSE (verbatim Apache-2.0), NOTICE, and THIRD_PARTY_LICENSES.md exist with pure LF and accurate component-level attribution and hold notices",
+        "docs/ARCHITECTURE.md, docs/SKILL_STANDARD.md, docs/REGISTRY_SPEC.md, docs/BUNDLES_AND_PROFILES.md, docs/LICENSING.md, docs/ANTIGRAVITY_COMPATIBILITY.md, and docs/HARNESS_INTEGRATION.md exist (<200 lines each, pure LF) and specify canonical skill ownership, granularity criteria, measurable context efficiency, line-limit resolution without Harness Core changes, security boundaries, and research-driven AUTHOR/REUSE rules",
+        "Zero Phase 3 representative skills, production installer code, or Harness Core modifications are introduced, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
+    },
+    {
+      "id": "phase-2c-schemas-and-evaluation",
+      "name": "Phase 2C: Metadata Schemas, Evaluation Methodology, Scenarios, and Runtime Plan",
+      "description": "Deliver JSON Schemas for skill registry, bundles, and profiles, early-pilot evaluation methodology, representative Phase 3 evaluation scenarios under snapshot-bound evals/scenarios/, live Antigravity runtime validation plan, revised implementation backlog, and automated schema validation tests.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-2b-standards-and-licensing"
+      ],
+      "acceptanceCriteria": [
+        "schemas/skill-registry.schema.json, schemas/bundle.schema.json, and schemas/profile.schema.json define canonical JSON Schema Draft 2020-12 contracts aligned with docs/REGISTRY_SPEC.md and docs/BUNDLES_AND_PROFILES.md",
+        "docs/EVALUATION.md, docs/RUNTIME_VALIDATION_PLAN.md, and docs/IMPLEMENTATION_BACKLOG.md (<200 lines each, pure LF) define the early Phase 3 behavioral pilot (DeepSeek target, A/B comparison, honest NOT_RUN/BLOCKED), all 10 live Antigravity runtime checks, and the revised 27-skill V1 / 113-skill catalog backlog including mandatory Phase 3 validator criteria",
+        "evals/scenarios/README.md and representative scenario specs (project-ideation.json, fastapi.json, code-review.json) exist cleanly outside Harness evaluations/ (snapshot-bound) and cover positive/negative activation, scope, context, and Harness compatibility",
+        "tests/phase-2-schemas.test.mjs validates all schemas, legal files, Phase 2 docs, and scenario specs with positive and fail-closed negative tests, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
     }
   ]
 }

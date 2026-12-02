@@ -1,12 +1,23 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-02T20:10:31.104Z",
+  "generatedAt": "2026-12-02T20:37:48.708Z",
   "activeRun": null,
-  "activeFeatureId": null,
+  "activeFeatureId": "phase-2b-standards-and-licensing",
   "activePlanPath": null,
-  "acceptanceCriteria": [],
-  "nextEligibleFeatureId": null,
-  "blockedFeatures": [],
+  "acceptanceCriteria": [
+    "Root LICENSE (verbatim Apache-2.0), NOTICE, and THIRD_PARTY_LICENSES.md exist with pure LF and accurate component-level attribution and hold notices",
+    "docs/ARCHITECTURE.md, docs/SKILL_STANDARD.md, docs/REGISTRY_SPEC.md, docs/BUNDLES_AND_PROFILES.md, docs/LICENSING.md, docs/ANTIGRAVITY_COMPATIBILITY.md, and docs/HARNESS_INTEGRATION.md exist (<200 lines each, pure LF) and specify canonical skill ownership, granularity criteria, measurable context efficiency, line-limit resolution without Harness Core changes, security boundaries, and research-driven AUTHOR/REUSE rules",
+    "Zero Phase 3 representative skills, production installer code, or Harness Core modifications are introduced, and all mandatory Harness gates exit 0"
+  ],
+  "nextEligibleFeatureId": "phase-2b-standards-and-licensing",
+  "blockedFeatures": [
+    {
+      "featureId": "phase-2c-schemas-and-evaluation",
+      "unresolvedDependencies": [
+        "phase-2b-standards-and-licensing"
+      ]
+    }
+  ],
   "essentialFiles": [
     "AGENTS.md",
     "ANTIGRAVITY.md",

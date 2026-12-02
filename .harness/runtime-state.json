@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-02T20:08:36.973Z",
+  "updatedAt": "2026-12-02T20:36:08.065Z",
   "activeRun": null,
   "completedRuns": [
     {
@@ -34,6 +34,23 @@
         "iteration": 2,
         "snapshotHash": "sha256:306f434623c12e5fbe343e40b834f8c00927693fc6c1f91b82eb56f1264602ab",
         "timestamp": "2026-12-02T20:08:36.973Z",
+        "note": "quality gate authorized PASS"
+      }
+    },
+    {
+      "runId": "run-20261202201954-0bbb862f",
+      "featureId": "phase-2a-gate-a-reconciliation",
+      "outcome": "pass",
+      "iterations": 1,
+      "finishedAt": "2026-12-02T20:36:08.065Z",
+      "verdictKey": "run-20261202201954-0bbb862f:phase-2a-gate-a-reconciliation-iter-1:evaluations/evaluation-record-phase-2a-gate-a-reconciliation-iter-1.json",
+      "postGateCheckpoint": {
+        "checkpointId": "chk-20261202203608-0c51ed61",
+        "stage": "post_gate",
+        "phase": "completed",
+        "iteration": 1,
+        "snapshotHash": "sha256:e2e9c8b6fa99dd0855d7f50822de54ece2709397c40b5907c28efe5ce13544f4",
+        "timestamp": "2026-12-02T20:36:08.065Z",
         "note": "quality gate authorized PASS"
       }
     }
