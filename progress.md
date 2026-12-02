@@ -55,3 +55,15 @@
 - Passed independent Maker-Checker review (`phase-2b-standards-and-licensing-iter-1`, **PASS**, avg `4.78/5.00`, min `4`, Evidence `4/5 SPECIFIC`, `0` blocking, bound snapshot `sha256:3d30340adeea70aba7c850e237a93e883b0a2642f4456d4e1cf7180b48efbb8b`, report `evaluations/evaluation-report-phase-2b-standards-and-licensing-iter-1.md`).
 
 **Next**: Execute `phase-2c-schemas-and-evaluation` (JSON Schemas, evaluation methodology, representative Phase 3 scenarios under snapshot-bound `evals/scenarios/`, live runtime validation plan, revised implementation backlog, and schema validation tests), then stop at **Gate B**.
+
+## Session 5 - Phase 2C Schemas, Evaluation Methodology, Scenarios & Gate B Stop (2026-12-03)
+
+**Date**: 2026-12-03
+**Goal**: Complete `phase-2c-schemas-and-evaluation` under Harness V2 Maker-Checker governance and stop cleanly at **Gate B (Standards & Architecture Approval)**
+**What was done**:
+- Authored 4 strict Draft 2020-12 JSON Schemas (`schemas/{skill-registry,bundle,profile,eval-scenario}.schema.json`) and aligned `docs/REGISTRY_SPEC.md` (`v1Release`).
+- Authored `docs/EVALUATION.md` (early Phase 3 lightweight pilot, 8 dimensions, DeepSeek initial target, A/B comparison, honest `NOT_RUN`/`BLOCKED`), `docs/RUNTIME_VALIDATION_PLAN.md` (10 live Antigravity runtime checks), and `docs/IMPLEMENTATION_BACKLOG.md` (113 distinct catalog skills, 27 distinct V1 + 3 consolidated, 6 mandatory Phase 3 validator/packaging criteria).
+- Created snapshot-bound representative pilot scenarios under `evals/scenarios/` (`README.md`, `project-ideation.json`, `fastapi.json`, `code-review.json` — cleanly isolated from Harness `evaluations/` and marked `NOT_RUN`).
+- Added `tests/phase-2-schemas.test.mjs` (177L, 12/12 total repo tests pass) and passed independent Maker-Checker review (`phase-2c-schemas-and-evaluation-iter-1`, **PASS**, avg `4.78/5.00`, min `4`, Evidence `5/5 SPECIFIC`, `0` blocking, bound snapshot `sha256:9ebbe3d8254b388ccf4096f7b46afd2f7af9e0cb763fa8438e2911090fb1c667`, report `evaluations/evaluation-report-phase-2c-schemas-and-evaluation-iter-1.md`).
+
+**Next**: STOP AT **GATE B (Standards & Architecture Approval)**. Present the 21-section Phase 2 Completion Report and await explicit human approval before implementing Phase 3 (`src/validator/`, minimal registry/bundles/profiles, the 3 representative skills, live runtime validation, and early behavioral pilot).

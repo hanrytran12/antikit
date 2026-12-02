@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antikit.local/schemas/profile.schema.json",
+  "title": "AntiKit Installation Profile",
+  "description": "Declarative installation profile defining target skill roots, protected Harness paths, and security boundaries (docs/BUNDLES_AND_PROFILES.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "description",
+    "defaultInstallRoot",
+    "managedManifestPath",
+    "forbidRootRuleMutation",
+    "protectedPaths",
+    "activeReviewGuard",
+    "conflictPolicy",
+    "securityControls"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "enum": ["standalone", "harness"]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "defaultInstallRoot": {
+      "type": "string",
+      "const": ".agents/skills"
+    },
+    "optionalGlobalRoot": {
+      "type": ["string", "null"],
+      "enum": ["~/.gemini/config/skills", null]
+    },
+    "managedManifestPath": {
+      "type": "string",
+      "const": ".agents/.antikit-manifest.json"
+    },
+    "forbidRootRuleMutation": {
+      "const": true
+    },
+    "protectedPaths": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "activeReviewGuard": {
+      "type": "boolean"
+    },
+    "conflictPolicy": {
+      "type": "string",
+      "enum": ["preserve-user-skip", "preserve-user-sidecar"]
+    },
+    "securityControls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rejectPathTraversal",
+        "rejectSymlinkEscape",
+        "enforceDestinationContainment",
+        "verifyManifestHashes",
+        "forbidUntrustedScriptExecution"
+      ],
+      "properties": {
+        "rejectPathTraversal": { "const": true },
+        "rejectSymlinkEscape": { "const": true },
+        "enforceDestinationContainment": { "const": true },
+        "verifyManifestHashes": { "const": true },
+        "forbidUntrustedScriptExecution": { "const": true }
+      }
+    }
+  }
+}

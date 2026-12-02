@@ -1,16 +1,11 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-02T20:51:52.503Z",
+  "generatedAt": "2026-12-02T21:07:03.046Z",
   "activeRun": null,
-  "activeFeatureId": "phase-2c-schemas-and-evaluation",
+  "activeFeatureId": null,
   "activePlanPath": null,
-  "acceptanceCriteria": [
-    "schemas/skill-registry.schema.json, schemas/bundle.schema.json, and schemas/profile.schema.json define canonical JSON Schema Draft 2020-12 contracts aligned with docs/REGISTRY_SPEC.md and docs/BUNDLES_AND_PROFILES.md",
-    "docs/EVALUATION.md, docs/RUNTIME_VALIDATION_PLAN.md, and docs/IMPLEMENTATION_BACKLOG.md (<200 lines each, pure LF) define the early Phase 3 behavioral pilot (DeepSeek target, A/B comparison, honest NOT_RUN/BLOCKED), all 10 live Antigravity runtime checks, and the revised 27-skill V1 / 113-skill catalog backlog including mandatory Phase 3 validator criteria",
-    "evals/scenarios/README.md and representative scenario specs (project-ideation.json, fastapi.json, code-review.json) exist cleanly outside Harness evaluations/ (snapshot-bound) and cover positive/negative activation, scope, context, and Harness compatibility",
-    "tests/phase-2-schemas.test.mjs validates all schemas, legal files, Phase 2 docs, and scenario specs with positive and fail-closed negative tests, and all mandatory Harness gates exit 0"
-  ],
-  "nextEligibleFeatureId": "phase-2c-schemas-and-evaluation",
+  "acceptanceCriteria": [],
+  "nextEligibleFeatureId": null,
   "blockedFeatures": [],
   "essentialFiles": [
     "AGENTS.md",

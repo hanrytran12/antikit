@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-2c-schemas-and-evaluation",
+  "runId": "run-20261202205231-10e98d16",
+  "iteration": 1,
+  "iterationId": "phase-2c-schemas-and-evaluation-iter-1",
+  "evaluatedAt": "2026-12-02T21:03:22.896Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:9ebbe3d8254b388ccf4096f7b46afd2f7af9e0cb763fa8438e2911090fb1c667",
+  "gitHead": "88d70b493e9b85fc173b6bfa33d7f9ccd4ca4e7d",
+  "reportPath": "evaluations/evaluation-report-phase-2c-schemas-and-evaluation-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 4,
+    "stateManagement": 5,
+    "verificationMechanisms": 4,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 5
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:9ebbe3d8254b388ccf4096f7b46afd2f7af9e0cb763fa8438e2911090fb1c667, fileCount 56, gitHead 88d70b493e9b85fc173b6bfa33d7f9ccd4ca4e7d"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-2c-schemas-and-evaluation, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 19 Git-detected changed/untracked files"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (74 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "12/12 tests passed in 232.2ms (4 phase-2-schemas.test.mjs + 5 repo-baseline.test.mjs + 3 research-inventory.test.mjs tests)"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (docs/ contains 12 markdown files)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "docs/RUNTIME_VALIDATION_PLAN.md (line 11): Replace hardcoded local workspace path d:\\antikit with generic <workspace-root> consistent with Gate A Decision A6 path sanitization.",
+      "docs/IMPLEMENTATION_BACKLOG.md (line 19): Update dangling internal reference (Section 3.4) on mandatory Phase 3 criterion #5 to explicit spec references (docs/HARNESS_INTEGRATION.md Section 4 and docs/BUNDLES_AND_PROFILES.md Section 4).",
+      "tests/phase-2-schemas.test.mjs -> Phase 3 src/validator/: Enforce Number.isInteger && >= 1 on contextBudgetChecks/contextBudget fields, require evaluation.staticStatus === PASS on RELEASE_READY and behavioralStatus === PASS on EVALUATED, validate profile conflictPolicy enum and harness protectedPaths non-empty, and add bundle validation + DAG cycle detection.",
+      "schemas/skill-registry.schema.json (line 147) vs docs/IMPLEMENTATION_BACKLOG.md (line 20): Align per-skill notice filename convention in Phase 3A (standardize on LICENSE.txt or widen noticePath regex to (?:LICENSE|NOTICE)\\.txt$)."
+    ]
+  }
+}

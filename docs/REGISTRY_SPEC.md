@@ -9,7 +9,7 @@
 |----------|----------------------|----------|
 | `SKILL.md` frontmatter | `name`, `description` (triggers + negative triggers) | Antigravity discovery engine |
 | `registry/skills.json` | `id`, `version`, `ownerBundle`, `bundles[]`, `canonicalPath`, `layer`, `skillType`, `strategy`, `origin`, `license`, `compatibility`, `contextBudget`, `evaluation`, `status`, `requiredSkills`, `relatedSkills` | Static validator, bundle resolver, installer, provenance audit |
-| `bundles/<bundle-id>.json` | Logical bundle grouping (`skills[]`, `requiredBundles[]`, `v1Core`) | Selective bundle installer & doctor |
+| `bundles/<bundle-id>.json` | Logical bundle grouping (`skills[]`, `requiredBundles[]`, `v1Release`) | Selective bundle installer & doctor |
 | `profiles/{standalone,harness}.json` | Target root, protected paths, conflict handling, safety gates | Safe installer (`standalone` vs `harness`) |
 
 ## 2. Top-Level Registry Structure (`registry/skills.json`)

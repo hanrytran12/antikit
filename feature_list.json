@@ -118,17 +118,17 @@
         "evals/scenarios/README.md and representative scenario specs (project-ideation.json, fastapi.json, code-review.json) exist cleanly outside Harness evaluations/ (snapshot-bound) and cover positive/negative activation, scope, context, and Harness compatibility",
         "tests/phase-2-schemas.test.mjs validates all schemas, legal files, Phase 2 docs, and scenario specs with positive and fail-closed negative tests, and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-2c-schemas-and-evaluation-iter-1.md",
+      "evidence": "Created/updated plans/phase-2c-schemas-and-evaluation.md (37L), docs/REGISTRY_SPEC.md (58L, aligned v1Release), docs/EVALUATION.md (38L), docs/RUNTIME_VALIDATION_PLAN.md (32L), docs/IMPLEMENTATION_BACKLOG.md (41L), schemas/skill-registry.schema.json (218L), schemas/bundle.schema.json (56L), schemas/profile.schema.json (87L), schemas/eval-scenario.schema.json (118L), evals/scenarios/README.md (16L), evals/scenarios/project-ideation.json (91L), evals/scenarios/fastapi.json (90L), evals/scenarios/code-review.json (89L), and tests/phase-2-schemas.test.mjs (177L). Verified via: npm run check (73 files, 0 issues), npm test (12/12 pass: 'all Phase 2 JSON schemas exist, use pure LF, and follow Draft 2020-12 strict structure', 'Apache-2.0 legal artifacts and all 12 Phase 2 docs plus evals/scenarios/README.md pass hygiene checks', 'all three Phase 3 representative evaluation scenarios under evals/scenarios/ are valid and NOT_RUN', 'Phase 2 schema validators fail closed on malformed scenarios, registry entries, and unsafe profiles', 'hasCrlfBytes detects CR bytes and accepts pure LF', 'countLines counts newline-delimited lines accurately', 'verifyRepository passes on the live antikit workspace', 'verifyRepository fails on CRLF (incl. LICENSE), invalid JSON once, and >= 200-line scripts/src/research files', 'verifyRepository fails when required JSON manifests are missing', 'all required and present research/*.md documents use pure LF and stay under 200 lines', 'research/skill-inventory.json matches Gate A reconciled counts and canonical security-review ownership', 'validateSkillInventoryData fails closed on license, trimmed boilerplate, AUTHOR rev, summary, bundles, and chained MERGE'), bash init.sh (27/0; 12 docs markdown files), bash tools/audit-harness.sh . (35/0), bash tools/ci-verify.sh --static . (12/0), bash tools/ci-verify.sh --state . (2/0), npx harness scope-check --json (inScope: true, violations: []), npx harness verify --json (valid: true).",
+      "testedAt": "2026-12-02T20:56:56.593Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-02T21:03:22.896Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261202205231-10e98d16",
+      "snapshotHash": "sha256:9ebbe3d8254b388ccf4096f7b46afd2f7af9e0cb763fa8438e2911090fb1c667",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-2c-schemas-and-evaluation-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.78/5, min 4, Evidence Quality 5/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 56, gitHead 88d70b49), scope-check (inScope: true), npm run check (74/0), npm test (12/12 verbatim), init.sh (27/0, 12 docs), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, recursive Draft 2020-12 audit across all 4 schemas (0 issues, v1Release aligned), 3/3 snapshot-bound NOT_RUN scenarios schema-valid, 100% Gate A count & 27/27 V1 skill parity in IMPLEMENTATION_BACKLOG.md, 5/5 valid links, 33 in-memory + isolated tmpdir adversarial probes, untouched historical evaluations/*, and zero Phase 3 or Harness Core edits. Non-blocking notes: replace d:\\antikit in RUNTIME_VALIDATION_PLAN.md L11 with <workspace-root>, fix (Section 3.4) ref in IMPLEMENTATION_BACKLOG.md L19, harden 4 test-helper edge checks + bundle validator in Phase 3 src/validator/, align LICENSE.txt vs NOTICE.txt noticePath pattern in Phase 3A."
     }
   ]
 }

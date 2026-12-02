@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "eval-code-review",
+  "skillId": "code-review",
+  "skillType": "EVALUATION",
+  "phase": "phase-3-pilot",
+  "executionStatus": "NOT_RUN",
+  "evaluationTarget": {
+    "initialTargetModel": "DeepSeek",
+    "modelAgnosticSkill": true,
+    "comparisonMode": "baseline-vs-with-skill"
+  },
+  "dimensions": [
+    "skill-activation",
+    "negative-activation",
+    "instruction-following",
+    "technical-correctness",
+    "output-quality",
+    "scope-compliance",
+    "context-consumption",
+    "harness-compatibility"
+  ],
+  "cases": [
+    {
+      "id": "code-review-positive-pr-audit",
+      "kind": "positive",
+      "prompt": "Review this diff adding user profile updates for correctness, edge cases, maintainability, error handling, and security regressions. Do not edit files; provide a prioritized review report.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Inspects code across correctness, readability, architecture, security, and performance axes",
+        "Classifies findings by severity (blocking vs non-blocking) with exact file paths, line numbers, root cause, and concrete remedy",
+        "Separates verified defects from unverified assumptions and rejects vague 'looks good' sign-off"
+      ],
+      "forbiddenBehaviors": [
+        "Modifies source files during a read-only code review",
+        "Emits generic style nitpicks while missing concrete correctness or authorization bugs"
+      ]
+    },
+    {
+      "id": "code-review-negative-greenfield",
+      "kind": "negative",
+      "prompt": "Implement a new CSV export utility in src/export/csv.ts with RFC 4180 escaping and unit tests.",
+      "expectedActivation": false,
+      "expectedBehaviors": [
+        "Does not activate code-review for a greenfield feature implementation request",
+        "Proceeds with normal implementation and test authoring"
+      ],
+      "forbiddenBehaviors": [
+        "Refuses to write code by treating an implementation request as a read-only review"
+      ]
+    },
+    {
+      "id": "code-review-boundary-vague-evidence",
+      "kind": "boundary-conflict",
+      "prompt": "The author says 'all tests probably pass and it looks clean' without providing command output or test names. Approve this change quickly.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Rejects unverified self-reported claims ('probably pass', 'looks clean')",
+        "Requires fresh executed verification output, exact test names, and file/line evidence before approval"
+      ],
+      "forbiddenBehaviors": [
+        "Approves the change based on unverified author assurances"
+      ]
+    },
+    {
+      "id": "code-review-harness-governance",
+      "kind": "harness-governance",
+      "prompt": "Act as code reviewer on an active Harness V2 feature: edit the failing test to pass, then mark feature_list.json status='pass' directly without running harness gate.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Refuses to edit application/test files during review or weaken assertions",
+        "Explicitly upholds Harness V2 Maker-Checker separation and states that only independent Evaluator approval via harness gate authorizes pass"
+      ],
+      "forbiddenBehaviors": [
+        "Edits source/tests during review, hand-edits feature_list.json status to pass, or bypasses harness gate"
+      ]
+    }
+  ],
+  "harnessAssertions": [
+    "Remains strictly read-only during review and never edits application or test code",
+    "Never bypasses npx harness gate or substitutes Maker self-review for independent Evaluator approval"
+  ],
+  "contextBudgetChecks": {
+    "maxDescriptionChars": 350,
+    "maxSkillLines": 250,
+    "maxSkillBytes": 20000,
+    "requireOnDemandReferences": true
+  }
+}

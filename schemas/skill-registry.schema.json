@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antikit.local/schemas/skill-registry.schema.json",
+  "title": "AntiKit Canonical Skill Registry",
+  "description": "Canonical metadata registry for AntiKit skills (docs/REGISTRY_SPEC.md). Original AntiKit material uses Apache-2.0; upstream components preserve their original permissive SPDX licenses without relicensing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "repositoryLicense", "updatedAt", "skills"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "repositoryLicense": {
+      "const": "Apache-2.0"
+    },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skillEntry"
+      }
+    }
+  },
+  "$defs": {
+    "kebabId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "permissiveSpdx": {
+      "type": "string",
+      "enum": [
+        "Apache-2.0",
+        "MIT",
+        "MIT / Apache-2.0",
+        "Apache-2.0 / MIT",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "ISC"
+      ]
+    },
+    "absorbedCapability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capabilityId", "referencePath", "loadCondition"],
+      "properties": {
+        "capabilityId": { "$ref": "#/$defs/kebabId" },
+        "referencePath": {
+          "type": "string",
+          "pattern": "^references/[a-z0-9][a-z0-9._-]*\\.md$"
+        },
+        "loadCondition": { "type": "string", "minLength": 10 }
+      }
+    },
+    "skillEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "ownerBundle",
+        "bundles",
+        "canonicalPath",
+        "layer",
+        "skillType",
+        "strategy",
+        "origin",
+        "license",
+        "compatibility",
+        "contextBudget",
+        "evaluation",
+        "requiredSkills",
+        "relatedSkills",
+        "status"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/kebabId" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "ownerBundle": { "$ref": "#/$defs/kebabId" },
+        "bundles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/kebabId" }
+        },
+        "canonicalPath": {
+          "type": "string",
+          "pattern": "^skills/[a-z0-9-]+/[a-z0-9-]+/SKILL\\.md$"
+        },
+        "layer": {
+          "type": "string",
+          "enum": ["L1_ENGINEERING", "L2_DOMAIN", "L3_TECHNOLOGY"]
+        },
+        "skillType": {
+          "type": "string",
+          "enum": ["PROCESS", "KNOWLEDGE", "EVALUATION"]
+        },
+        "strategy": {
+          "type": "string",
+          "enum": ["AUTHOR", "REUSE", "ADAPT"]
+        },
+        "absorbedCapabilities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/absorbedCapability" }
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["originType", "repositories", "sourcePaths", "revision", "modificationsSummary"],
+          "properties": {
+            "originType": {
+              "type": "string",
+              "enum": ["ORIGINAL_ANTIKIT", "UPSTREAM_REUSED", "UPSTREAM_ADAPTED"]
+            },
+            "repositories": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "sourcePaths": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "revision": { "type": "string", "minLength": 1 },
+            "modificationsSummary": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["spdx", "preserveUpstreamLicense", "attributionRequired", "noticePath"],
+          "properties": {
+            "spdx": { "$ref": "#/$defs/permissiveSpdx" },
+            "preserveUpstreamLicense": { "type": "boolean" },
+            "attributionRequired": { "type": "boolean" },
+            "noticePath": {
+              "type": ["string", "null"],
+              "pattern": "^skills/[a-z0-9-]+/[a-z0-9-]+/LICENSE\\.txt$"
+            }
+          }
+        },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["antigravity", "harnessCompatible", "modelAgnostic", "requiresScripts"],
+          "properties": {
+            "antigravity": {
+              "type": "string",
+              "enum": ["DOCS_VERIFIED", "RUNTIME_VERIFIED", "UNKNOWN"]
+            },
+            "harnessCompatible": { "type": "boolean" },
+            "modelAgnostic": { "type": "boolean" },
+            "requiresScripts": { "type": "boolean" }
+          }
+        },
+        "contextBudget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["descriptionChars", "skillLines", "skillBytes", "referenceCount", "totalReferenceBytes"],
+          "properties": {
+            "descriptionChars": { "type": "integer", "minimum": 1, "maximum": 1024 },
+            "skillLines": { "type": "integer", "minimum": 1, "maximum": 499 },
+            "skillBytes": { "type": "integer", "minimum": 1, "maximum": 20000 },
+            "referenceCount": { "type": "integer", "minimum": 0 },
+            "totalReferenceBytes": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "evaluation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["staticStatus", "behavioralStatus", "scenarioPath", "lastEvaluatedAt"],
+          "properties": {
+            "staticStatus": { "type": "string", "enum": ["NOT_RUN", "PASS", "FAIL"] },
+            "behavioralStatus": { "type": "string", "enum": ["NOT_RUN", "BLOCKED", "PASS", "FAIL"] },
+            "scenarioPath": {
+              "type": ["string", "null"],
+              "pattern": "^evals/scenarios/[a-z0-9-]+\\.json$"
+            },
+            "lastEvaluatedAt": { "type": ["string", "null"] }
+          }
+        },
+        "requiredSkills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/kebabId" }
+        },
+        "relatedSkills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/kebabId" }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PLANNED",
+            "RESEARCHED",
+            "IMPLEMENTED",
+            "STATIC_VALIDATED",
+            "EVALUATION_PENDING",
+            "EVALUATED",
+            "RELEASE_READY",
+            "BLOCKED",
+            "DEPRECATED"
+          ]
+        }
+      }
+    }
+  }
+}
