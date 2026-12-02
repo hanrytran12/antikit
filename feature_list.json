@@ -92,17 +92,17 @@
         "docs/ARCHITECTURE.md, docs/SKILL_STANDARD.md, docs/REGISTRY_SPEC.md, docs/BUNDLES_AND_PROFILES.md, docs/LICENSING.md, docs/ANTIGRAVITY_COMPATIBILITY.md, and docs/HARNESS_INTEGRATION.md exist (<200 lines each, pure LF) and specify canonical skill ownership, granularity criteria, measurable context efficiency, line-limit resolution without Harness Core changes, security boundaries, and research-driven AUTHOR/REUSE rules",
         "Zero Phase 3 representative skills, production installer code, or Harness Core modifications are introduced, and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-2b-standards-and-licensing-iter-1.md",
+      "evidence": "Created/updated plans/phase-2b-standards-and-licensing.md (34L), root LICENSE (201L verbatim official Apache-2.0, LF), NOTICE (36L, LF), THIRD_PARTY_LICENSES.md (37L, LF), package.json (18L, added license: Apache-2.0), docs/ARCHITECTURE.md (41L, LF), docs/SKILL_STANDARD.md (62L, LF), docs/REGISTRY_SPEC.md (58L, LF), docs/BUNDLES_AND_PROFILES.md (57L, LF), docs/LICENSING.md (35L, LF), docs/ANTIGRAVITY_COMPATIBILITY.md (43L, LF), and docs/HARNESS_INTEGRATION.md (46L, LF). Verified via: npm run check (58 files, 0 issues), npm test (8/8 pass: 5 baseline tests + 3 research-inventory tests), bash init.sh (27/0; 9 docs markdown files), bash tools/audit-harness.sh . (35/0), bash tools/ci-verify.sh --static . (12/0), bash tools/ci-verify.sh --state . (2/0), npx harness scope-check --json (inScope: true, violations: []), npx harness verify --json (valid: true).",
+      "testedAt": "2026-12-02T20:43:48.922Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-02T20:48:55.361Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261202203834-f17f3e3c",
+      "snapshotHash": "sha256:3d30340adeea70aba7c850e237a93e883b0a2642f4456d4e1cf7180b48efbb8b",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-2b-standards-and-licensing-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.78/5, min 4, Evidence Quality 4/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 43, gitHead 646ffaf7), scope-check (inScope: true), npm run check (59/0), npm test (8/8), init.sh (27/0), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, verbatim Apache-2.0 LICENSE vs apache.org, 100% SHA parity across 17 pinned SHAs, 12-bundle table arithmetic (113 distinct, 7 merges, 27+3 V1, canonical security-review), Decision A2 Vercel hold nuance, 7/7 relative links, 0 leaks, isolated CRLF/line-limit probes, untouched evaluations/*, and zero Phase 2C/3+ or Harness Core edits. Non-blocking notes: reconcile v1Core vs v1Release in Phase 2C bundle schema/docs, include MIT notices inside standalone installed skill folders in Phase 3/8, minor Phase 0-2 timing phrasing in ARCHITECTURE.md L35, list exact passing test names in evidence."
     },
     {
       "id": "phase-2c-schemas-and-evaluation",

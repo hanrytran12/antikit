@@ -44,3 +44,14 @@
 - Completed `phase-2a-gate-a-reconciliation` (`PASS`, Iter 1, avg `4.78/5.00`, min `4`, Evidence `5/5 SPECIFIC`, `0` blocking, bound snapshot `sha256:e2e9c8b6fa99dd0855d7f50822de54ece2709397c40b5907c28efe5ce13544f4`, report `evaluations/evaluation-report-phase-2a-gate-a-reconciliation-iter-1.md`): reconciled all Gate A decisions (A1-A6), resolved canonical `security-review` ownership across `security` & `core`, verified exact counts (`113` distinct catalog skills, `27` distinct V1 + `3` consolidated), and resolved all 3 Phase 1 Evaluator validator findings.
 
 **Next**: Execute `phase-2b-standards-and-licensing` (root Apache-2.0 `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.md`, updated `docs/ARCHITECTURE.md`, and foundational Phase 2 specifications).
+
+## Session 4 - Phase 2B Standards, Compatibility & Legal Artifacts (2026-12-03)
+
+**Date**: 2026-12-03
+**Goal**: Complete `phase-2b-standards-and-licensing` under Harness V2 Maker-Checker governance
+**What was done**:
+- Added verbatim official Apache-2.0 `LICENSE` (201L, SHA-256 verified against apache.org), `NOTICE` (36L), `THIRD_PARTY_LICENSES.md` (37L), and `license: "Apache-2.0"` in `package.json`.
+- Updated `docs/ARCHITECTURE.md` (41L) and authored `docs/SKILL_STANDARD.md` (62L), `docs/REGISTRY_SPEC.md` (58L), `docs/BUNDLES_AND_PROFILES.md` (57L), `docs/LICENSING.md` (35L), `docs/ANTIGRAVITY_COMPATIBILITY.md` (43L), and `docs/HARNESS_INTEGRATION.md` (46L).
+- Passed independent Maker-Checker review (`phase-2b-standards-and-licensing-iter-1`, **PASS**, avg `4.78/5.00`, min `4`, Evidence `4/5 SPECIFIC`, `0` blocking, bound snapshot `sha256:3d30340adeea70aba7c850e237a93e883b0a2642f4456d4e1cf7180b48efbb8b`, report `evaluations/evaluation-report-phase-2b-standards-and-licensing-iter-1.md`).
+
+**Next**: Execute `phase-2c-schemas-and-evaluation` (JSON Schemas, evaluation methodology, representative Phase 3 scenarios under snapshot-bound `evals/scenarios/`, live runtime validation plan, revised implementation backlog, and schema validation tests), then stop at **Gate B**.

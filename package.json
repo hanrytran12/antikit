@@ -2,6 +2,7 @@
   "name": "antikit",
   "version": "0.1.0",
   "private": true,
+  "license": "Apache-2.0",
   "description": "Curated, modular, research-driven, and evaluated Agent Skill Toolkit for Google Antigravity.",
   "type": "module",
   "engines": {

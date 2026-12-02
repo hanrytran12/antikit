@@ -1,35 +1,41 @@
 # Architecture — AntiKit
 
-> Responsibility separation, verified platform boundaries, and proposed toolkit layout for `antikit`.
-> Items marked `PROPOSED` await Gate A / Gate B human approval before implementation.
+> Status: `PROPOSED` (Phase 2 Architecture Specification awaiting Gate B Approval; verified platform facts tagged `VERIFIED`).
 
-## Strict Separation of Responsibilities
+## 1. Strict Separation of Responsibilities (`VERIFIED`)
 | Layer | Owner | Authoritative Scope |
 |-------|-------|---------------------|
-| Execution Platform | Google Antigravity | Model execution, native tools, skill/rule/plugin discovery, sandboxing, UI/CLI surfaces |
-| Governance Runtime | Antigravity Harness V2 (`node_modules/antigravity-harness`) | Single-feature state machine, Maker-Checker orchestration, snapshot-bound `harness gate`, scope guard, crash recovery, JSONL audit logs |
-| Engineering Toolkit | AntiKit (`this repository`) | Modular skills, references, templates, skill registry, logical bundles, static validation, evaluation assets, safe installer |
+| Execution Platform | Google Antigravity | Model execution, native tools, skill/rule/plugin discovery, sandboxing, App/CLI/IDE surfaces |
+| Governance Runtime | Antigravity Harness V2 (`node_modules/antigravity-harness`) | Single-feature state machine, Maker-Checker orchestration, snapshot-bound `harness gate`, scope guard, crash recovery, audit logs |
+| Engineering Toolkit | AntiKit (`this repository`) | Modular skills, references, templates, canonical metadata registry, logical bundles, profiles, static validation, evaluation assets, safe installer |
 
-AntiKit **never** modifies Harness Core internals, mutates `.harness/runtime-state.json`, sets `feature_list.json` `status = "pass"`, weakens tests, or overrides root `AGENTS.md`.
+AntiKit **never** introduces a separate Agent Runtime, **never** implements multi-provider adapters (Claude Code, Codex, Cursor, Windsurf), **never** hardcodes LLM providers or model IDs, and **never** modifies Harness Core, `.harness/runtime-state.json`, `AGENTS.md`, or `feature_list.json` pass authorization.
 
-## Verified Antigravity Discovery vs Harness Layout
-- **VERIFIED (Antigravity live docs)**: Antigravity discovers workspace skills one level deep under `.agents/skills/<name>/SKILL.md` (legacy `.agent/skills/`) or via `.agents/skills.json`, and global skills under `~/.gemini/config/skills/<name>/SKILL.md`.
-- **VERIFIED (Antigravity limits)**: 800-line / 46,080-byte per-read ceiling, 24,000-byte preloaded body limit, and 20,000-token shared customization budget (evicts largest descriptions to name-only on overflow).
-- **VERIFIED (Harness V2 layout)**: Harness scripts (`init.sh`, `tools/audit-harness.sh`) check root `skills/*/SKILL.md` (currently `skills/harness-creator/SKILL.md`). AntiKit source layout is decoupled from installed target layout so the installer maps skills cleanly into `.agents/skills/` without colliding with Harness root files.
+## 2. Three-Layer Composable Skill Architecture & Canonical Ownership
+- **Conceptual Layers**: `L1_ENGINEERING` (stack-independent engineering craft), `L2_DOMAIN` (cross-stack disciplines), `L3_TECHNOLOGY` (framework/database/tool expertise).
+- **Primary Types**: `PROCESS` (task methodology), `KNOWLEDGE` (technical guidance & patterns), `EVALUATION` (assessment rubrics & checklists).
+- **Canonical Skill Ownership (`VERIFIED` Gate A Policy)**:
+  - Every distinct skill has **exactly one** canonical implementation at `skills/<owner-bundle>/<skill-id>/SKILL.md`.
+  - Multiple logical bundles may reference the same canonical skill ID in `bundles/<bundle-id>.json` (e.g., `security-review` is owned by `security` and referenced by both `security` and `core`).
+  - Duplicate skill directories and independently evolving copies of the same skill are strictly forbidden.
+  - `SKILL.md` frontmatter owns activation metadata (`name`, `description`); `registry/skills.json` owns lifecycle, canonical path, bundle membership, provenance, and licensing; `bundles/*.json` owns bundle grouping; `profiles/*.json` owns installation target & protection rules.
 
-## Repository Layout
-- **Active (Phase 0-1)**: Harness root governance files, `docs/`, `plans/`, `evaluations/`, `scripts/` (repo verification), `tests/` (baseline & research validation), and `research/` (Phase 0-1 research artifacts).
-- **PROPOSED (Phase 2+, pending Gate A/B)**: `skills/<layer-or-bundle>/<skill-id>/`, `bundles/*.json`, `registry/skills.json`, `profiles/{standalone,harness}.json`, `evaluations/{scenarios,rubrics,reports}/` (separate from Harness `evaluations/evaluation-*` artifacts), `src/{validator,manifest,installer}/`, `bin/`.
+## 3. Skill Granularity Policy
+Consolidation is **never** performed merely to reduce total skill count. Every proposed merge or split is evaluated across 8 explicit criteria: (1) independent activation boundaries, (2) independent engineering use cases, (3) responsibility overlap, (4) reference-loading efficiency, (5) composability, (6) maintenance cost, (7) effective context consumption, and (8) behavioral evaluation evidence. A skill remains independent whenever it provides a meaningful capability activatable without a proposed parent skill. Applying Gate A Decisions A3–A4 yields **113 distinct catalog skills** (`120` capability entries, `7` approved consolidations) and **27 distinct V1 skills + 3 consolidated V1 references**.
 
-## Conflict Resolution Hierarchy (PROPOSED)
-1. Platform and safety constraints
-2. Human-approved project requirements and authorization
-3. Harness governance and approved execution scope
-4. Project-specific engineering conventions
-5. Task-specific AntiKit skill instructions
-6. General recommendations and optional practices
+## 4. Measurable Context Efficiency & Line-Limit Reconciliation
+- **Verified Platform Constraints (`VERIFIED` Antigravity Docs)**: 800-line / 46,080-byte per-read ceiling, 24,000-byte preloaded body limit, and 20,000-token shared customization budget across active skills, subagents, workflows, and MCP tools (overflow evicts largest descriptions to name-only).
+- **Six Distinct Context Metrics**: AntiKit tracks (1) installed skill count, (2) discovery metadata size, (3) active skill description size, (4) loaded `SKILL.md` body size, (5) on-demand loaded reference size, and (6) total effective context consumption. Lowering skill count alone does not reduce effective context if descriptions or loaded bodies bloat.
+- **Line-Limit Policy Reconciliation (Zero Harness Core Changes)**:
+  - Harness V2 `tools/audit-harness.sh` enforces `< 200` lines only on 15 core Harness files (`AGENTS.md`, `ANTIGRAVITY.md`, `docs/{ARCHITECTURE,PRODUCT,RELIABILITY}.md`, etc.).
+  - AntiKit's `scripts/verify-repo.mjs` enforces `< 200` lines and pure LF on repository source (`src/`, `scripts/`), tests (`tests/`), plans (`plans/`), research (`research/`), and documentation (`docs/`).
+  - AntiKit skill content under `skills/<owner-bundle>/<skill-id>/SKILL.md` follows the dedicated Skill Content Policy (`docs/SKILL_STANDARD.md`): target `<= 250` lines (prefer `< 200` when lossless), hard cap `< 500` lines and `<= 20,000` bytes (safely under Antigravity's 24 KB preload truncation). Verbatim OSI license files (`LICENSE`, `LICENSE.txt`) and machine-readable JSON schemas/inventories are exempt from line caps.
 
-## Repository Hygiene Constraints
-- Zero unnecessary runtime dependencies; Node.js >= 22 ESM modules with named exports.
-- Source, test, script, plan, and human-facing docs stay strictly `< 200` lines with pure LF (`\n`).
-- Machine-readable JSON inventories/state (`feature_list.json`, `research/skill-inventory.json`, `.harness/*.json`) and immutable Harness evaluation artifacts are exempt from the 200-line cap.
+## 5. Repository Layout & Snapshot-Bound Evaluation Isolation
+- **Active (Phase 0–2)**: Harness governance root files, `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.md`, `docs/`, `research/`, `schemas/`, `evals/scenarios/`, `plans/`, `evaluations/` (Harness immutable verdicts only), `scripts/`, `tests/`.
+- **Planned (Phase 3+, Pending Gate B/C/D)**: `skills/<owner-bundle>/<skill-id>/`, `registry/skills.json`, `bundles/*.json`, `profiles/{standalone,harness}.json`, `src/{validator,manifest,installer}/`, `bin/`.
+- **Why `evals/` Is Separate from `evaluations/` (`VERIFIED`)**: `node_modules/antigravity-harness/dist/src/shared/snapshot-hash.js` excludes root `evaluations/**` from `snapshotHash` because Harness reserves `evaluations/` for immutable Evaluator reports/records. Storing AntiKit skill behavioral scenarios/rubrics/pilot reports under `evals/` keeps them 100% snapshot-bound and collision-free with zero Harness Core modifications.
+
+## 6. Security Boundaries & Conflict Resolution Hierarchy
+- **Five-Layer Security Model** (detailed in `docs/HARNESS_INTEGRATION.md`): (1) Advisory skill instructions (behavioral guidance only — NOT a trusted security control), (2) Static validation, (3) Harness V2 runtime enforcement, (4) Human authorization, (5) OS-level isolation.
+- **Conflict Resolution Order**: (1) Platform & safety constraints > (2) Human-approved project requirements & authorization > (3) Harness V2 governance & approved feature scope > (4) Project engineering conventions > (5) Task-specific AntiKit skill instructions > (6) General recommendations. Unreconcilable conflicts must stop the affected action and report explicitly.

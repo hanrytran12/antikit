@@ -1,0 +1,36 @@
+AntiKit — Agent Skill Toolkit for Google Antigravity
+Copyright 2026 AntiKit Contributors
+
+Original AntiKit artifacts (documentation, schemas, validation tooling,
+evaluation scenarios, and independently authored skills) are licensed under
+the Apache License, Version 2.0 (see root LICENSE).
+
+===============================================================================
+COMPONENT-LEVEL LICENSING POLICY
+===============================================================================
+
+AntiKit does NOT automatically relicense third-party or upstream components.
+Every reused or adapted skill retains its original upstream license, copyright
+notice, attribution, and modification notice as documented in
+THIRD_PARTY_LICENSES.md, registry/skills.json (Phase 3+), and per-component
+LICENSE.txt / provenance sections where applicable.
+
+===============================================================================
+SPECIFICATION & STANDARD ATTRIBUTION
+===============================================================================
+
+Agent Skills Specification (https://agentskills.io/)
+Repository: https://github.com/agentskills/agentskills
+Commit: 83021e2be457a9b6679148719c1f6074f0ad975e
+License: Apache-2.0
+Role: Referenced open specification for SKILL.md format and evaluation concepts.
+
+===============================================================================
+ACTIVE THIRD-PARTY SKILL COMPONENT NOTICES (PHASE 2 BASELINE)
+===============================================================================
+
+As of Phase 2 (Standards, Attribution & Schemas), zero third-party skills are
+bundled or redistributed in this repository. Before any reused or adapted
+upstream skill is added in Phase 3+, its upstream copyright holder, pinned
+commit SHA, SPDX license, modification summary, and upstream NOTICE excerpts
+must be appended to this file and THIRD_PARTY_LICENSES.md in the same change.

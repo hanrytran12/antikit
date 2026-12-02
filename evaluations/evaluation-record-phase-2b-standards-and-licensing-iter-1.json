@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-2b-standards-and-licensing",
+  "runId": "run-20261202203834-f17f3e3c",
+  "iteration": 1,
+  "iterationId": "phase-2b-standards-and-licensing-iter-1",
+  "evaluatedAt": "2026-12-02T20:48:55.361Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:3d30340adeea70aba7c850e237a93e883b0a2642f4456d4e1cf7180b48efbb8b",
+  "gitHead": "646ffaf7b2f75d93c19f7e8787df5c53699d0e9c",
+  "reportPath": "evaluations/evaluation-report-phase-2b-standards-and-licensing-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 4,
+    "stateManagement": 5,
+    "verificationMechanisms": 5,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 4
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:3d30340adeea70aba7c850e237a93e883b0a2642f4456d4e1cf7180b48efbb8b, fileCount 43, gitHead 646ffaf7b2f75d93c19f7e8787df5c53699d0e9c"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-2b-standards-and-licensing, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 17 Git-detected changed/untracked files"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (59 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "8/8 tests passed in 191.9ms (5 repo-baseline.test.mjs + 3 research-inventory.test.mjs tests)"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (9 docs markdown files)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "docs/REGISTRY_SPEC.md (line 12) vs docs/BUNDLES_AND_PROFILES.md (line 34): Reconcile bundle boolean field naming (v1Core vs v1Release) when defining schemas/bundle.schema.json in Phase 2C and align both docs to one canonical property name.",
+      "docs/SKILL_STANDARD.md (line 15) & docs/LICENSING.md (line 25): Ensure Phase 3/8 packaging/installer includes upstream copyright and MIT permission notices inside installed .agents/skills/<skill-id>/ directories for MIT reused/adapted skills.",
+      "docs/ARCHITECTURE.md (line 35): Minor phase-timing phrasing — schemas/ and evals/scenarios/ are listed under Active (Phase 0-2) while delivered in Phase 2C.",
+      "feature_list.json & evaluation-request.md: List exact passing test names verbatim even on documentation/licensing features where no new tests are added."
+    ]
+  }
+}
