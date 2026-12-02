@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-0-1-research",
+  "runId": "run-20261202192956-44091cde",
+  "iteration": 1,
+  "iterationId": "phase-0-1-research-iter-1",
+  "evaluatedAt": "2026-12-02T19:49:10.000Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "FAIL",
+  "snapshotHash": "sha256:be4ca74b7913241a25a64c1a364931ca77ddbc57a5faaeae16888bfb274051f1",
+  "gitHead": null,
+  "reportPath": "evaluations/evaluation-report-phase-0-1-research-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 2,
+    "stateManagement": 5,
+    "verificationMechanisms": 3,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 4
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:be4ca74b7913241a25a64c1a364931ca77ddbc57a5faaeae16888bfb274051f1, fileCount 32, gitHead null"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-0-1-research, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --files \"plans/phase-0-1-research.md,research/REPOSITORY_ASSESSMENT.md,research/COMPATIBILITY_REPORT.md,research/SOURCE_INVENTORY.md,research/LICENSE_AUDIT.md,research/SKILL_INVENTORY.md,research/skill-inventory.json,research/GAP_ANALYSIS.md,research/ARCHITECTURE_PROPOSAL.md,research/V1_BACKLOG_PROPOSAL.md,tests/research-inventory.test.mjs,feature_list.json\" --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across all 12 submitted files"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (42 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "8/8 tests passed (5 repo-baseline tests + 3 research-inventory tests)"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [
+      "research/V1_BACKLOG_PROPOSAL.md (line 18): Heading states 'Remaining 8 Distinct Skills' while line 19 lists 9 distinct skills, making batch heading counts sum to 24 instead of 25.",
+      "research/skill-inventory.json: 11 ADAPT entries (backend-performance, ai-guardrails, ux-audit, docker, threat-modeling, secrets-management, dependency-security, privacy-engineering, expo, mobile-distribution, contract-testing) and 7 upstream-backed MERGE entries (responsive-design, embedding-retrieval, visual-design, dashboard-design, deployment-strategy, owasp-security, regression-testing) carry copy-pasted AUTHOR boilerplate ('None when authored natively for Antigravity.') in platformSpecificAssumptions, contradicting upstream platform coupling documented in SOURCE_INVENTORY.md and GAP_ANALYSIS.md.",
+      "research/skill-inventory.json: 5 V2/V3 ADAPT entries (frontend-performance, backend-performance, ux-audit, expo, mobile-distribution) cite tree enumeration / path presence only in researchEvidence while asserting unread methodology/workflow quality in qualityAssessment without inspecting SKILL.md bodies or flagging pending body inspection in remainingUncertainties.",
+      "tests/research-inventory.test.mjs (validateSkillInventoryData): Fails open on Probes 7-9 — uses a license denylist instead of an explicit permissive allowlist for REUSE/ADAPT (allowing 'Proprietary'/'UNKNOWN'/'ORIGINAL_PENDING_GATE_A'), permits chained MERGE->MERGE targets, and omits per-bundle actual skillCount, summary.*Counts, and overlapWithOtherSkills referential integrity checks."
+    ],
+    "nonBlocking": [
+      "research/SKILL_INVENTORY.md: Rows 40, 88, 89, 90, 91 display raw 'ORIGINAL_PENDING_GATE_A (official-...)' instead of the human-readable 'Original (Official Docs)' label used on AUTHOR rows.",
+      "tests/research-inventory.test.mjs: Dynamically validate all research/*.md files (beyond REQUIRED_DOCS) for pure LF and < 200 lines so future research markdown files cannot bypass the line cap.",
+      "research/skill-inventory.json: All 120 entries currently set technicalRelevance to 'HIGH'; optional HIGH/MEDIUM differentiation could refine Gate A prioritization."
+    ]
+  }
+}

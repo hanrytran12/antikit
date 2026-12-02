@@ -1,0 +1,17 @@
+{
+  "name": "antikit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Curated, modular, research-driven, and evaluated Agent Skill Toolkit for Google Antigravity.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "check": "node scripts/verify-repo.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "antigravity-harness": "github:hanrytran12/antigravity-harness#feat/cli-scaffold-packaging"
+  }
+}

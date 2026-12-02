@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "initial-setup",
+  "runId": "run-20261202192021-12f58264",
+  "iteration": 1,
+  "iterationId": "initial-setup-iter-1",
+  "evaluatedAt": "2026-12-02T19:26:35.486Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:14587fbf84c43549dbb934a83c548b31ed59cfe6b1c5469b1d3788b8441b5816",
+  "gitHead": null,
+  "reportPath": "evaluations/evaluation-report-initial-setup-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 5,
+    "stateManagement": 5,
+    "verificationMechanisms": 4,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 5
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:14587fbf84c43549dbb934a83c548b31ed59cfe6b1c5469b1d3788b8441b5816, fileCount 21, gitHead null"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: initial-setup, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --files \"plans/initial-setup.md,package.json,scripts/verify-repo.mjs,tests/repo-baseline.test.mjs,docs/PRODUCT.md,docs/ARCHITECTURE.md,feature_list.json\" --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across all 7 submitted files"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (29 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "5/5 tests passed (hasCrlfBytes, countLines, live workspace, CRLF/JSON/200-line failure, missing manifests)"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    },
+    {
+      "command": "npx harness bootstrap --verify-only --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": false,
+      "summary": "ok: true, pass: 27, fail: 0, skip: 1, na: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "scripts/verify-repo.mjs: LINE_LIMIT_DIRS covers docs, scripts, tests, plans for .md/.mjs/.ts/.sh; add src and .js before Phase 2+ code lands.",
+      "scripts/verify-repo.mjs: malformed package.json or feature_list.json emits two duplicate invalid-JSON error lines (still fails closed cleanly).",
+      "package-lock.json: scaffolded lockfile omits top-level version/engines metadata added to package.json (devDependencies match identically).",
+      "tests/repo-baseline.test.mjs: expand regression tests to cover non-object root manifests ([]/null), exact 199-vs-200 line boundary, lone CR bytes, and CLI exit code 1."
+    ]
+  }
+}

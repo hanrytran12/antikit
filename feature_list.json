@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "2.0.0",
+  "project": "antikit",
+  "description": "antikit feature roadmap governed by Antigravity Harness V2.",
+  "features": [
+    {
+      "id": "initial-setup",
+      "name": "Initial Project Setup",
+      "description": "Configure verification scripts, product/architecture docs, and baseline checks for antikit.",
+      "priority": "P0",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "package.json defines passing non-placeholder check and test scripts",
+        "docs/PRODUCT.md and docs/ARCHITECTURE.md reflect the real application architecture and scope",
+        "bash init.sh, bash tools/audit-harness.sh ., and npx harness verify --json exit 0"
+      ],
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-initial-setup-iter-1.md",
+      "evidence": "Modified package.json, docs/PRODUCT.md, docs/ARCHITECTURE.md, feature_list.json; created plans/initial-setup.md, scripts/verify-repo.mjs, tests/repo-baseline.test.mjs. Verified via: npm run check (28 files, 0 issues), npm test (5/5 pass: 'hasCrlfBytes detects CR bytes and accepts pure LF', 'countLines counts newline-delimited lines accurately', 'verifyRepository passes on the live antikit workspace', 'verifyRepository fails on CRLF, invalid JSON, and >= 200-line script files', 'verifyRepository fails when required JSON manifests are missing'), bash init.sh (27 passed, 0 failed), bash tools/audit-harness.sh . (35 passed, 0 failed), bash tools/ci-verify.sh --static . (12 passed, 0 failed), bash tools/ci-verify.sh --state . (2 passed, 0 failed), npx harness scope-check --files ... --json (inScope: true, violations: []), npx harness verify --json (valid: true).",
+      "testedAt": "2026-12-02T19:22:33.587Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-02T19:26:35.486Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261202192021-12f58264",
+      "snapshotHash": "sha256:14587fbf84c43549dbb934a83c548b31ed59cfe6b1c5469b1d3788b8441b5816",
+      "evaluationRecordPath": "evaluations/evaluation-record-initial-setup-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.89/5, min 4, 0 blocking). Independently verified bound snapshot, scope-check, npm run check/test (5/5), init.sh (27/0), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, and 6 isolated adversarial probes. Non-blocking notes: add src/.js to LINE_LIMIT_DIRS before Phase 2+, deduplicate invalid-JSON errors on root manifests, sync package-lock metadata on next dep update, expand negative test matrix."
+    },
+    {
+      "id": "phase-0-1-research",
+      "name": "Phase 0-1 Inspection, Research, Licensing, and 120-Skill Inventory",
+      "description": "Deliver verified Phase 0 repository/compatibility assessments and Phase 1 source inventory, license audit, gap/overlap analysis, 120-skill machine/human inventories, architecture proposal, and V1 backlog proposal for Gate A human approval.",
+      "priority": "P0",
+      "dependencies": [
+        "initial-setup"
+      ],
+      "acceptanceCriteria": [
+        "research/REPOSITORY_ASSESSMENT.md and research/COMPATIBILITY_REPORT.md document verified Phase 0 repo, Harness, project-ideation, and Antigravity discovery findings with VERIFIED/ASSUMPTION/PROPOSED/UNKNOWN labels",
+        "research/SOURCE_INVENTORY.md and research/LICENSE_AUDIT.md document all 7 primary repos, agentskills.io, antigravity.google/docs, and discovered OSS repos with exact commit SHAs, inspected files, and per-skill license classifications",
+        "research/skill-inventory.json and research/SKILL_INVENTORY.md cover all 12 bundles and 120 proposed skills with all 18 required fields and zero unverified/license-blocked reuse recommendations",
+        "research/GAP_ANALYSIS.md, research/ARCHITECTURE_PROPOSAL.md, and research/V1_BACKLOG_PROPOSAL.md document overlaps, proposed consolidations, architecture, V1 priorities, open questions, and Gate A human decisions",
+        "tests/research-inventory.test.mjs validates all 120 skill entries, required fields, provenance, and license rules, and all mandatory Harness checks exit 0"
+      ],
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-0-1-research-iter-2.md",
+      "evidence": "Iter 2 resolved all 4 Iter-1 blocking issues and all 3 non-blocking notes across plans/phase-0-1-research.md (29L), research/REPOSITORY_ASSESSMENT.md (41L), research/COMPATIBILITY_REPORT.md (48L), research/SOURCE_INVENTORY.md (33L), research/LICENSE_AUDIT.md (42L), research/SKILL_INVENTORY.md (138L), research/skill-inventory.json (4028L, 12 bundles, 120 skills, 18 fields each), research/GAP_ANALYSIS.md (39L), research/ARCHITECTURE_PROPOSAL.md (47L), research/V1_BACKLOG_PROPOSAL.md (55L; Batch 2 heading fixed to Remaining 9 Distinct Skills), and tests/research-inventory.test.mjs (188L; permissive license allowlist, chained-MERGE guard, per-bundle/summary/overlap checks, boilerplate guard, dynamic research/*.md LF/<200 check, and full negative regression suite). Inspected full upstream SKILL.md bodies for all remaining ADAPT sources (addy/performance-optimization 267L, cloudflare/web-perf 205L, microsoft/frontend-design-review 138L, expo/expo-overview 136L, expo/expo-router 235L, expo/eas-app-stores 201L, anthropics/frontend-design 71L, plus awesome-copilot java-springboot 43L, multi-stage-dockerfile 46L, postgresql-optimization 407L, threat-model-analyst 75L, agent-owasp-compliance 338L, api-breaking-change-detector 73L) and replaced all 18 upstream ADAPT/MERGE platformSpecificAssumptions boilerplate entries. Verified via: npm run check (44 files, 0 issues), npm test (8/8 pass: 5 baseline tests + 'all required and present research/*.md documents use pure LF and stay under 200 lines', 'research/skill-inventory.json covers 12 bundles and 120 valid skills with clean license/provenance rules', 'validateSkillInventoryData fails closed on license allowlist, chained MERGE, count skew, overlaps, and boilerplate'), bash init.sh (27 passed, 0 failed), bash tools/audit-harness.sh . (35 passed, 0 failed), bash tools/ci-verify.sh --static . (12 passed, 0 failed), bash tools/ci-verify.sh --state . (2 passed, 0 failed), npx harness scope-check --files ... --json (inScope: true, violations: []), npx harness verify --json (valid: true).",
+      "testedAt": "2026-12-02T20:02:07.806Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-02T20:07:37.012Z",
+      "loopIterations": 2,
+      "lastRunId": "run-20261202192956-44091cde",
+      "snapshotHash": "sha256:306f434623c12e5fbe343e40b834f8c00927693fc6c1f91b82eb56f1264602ab",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-0-1-research-iter-2.json",
+      "evaluatorNotes": "PASS (Iter 2, avg 4.89/5, min 4, Evidence Quality 5/SPECIFIC, 0 blocking). Independently verified bound snapshot, scope-check, npm run check (44/0), npm test (8/8), init.sh (27/0), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, resolution of all 4 Iter-1 blocking + 3 non-blocking items, 0 cross-doc mismatches across 120 skills/13 merges/25+5 V1 skills, 16/16 upstream SKILL.md line counts & hazards live via GitHub API, and 28 in-memory + isolated tmpdir adversarial probes. Non-blocking notes: move summary.totalBundles/totalProposedSkills checks into validateSkillInventoryData, trim boilerplate check, enforce OFFICIAL_DOCS_REV on original AUTHOR entries."
+    }
+  ]
+}

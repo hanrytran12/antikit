@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "2.0.0",
+  "updatedAt": "2026-12-02T20:08:36.973Z",
+  "activeRun": null,
+  "completedRuns": [
+    {
+      "runId": "run-20261202192021-12f58264",
+      "featureId": "initial-setup",
+      "outcome": "pass",
+      "iterations": 1,
+      "finishedAt": "2026-12-02T19:27:26.299Z",
+      "verdictKey": "run-20261202192021-12f58264:initial-setup-iter-1:evaluations/evaluation-record-initial-setup-iter-1.json",
+      "postGateCheckpoint": {
+        "checkpointId": "chk-20261202192726-0f7c3cd9",
+        "stage": "post_gate",
+        "phase": "completed",
+        "iteration": 1,
+        "snapshotHash": "sha256:14587fbf84c43549dbb934a83c548b31ed59cfe6b1c5469b1d3788b8441b5816",
+        "timestamp": "2026-12-02T19:27:26.299Z",
+        "note": "quality gate authorized PASS"
+      }
+    },
+    {
+      "runId": "run-20261202192956-44091cde",
+      "featureId": "phase-0-1-research",
+      "outcome": "pass",
+      "iterations": 2,
+      "finishedAt": "2026-12-02T20:08:36.973Z",
+      "verdictKey": "run-20261202192956-44091cde:phase-0-1-research-iter-2:evaluations/evaluation-record-phase-0-1-research-iter-2.json",
+      "postGateCheckpoint": {
+        "checkpointId": "chk-20261202200837-dc4252b0",
+        "stage": "post_gate",
+        "phase": "completed",
+        "iteration": 2,
+        "snapshotHash": "sha256:306f434623c12e5fbe343e40b834f8c00927693fc6c1f91b82eb56f1264602ab",
+        "timestamp": "2026-12-02T20:08:36.973Z",
+        "note": "quality gate authorized PASS"
+      }
+    }
+  ]
+}
