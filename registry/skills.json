@@ -315,7 +315,7 @@
       "contextBudget": {
         "descriptionChars": 274,
         "skillLines": 72,
-        "skillBytes": 7592,
+        "skillBytes": 7652,
         "referenceCount": 1,
         "totalReferenceBytes": 4157
       },
@@ -1647,7 +1647,7 @@
       "contextBudget": {
         "descriptionChars": 306,
         "skillLines": 51,
-        "skillBytes": 5128,
+        "skillBytes": 5192,
         "referenceCount": 1,
         "totalReferenceBytes": 1952
       },

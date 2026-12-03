@@ -1,23 +1,17 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-03T06:10:15.484Z",
+  "generatedAt": "2026-12-03T06:33:50.160Z",
   "activeRun": null,
-  "activeFeatureId": "phase-6-integration-validation",
+  "activeFeatureId": "phase-7-behavioral-evaluation",
   "activePlanPath": null,
   "acceptanceCriteria": [
-    "Isolated Fixture S (standalone, zero Harness runtime) and Fixture H (Harness-governed, running both bash init.sh and bash tools/audit-harness.sh . with SHA-256 protected-file invariance) validate all 27 V1 skills, 7 V1 bundles, canonical security-review deduplication, 1-level vs 2-level nested layout, forward-slash refs, Decision B3 legal preservation, and exact full-V1 context metrics",
-    "docs/MANUAL_NATIVE_VALIDATION.md (<200L, LF) provides turnkey reproducible steps for human interactive verification of native .agents/skills/ discovery and activation in Antigravity Desktop App using an isolated scratch workspace",
-    "evals/reports/phase-6-integration-validation-2026-12-03.md (<200L, LF) documents complete V1 filesystem/Harness fixture results, aligns Checks 1-10 cleanly with docs/RUNTIME_VALIDATION_PLAN.md, and preserves honest compatibility.antigravity='DOCS_VERIFIED' where native App checks remain NOT_RUN",
+    "evals/scenarios/ contains valid schema-compliant scenarios for all 27 V1 skills plus multi-step cross-skill scenarios (evals/scenarios/cross-skill-workflows.json), validated by src/validator/ and automated tests",
+    "Expanded controlled fresh-context baseline-vs-with-skill evaluations (including repeated high-risk scenarios and cross-skill compositions) execute per Decision B8 with exact model identity recorded, cleanly separating static validation, prompt-supplied eval, NOT_RUN native discovery, and BLOCKED/NOT_RUN DeepSeek status",
+    "At least one authentic evaluation-driven skill improvement cycle is executed (weakness identified -> targeted skill fix -> re-evaluated -> prior evidence preserved) and documented in evals/reports/phase-7-behavioral-evaluation-2026-12-03.md (<200L, LF) without promoting untested skills to EVALUATED or fabricating DeepSeek/native results",
     "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
   ],
-  "nextEligibleFeatureId": "phase-6-integration-validation",
+  "nextEligibleFeatureId": "phase-7-behavioral-evaluation",
   "blockedFeatures": [
-    {
-      "featureId": "phase-7-behavioral-evaluation",
-      "unresolvedDependencies": [
-        "phase-6-integration-validation"
-      ]
-    },
     {
       "featureId": "phase-8-minimal-installer",
       "unresolvedDependencies": [

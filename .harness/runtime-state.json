@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-03T06:08:29.611Z",
+  "updatedAt": "2026-12-03T06:32:05.917Z",
   "activeRun": null,
   "completedRuns": [
     {
@@ -221,6 +221,23 @@
         "iteration": 1,
         "snapshotHash": "sha256:753e82cdedb4da04c807783a0933f3bdbe942b3cc23b43e71dbb132472833818",
         "timestamp": "2026-12-03T06:08:29.611Z",
+        "note": "quality gate authorized PASS"
+      }
+    },
+    {
+      "runId": "run-20261203061030-b3ff8811",
+      "featureId": "phase-6-integration-validation",
+      "outcome": "pass",
+      "iterations": 2,
+      "finishedAt": "2026-12-03T06:32:05.917Z",
+      "verdictKey": "run-20261203061030-b3ff8811:phase-6-integration-validation-iter-2:evaluations/evaluation-record-phase-6-integration-validation-iter-2.json",
+      "postGateCheckpoint": {
+        "checkpointId": "chk-20261203063206-d2de502b",
+        "stage": "post_gate",
+        "phase": "completed",
+        "iteration": 2,
+        "snapshotHash": "sha256:090000262505f1e2bd46e457ae40ac4dbdc9089bab698f566d1d0baaa27b631b",
+        "timestamp": "2026-12-03T06:32:05.917Z",
         "note": "quality gate authorized PASS"
       }
     }

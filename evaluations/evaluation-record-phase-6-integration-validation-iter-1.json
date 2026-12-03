@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-6-integration-validation",
+  "runId": "run-20261203061030-b3ff8811",
+  "iteration": 1,
+  "iterationId": "phase-6-integration-validation-iter-1",
+  "evaluatedAt": "2026-12-03T06:22:49.344Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "FAIL",
+  "snapshotHash": "sha256:582894a8af0d416b74879adbea865022fa7d8bf7faaf6f677742424df53ece4f",
+  "gitHead": "d859b6ede0377a24d18df225bea4dc8489537496",
+  "reportPath": "evaluations/evaluation-report-phase-6-integration-validation-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 2,
+    "stateManagement": 4,
+    "verificationMechanisms": 4,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 3
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:582894a8af0d416b74879adbea865022fa7d8bf7faaf6f677742424df53ece4f, fileCount 173, gitHead d859b6ede0377a24d18df225bea4dc8489537496"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-6-integration-validation, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 15 checked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (27 skills, 7 bundles, 2 profiles, 3 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (211 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "32/32 tests passed in 12444.6683ms across all test files including tests/phase-6-integration.test.mjs"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (Result: PASSED)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (Audit Result: PASSED, skills/ contains 1 skill(s))"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [
+    "Criterion 9 / Automatic FAIL #3: Evidence Quality = 3 (< 4) due to factual line-count discrepancy vs. bound disk artifact (evaluation-request.md line 11 and feature_list.json line 357 claim tests/phase-6-integration.test.mjs is 168L, whereas the file on disk is 178L)."
+  ],
+  "issues": {
+    "blocking": [
+      "docs/MANUAL_NATIVE_VALIDATION.md (line 32): Verbatim PowerShell setup block (lines 12-33) fails in both pwsh (7.6.10) and Windows PowerShell (5.1.26100.10068) with 'Set-Content: A parameter cannot be found that matches parameter name NoNewline' (exit 1), leaving nested-bundle/ignored-skill/SKILL.md uncreated and breaking Step 1 / Check 2 reproducibility (Acceptance Criterion 2). Place -Path before -NoNewline (or use [IO.File]::WriteAllText for UTF-8 no-BOM LF) and verify the extracted snippet exits 0.",
+      "evaluation-request.md (line 11) and feature_list.json (line 357): Both state tests/phase-6-integration.test.mjs (168L, LF), contradicting the actual 178L file on disk (Evidence Quality = 3 < 4, Automatic FAIL Condition #3). Correct feature_list.json evidence and Iteration 2 evaluation-request.md to cite 178L."
+    ],
+    "nonBlocking": [
+      "plans/phase-6-integration-validation.md (line 7): Update pre-edit footprint '170,088 bytes' to the actual bound '170,212 bytes' (+60B code-review + +64B verification).",
+      "docs/MANUAL_NATIVE_VALIDATION.md (line 50): Clarify that Step 3 tests Antigravity App UI coexistence only, or list all remaining required Harness files (progress.md, session-handoff.md, clean-state-checklist.md, evaluator-rubric.md, quality-document.md, maker-prompt.md, checker-prompt.md, loop-state.md, .gitignore, evaluations/) if executing init.sh/audit-harness.sh there.",
+      "evals/reports/phase-6-integration-validation-2026-12-03.md (lines 15-17, 53): Note that Fixture H CORE_HARNESS_FILES checks the 18 core Harness files (tools/ci-verify.sh and .github/workflows/harness-ci.yml are additional profiles/harness.json protected paths)."
+    ]
+  }
+}

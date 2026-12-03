@@ -12,7 +12,7 @@ description: "Verify completion, bug-fix, build, and test claims with fresh comm
 - **Standalone vs. Antigravity Harness V2 Authority Boundary**:
   - **Standalone Workspaces**: Guides thorough self-verification before reporting completion to the human (never auto-commits or pushes without authorization).
   - **Antigravity Harness V2 Repositories**: Guides Maker self-verification prior to `npx harness submit --json`, or Evaluator independent verification before `npx harness gate`. **Never impersonates the independent Harness Evaluator**, never authorizes `feature_list.json` `status = "pass"` directly, and never bypasses `npx harness gate`.
-- **Out of Scope**: Multi-axis code-quality/design review (`code-review`), root-cause bug investigation (`systematic-debugging`), designing test pyramids (`testing-strategy`), or mutating Harness governance files.
+- **Out of Scope**: Multi-axis code-quality/design review (`code-review`), probabilistic LLM prompt/dataset evaluation (`llm-evaluation`), root-cause bug investigation (`systematic-debugging`), designing test pyramids (`testing-strategy`), or mutating Harness governance files.
 - **On-Demand Reference**: Read [references/verification-matrix.md](references/verification-matrix.md) only when auditing complex multi-artifact claims (regression red-green proof, subagent diff audits, or multi-command release checklists). Skip it for simple single-command verification.
 
 ## 2. The Five-Step Verification Gate Function

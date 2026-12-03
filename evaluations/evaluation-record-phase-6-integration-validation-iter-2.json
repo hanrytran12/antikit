@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-6-integration-validation",
+  "runId": "run-20261203061030-b3ff8811",
+  "iteration": 2,
+  "iterationId": "phase-6-integration-validation-iter-2",
+  "evaluatedAt": "2026-12-03T06:31:22.131Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:090000262505f1e2bd46e457ae40ac4dbdc9089bab698f566d1d0baaa27b631b",
+  "gitHead": "d859b6ede0377a24d18df225bea4dc8489537496",
+  "reportPath": "evaluations/evaluation-report-phase-6-integration-validation-iter-2.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 5,
+    "stateManagement": 5,
+    "verificationMechanisms": 5,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 5
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:090000262505f1e2bd46e457ae40ac4dbdc9089bab698f566d1d0baaa27b631b, fileCount 173, gitHead d859b6ede0377a24d18df225bea4dc8489537496"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-6-integration-validation, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 17 checked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (27 skills, 7 bundles, 2 profiles, 3 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (213 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "32/32 tests passed in 5965.1002ms across all test files including tests/phase-6-integration.test.mjs"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (Result: PASSED)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (Audit Result: PASSED, skills/ contains 1 skill(s))"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": []
+  }
+}

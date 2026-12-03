@@ -99,7 +99,7 @@ test("Fixture S (Standalone): flattened .agents/skills layout, 1-level scan, ref
       }
     }
     assert.equal(totalDescChars, 818);
-    assert.equal(totalSkillBytes, 24070);
+    assert.equal(totalSkillBytes, 24130);
     assert.equal(totalRefBytes, 18137);
   } finally {
     fs.rmSync(fixtureS, { recursive: true, force: true });

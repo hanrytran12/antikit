@@ -10,7 +10,7 @@ description: "Conduct read-only, evidence-backed multi-axis code reviews coverin
 ## 1. Scope, Read-Only Boundary & Progressive Reference
 - **Owns**: Multi-axis code review across correctness, edge cases, readability/simplicity, architecture, security awareness, performance/resource hygiene, test adequacy, and verification-evidence audit.
 - **Strictly Read-Only**: During a code review, **never edit** application files, test files, configuration, or lockfiles, **never weaken** test assertions, and **never silently delete** dead code. Report findings with exact file paths, line ranges, root causes, and concrete remedies for the author or human to apply.
-- **Out of Scope**: Greenfield implementation, fixing code on the author's behalf, substituting for an independent Antigravity Harness Evaluator, or running `npx harness gate`.
+- **Out of Scope**: Greenfield implementation, fixing code on the author's behalf, deep cross-file vulnerability auditing (`security-review`), substituting for an independent Antigravity Harness Evaluator, or running `npx harness gate`.
 - **On-Demand Reference**: Read [references/review-checklist-and-remedies.md](references/review-checklist-and-remedies.md) only when reviewing large multi-file diffs, architectural refactors, dependency/lockfile upgrades, or generating a full multi-axis checklist report. Skip it for small focused diffs.
 
 ## 2. Five-Step Review Workflow

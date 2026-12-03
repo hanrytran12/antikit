@@ -152,13 +152,13 @@ export function validateRegistryData(reg) {
       } else {
         const capIds = new Set();
         for (const cap of s.absorbedCapabilities) {
-          if (!cap || typeof cap !== "object" || !KEBAB_RE.test(String(cap.capabilityId ?? ""))) {
+          if (!cap || typeof cap !== "object" || typeof cap.capabilityId !== "string" || cap.capabilityId.length > 64 || !KEBAB_RE.test(cap.capabilityId)) {
             errors.push(`${s.id}: absorbedCapabilities entry requires valid kebab-case capabilityId`);
             continue;
           }
           if (capIds.has(cap.capabilityId)) errors.push(`${s.id}: duplicate absorbedCapability '${cap.capabilityId}'`);
           capIds.add(cap.capabilityId);
-          if (!/^references\/[a-z0-9][a-z0-9._-]*\.md$/.test(String(cap.referencePath ?? ""))) {
+          if (typeof cap.referencePath !== "string" || !/^references\/[a-z0-9][a-z0-9._-]*\.md$/.test(cap.referencePath)) {
             errors.push(`${s.id}: absorbedCapability '${cap.capabilityId}' has invalid referencePath '${String(cap.referencePath)}'`);
           }
           if (typeof cap.loadCondition !== "string" || cap.loadCondition.trim().length < 10) {

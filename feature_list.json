@@ -352,17 +352,17 @@
         "evals/reports/phase-6-integration-validation-2026-12-03.md (<200L, LF) documents complete V1 filesystem/Harness fixture results, aligns Checks 1-10 cleanly with docs/RUNTIME_VALIDATION_PLAN.md, and preserves honest compatibility.antigravity='DOCS_VERIFIED' where native App checks remain NOT_RUN",
         "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-6-integration-validation-iter-2.md",
+      "evidence": "Phase 6 Iter 2 verified: Resolved both Iter 1 blocking issues and all 3 non-blocking notes: (1) Replaced failing Set-Content -NoNewline in docs/MANUAL_NATIVE_VALIDATION.md (60L, LF) with [System.IO.File]::WriteAllText(..., [System.Text.UTF8Encoding]::new($false)) and live-tested the verbatim extracted PowerShell snippet in isolated temp dirs under both pwsh and powershell.exe 5.1 (both exit 0, ignored-skill/SKILL.md created, hasBom:false, hasCr:false). (2) Corrected tests/phase-6-integration.test.mjs line count to exact measured 178L (LF) here and in evaluation-request.md. (3) Synced plans/phase-6-integration-validation.md L7 to 170,212 bytes, clarified Step 3 App UI focus in MANUAL_NATIVE_VALIDATION.md, and noted the 18-file CORE_HARNESS_FILES subset vs profiles/harness.json in evals/reports/phase-6-integration-validation-2026-12-03.md (56L, LF). Bound snapshot: sha256:090000262505f1e2bd46e457ae40ac4dbdc9089bab698f566d1d0baaa27b631b (fileCount 173, gitHead d859b6ede0377a24d18df225bea4dc8489537496). Commands passed: npm run validate (27 skills, 7 bundles, 2 profiles, 3 scenarios, 0 issues); npm run check (213 files, 0 issues); npm test (32/32 pass incl. 'Full V1 Fixture S (Standalone): all 27 skills, 7 bundles, security-review dedup, 1-level scan, legal files, and exact footprints', 'Full V1 Fixture H (Harness-Governed): all 27 skills pass init.sh and audit-harness.sh with 18-file SHA-256 invariance', and 'Cross-skill activation boundaries are explicit across all 11 high-overlap V1 skill pairs'); bash init.sh (27/0/1-skip); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]).",
+      "testedAt": "2026-12-03T06:28:04.809Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T06:31:22.131Z",
+      "loopIterations": 2,
+      "lastRunId": "run-20261203061030-b3ff8811",
+      "snapshotHash": "sha256:090000262505f1e2bd46e457ae40ac4dbdc9089bab698f566d1d0baaa27b631b",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-6-integration-validation-iter-2.json",
+      "evaluatorNotes": "PASS (Iter 2, avg 5.00/5, min 5, Evidence Quality 5/SPECIFIC, 0 blocking). Resolved both Iter-1 blocking issues and all 3 non-blocking notes: verbatim PowerShell snippet in docs/MANUAL_NATIVE_VALIDATION.md (60L, LF) exits 0 under both pwsh and powershell.exe 5.1 creating all 6 sample skills + UTF-8 no-BOM pure-LF nested-bundle/ignored-skill/SKILL.md; exact measured line counts (178L tests/phase-6-integration.test.mjs, 60L guide, 56L report) match feature_list.json & evaluation-request.md; plans/ L7 synced to 170,212B; Step 3 App UI focus & Fixture H 18-file subset clarified. Independently verified bound snapshot (fileCount 173, gitHead d859b6ed), scope-check (inScope: true, 17 files), npm run validate (27/7/2/3/0), npm run check (213/0), npm test (32/32), init.sh (27/0/1-skip), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, 8/8 schema-rules probes, 22/22 boundary checks, 0 default exports/any/circular imports across 16 JS files, honest DOCS_VERIFIED/NOT_RUN gates, 0 V2/V3 skills, 0 Harness Core edits, and untouched historical evaluations/*."
     },
     {
       "id": "phase-7-behavioral-evaluation",
