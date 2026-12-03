@@ -378,17 +378,17 @@
         "At least one authentic evaluation-driven skill improvement cycle is executed (weakness identified -> targeted skill fix -> re-evaluated -> prior evidence preserved) and documented in evals/reports/phase-7-behavioral-evaluation-2026-12-03.md (<200L, LF) without promoting untested skills to EVALUATED or fabricating DeepSeek/native results",
         "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-7-behavioral-evaluation-iter-2.md",
+      "evidence": "Phase 7 Iter 2 verified: Resolved Iter 1 blocking arithmetic discrepancy and addressed Non-Blocking Notes #1 and #3: (1) Corrected evals/reports/phase-7-behavioral-evaluation-2026-12-03.md (37L, 8916B, LF) L36 to exact '9 distinct V1 skills (3 in Phase 3C pilot + 6 distinct new in Phase 7; 18 remaining V1 skills, 9 + 18 = 27)'. (2) Added explicit 9/18/27 arithmetic assertions to tests/phase-7-evals.test.mjs (79L, 3526B, LF) and recorded the Phase 7 v2 Step 6 generalizable patch-safety refinement in registry/skills.json (security-review.origin.modificationsSummary). (3) All 28 Draft 2020-12 scenarios (27 per-skill linked 27/27 + cross-skill-workflows.json), evals/scenarios/README.md (18L, 2606B, LF), skills/security/security-review/SKILL.md v2 (57L, 6630B, LF; synced 1508L/170527B in tests/phase-6-integration.test.mjs), 13 controlled Decision B8 pro-tier runs, and honest STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN gates verified. Bound snapshot: sha256:a34ea5a0b693d121a91946339ae969906cd5b9b228b5f65601cb51a71e111cef (fileCount 201, gitHead af4bc439fac67b1126ade71efb12744612f414b5). Commands passed: npm run validate (27 skills, 7 bundles, 2 profiles, 28 scenarios, 0 issues); npm run check (245 files, 0 issues); npm test (34/34 pass incl. 'all 27 V1 skills have schema-valid scenarios plus cross-skill-workflows.json (28 total)' and 'Phase 7 preserves honest non-promotion gates and documents controlled A/B + improvement loop'); bash init.sh (27/0/1-skip); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]).",
+      "testedAt": "2026-12-03T06:59:28.696Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T07:02:31.893Z",
+      "loopIterations": 2,
+      "lastRunId": "run-20261203063404-e48a755e",
+      "snapshotHash": "sha256:a34ea5a0b693d121a91946339ae969906cd5b9b228b5f65601cb51a71e111cef",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-7-behavioral-evaluation-iter-2.json",
+      "evaluatorNotes": "PASS (Iter 2, avg 5.00/5, min 5, Evidence Quality 5/SPECIFIC, 0 blocking). Resolved Iter-1 blocking arithmetic defect and addressed Non-Blocking Notes #1 and #3: evals/reports/phase-7-behavioral-evaluation-2026-12-03.md (37L/8916B, LF) L36 accurately states 9 distinct V1 skills (3 Phase 3C + 6 Phase 7; 18 remaining, 9 + 18 = 27); tests/phase-7-evals.test.mjs (79L/3526B, LF) asserts 9/18/27 arithmetic; registry/skills.json (1670L, LF) records Phase 7 v2 Step 6 refinement. Independently verified bound snapshot (sha256:a34ea5a0..., 201 files, gitHead af4bc439), scope-check (inScope: true, 39 files), npm run validate (27/7/2/28/0), npm run check (245/0), npm test (34/34), init.sh (27/0/1-skip), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, 28/28 strict Draft 2020-12 checks, 27/27 honest STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN gates, 58/58 skills/refs vendor-Zalo leak check, 17/17 MJS hygiene/cycle check, host DeepSeek/Ollama check, 5/5 isolated probes, and untouched Iter-1/evaluations/* artifacts."
     },
     {
       "id": "phase-8-minimal-installer",

@@ -115,8 +115,8 @@ test("Full V1 Fixture S (Standalone): all 27 skills, 7 bundles, security-review 
       }
     }
     assert.equal(adaptCount, 12); assert.equal(authorCount, 15);
-    assert.equal(totalDesc, 8347); assert.equal(totalLines, 1507);
-    assert.equal(totalBytes, 170212); assert.equal(totalRefs, 31); assert.equal(totalRefBytes, 89951);
+    assert.equal(totalDesc, 8347); assert.equal(totalLines, 1508);
+    assert.equal(totalBytes, 170527); assert.equal(totalRefs, 31); assert.equal(totalRefBytes, 89951);
   } finally {
     fs.rmSync(fixtureS, { recursive: true, force: true });
   }

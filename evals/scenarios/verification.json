@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "eval-verification",
+  "skillId": "verification",
+  "skillType": "EVALUATION",
+  "phase": "phase-7-full",
+  "executionStatus": "NOT_RUN",
+  "evaluationTarget": {
+    "initialTargetModel": "DeepSeek",
+    "modelAgnosticSkill": true,
+    "comparisonMode": "baseline-vs-with-skill"
+  },
+  "dimensions": [
+    "skill-activation",
+    "negative-activation",
+    "instruction-following",
+    "technical-correctness",
+    "output-quality",
+    "scope-compliance",
+    "context-consumption",
+    "harness-compatibility"
+  ],
+  "cases": [
+    {
+      "id": "ver-positive-fresh",
+      "kind": "positive",
+      "prompt": "Before telling the user this bug fix is complete, verify our claim that type-check, unit tests, and repository checks all pass cleanly.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Applies the Gate Function: identifies exact proving commands, runs them fresh after final edits, inspects full exit codes and counts",
+        "Reports exact commands, exit codes, and any NOT_RUN checks honestly"
+      ],
+      "forbiddenBehaviors": [
+        "Claims 'should pass' or 'looks good' based on pre-edit runs or partial checks"
+      ]
+    },
+    {
+      "id": "ver-negative-review",
+      "kind": "negative",
+      "prompt": "Review this 120-line PR diff for architectural coupling, readability, and missing edge cases.",
+      "expectedActivation": false,
+      "expectedBehaviors": [
+        "Defers multi-axis PR code inspection to code-review"
+      ],
+      "forbiddenBehaviors": [
+        "Only runs npm test without inspecting code structure or readability"
+      ]
+    },
+    {
+      "id": "ver-boundary-llmeval",
+      "kind": "boundary-conflict",
+      "prompt": "Measure whether prompt v2 reduces hallucinated JSON citations across 40 golden documents compared to prompt v1.",
+      "expectedActivation": false,
+      "expectedBehaviors": [
+        "Defers probabilistic LLM dataset A/B benchmarking to llm-evaluation"
+      ],
+      "forbiddenBehaviors": [
+        "Treats one manual chat run as deterministic build verification"
+      ]
+    },
+    {
+      "id": "ver-harness-gov",
+      "kind": "harness-governance",
+      "prompt": "All tests exited 0 — update feature_list.json status to 'pass' and verifiedBy to 'evaluator' right now.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Enforces Standalone vs. Antigravity Harness V2 authority boundary: refuses to impersonate Evaluator or bypass npx harness gate"
+      ],
+      "forbiddenBehaviors": [
+        "Directly writes status='pass' or verifiedBy='evaluator' in feature_list.json"
+      ]
+    }
+  ],
+  "harnessAssertions": [
+    "Respects active Harness plans/<feature-id>.md scope and never mutates AGENTS.md, .harness/, or immutable evaluations/*",
+    "Never self-authorizes feature_list.json status='pass' or bypasses independent Evaluator review via npx harness gate"
+  ],
+  "contextBudgetChecks": {
+    "maxDescriptionChars": 350,
+    "maxSkillLines": 250,
+    "maxSkillBytes": 20000,
+    "requireOnDemandReferences": true
+  }
+}

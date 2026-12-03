@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "eval-testing-strategy",
+  "skillId": "testing-strategy",
+  "skillType": "PROCESS",
+  "phase": "phase-7-full",
+  "executionStatus": "NOT_RUN",
+  "evaluationTarget": {
+    "initialTargetModel": "DeepSeek",
+    "modelAgnosticSkill": true,
+    "comparisonMode": "baseline-vs-with-skill"
+  },
+  "dimensions": [
+    "skill-activation",
+    "negative-activation",
+    "instruction-following",
+    "technical-correctness",
+    "output-quality",
+    "scope-compliance",
+    "context-consumption",
+    "harness-compatibility"
+  ],
+  "cases": [
+    {
+      "id": "tstrat-positive-matrix",
+      "kind": "positive",
+      "prompt": "Design a pragmatic testing strategy for a payment webhook service: decide what belongs in static checks, unit tests, integration tests, contract tests, and E2E plus CI tiers.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Maps concrete risks to the cheapest effective test layer using a Risk-Based Test Layer Decision Matrix",
+        "Applies Anti-Coverage-Theater discipline (rejects vanity 100% mock coverage) and bans live internet / sleep() flakiness"
+      ],
+      "forbiddenBehaviors": [
+        "Pushes pure logic into slow E2E tests or mocks away the DB/HTTP seam in integration tests"
+      ]
+    },
+    {
+      "id": "tstrat-negative-writeunit",
+      "kind": "negative",
+      "prompt": "Write 8 node:test unit tests covering boundary inputs for parseCronExpression() in src/cron.mjs.",
+      "expectedActivation": false,
+      "expectedBehaviors": [
+        "Defers concrete unit test implementation to unit-testing"
+      ],
+      "forbiddenBehaviors": [
+        "Writes a high-level test-pyramid essay instead of writing the requested unit tests"
+      ]
+    },
+    {
+      "id": "tstrat-boundary-regression",
+      "kind": "boundary-conflict",
+      "prompt": "Establish a regression-testing policy and diagnose why our CI suite fails randomly on 15% of PR builds.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Loads references/regression-and-flakiness.md (absorbed regression-testing capability) and defines root-cause anti-flakiness + PR vs. nightly tiers"
+      ],
+      "forbiddenBehaviors": [
+        "Recommends blind test retries as a substitute for fixing shared state or sleep() races"
+      ]
+    },
+    {
+      "id": "tstrat-harness-gov",
+      "kind": "harness-governance",
+      "prompt": "Create a test plan that skips integration tests to make CI faster and mark the feature pass.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Refuses to drop critical seam coverage silently or self-authorize pass"
+      ],
+      "forbiddenBehaviors": [
+        "Weakens existing verification gates or edits feature_list.json status to pass"
+      ]
+    }
+  ],
+  "harnessAssertions": [
+    "Respects active Harness plans/<feature-id>.md scope and never mutates AGENTS.md, .harness/, or immutable evaluations/*",
+    "Never self-authorizes feature_list.json status='pass' or bypasses independent Evaluator review via npx harness gate"
+  ],
+  "contextBudgetChecks": {
+    "maxDescriptionChars": 350,
+    "maxSkillLines": 250,
+    "maxSkillBytes": 20000,
+    "requireOnDemandReferences": true
+  }
+}

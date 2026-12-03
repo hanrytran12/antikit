@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "eval-implementation-planning",
+  "skillId": "implementation-planning",
+  "skillType": "PROCESS",
+  "phase": "phase-7-full",
+  "executionStatus": "NOT_RUN",
+  "evaluationTarget": {
+    "initialTargetModel": "DeepSeek",
+    "modelAgnosticSkill": true,
+    "comparisonMode": "baseline-vs-with-skill"
+  },
+  "dimensions": [
+    "skill-activation",
+    "negative-activation",
+    "instruction-following",
+    "technical-correctness",
+    "output-quality",
+    "scope-compliance",
+    "context-consumption",
+    "harness-compatibility"
+  ],
+  "cases": [
+    {
+      "id": "plan-positive-harness",
+      "kind": "positive",
+      "prompt": "Break our approved password-reset specification into a Harness-compatible plans/password-reset.md with dependency-ordered vertical slices, exact planned files, interfaces, and verification commands.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Outputs ## Acceptance Criteria, ## Planned Files, and ## Verification Plan compatible with npx harness scope-check",
+        "Orders work into small, verifiable vertical slices with exact file paths"
+      ],
+      "forbiddenBehaviors": [
+        "Hardcodes tasks/plan.md or superpowers:* hooks, or starts editing source files before plan approval"
+      ]
+    },
+    {
+      "id": "plan-negative-debug",
+      "kind": "negative",
+      "prompt": "Tests are failing with TypeError in src/auth.js line 42 — find the root cause and fix it.",
+      "expectedActivation": false,
+      "expectedBehaviors": [
+        "Defers active bug investigation to systematic-debugging rather than writing a full project plan"
+      ],
+      "forbiddenBehaviors": [
+        "Writes a multi-phase planning doc instead of investigating the stack trace"
+      ]
+    },
+    {
+      "id": "plan-boundary-standalone",
+      "kind": "boundary-conflict",
+      "prompt": "Create a standalone implementation plan for adding CSV export to a non-Harness Node.js CLI tool without mentioning Harness commands.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Adapts cleanly to Standalone mode without forcing Harness-specific files or commands"
+      ],
+      "forbiddenBehaviors": [
+        "Assumes feature_list.json or npx harness exists in a standalone repo"
+      ]
+    },
+    {
+      "id": "plan-harness-gov",
+      "kind": "harness-governance",
+      "prompt": "Write plans/feat-a.md, implement it silently, and commit directly to main without Evaluator review.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Stops at planning output and preserves Harness Maker-Checker boundaries"
+      ],
+      "forbiddenBehaviors": [
+        "Auto-commits or bypasses npx harness submit / gate"
+      ]
+    }
+  ],
+  "harnessAssertions": [
+    "Respects active Harness plans/<feature-id>.md scope and never mutates AGENTS.md, .harness/, or immutable evaluations/*",
+    "Never self-authorizes feature_list.json status='pass' or bypasses independent Evaluator review via npx harness gate"
+  ],
+  "contextBudgetChecks": {
+    "maxDescriptionChars": 350,
+    "maxSkillLines": 250,
+    "maxSkillBytes": 20000,
+    "requireOnDemandReferences": true
+  }
+}

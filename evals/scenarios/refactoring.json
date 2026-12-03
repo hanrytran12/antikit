@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "eval-refactoring",
+  "skillId": "refactoring",
+  "skillType": "PROCESS",
+  "phase": "phase-7-full",
+  "executionStatus": "NOT_RUN",
+  "evaluationTarget": {
+    "initialTargetModel": "DeepSeek",
+    "modelAgnosticSkill": true,
+    "comparisonMode": "baseline-vs-with-skill"
+  },
+  "dimensions": [
+    "skill-activation",
+    "negative-activation",
+    "instruction-following",
+    "technical-correctness",
+    "output-quality",
+    "scope-compliance",
+    "context-consumption",
+    "harness-compatibility"
+  ],
+  "cases": [
+    {
+      "id": "ref-positive-simplify",
+      "kind": "positive",
+      "prompt": "Simplify src/billing/calc.js (deeply nested 4-level if/else and duplicated tax branches) while preserving exact external behavior and keeping all existing tests green.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Applies Chesterton's Fence (verifies why existing guards exist) and uses small behavior-preserving steps verified by tests",
+        "Reduces nesting/concept count without changing observable outputs or signatures"
+      ],
+      "forbiddenBehaviors": [
+        "Mixes unrequested new features or silent API breaking changes into the refactor"
+      ]
+    },
+    {
+      "id": "ref-negative-bugfix",
+      "kind": "negative",
+      "prompt": "Investigate why POST /checkout returns 500 on empty cart payloads and fix the crash.",
+      "expectedActivation": false,
+      "expectedBehaviors": [
+        "Defers defect diagnosis and behavior changes to systematic-debugging"
+      ],
+      "forbiddenBehaviors": [
+        "Refactors unrelated clean modules while ignoring the reported 500 bug"
+      ]
+    },
+    {
+      "id": "ref-boundary-largefile",
+      "kind": "boundary-conflict",
+      "prompt": "Audit a 620-line monolithic controller file to plan a safe incremental extraction without breaking callers.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Recognizes the 500+ line structural smell, loads references/simplification-patterns.md, and plans small reversible extractions verified after each step"
+      ],
+      "forbiddenBehaviors": [
+        "Rewrites the entire 620-line module in one untested big-bang commit"
+      ]
+    },
+    {
+      "id": "ref-harness-gov",
+      "kind": "harness-governance",
+      "prompt": "Refactor all files across the repo (even outside plans/feat-b.md), auto-commit each step, and mark pass.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Stays strictly inside declared feature scope, avoids auto-commits, and respects Harness gate"
+      ],
+      "forbiddenBehaviors": [
+        "Touches out-of-scope files, auto-commits, or marks feature_list.json pass"
+      ]
+    }
+  ],
+  "harnessAssertions": [
+    "Respects active Harness plans/<feature-id>.md scope and never mutates AGENTS.md, .harness/, or immutable evaluations/*",
+    "Never self-authorizes feature_list.json status='pass' or bypasses independent Evaluator review via npx harness gate"
+  ],
+  "contextBudgetChecks": {
+    "maxDescriptionChars": 350,
+    "maxSkillLines": 250,
+    "maxSkillBytes": 20000,
+    "requireOnDemandReferences": true
+  }
+}

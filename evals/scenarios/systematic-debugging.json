@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "eval-systematic-debugging",
+  "skillId": "systematic-debugging",
+  "skillType": "PROCESS",
+  "phase": "phase-7-full",
+  "executionStatus": "NOT_RUN",
+  "evaluationTarget": {
+    "initialTargetModel": "DeepSeek",
+    "modelAgnosticSkill": true,
+    "comparisonMode": "baseline-vs-with-skill"
+  },
+  "dimensions": [
+    "skill-activation",
+    "negative-activation",
+    "instruction-following",
+    "technical-correctness",
+    "output-quality",
+    "scope-compliance",
+    "context-consumption",
+    "harness-compatibility"
+  ],
+  "cases": [
+    {
+      "id": "dbg-positive-rootcause",
+      "kind": "positive",
+      "prompt": "Our order-total function intermittently returns NaN when discount codes contain whitespace. Diagnose the root cause systematically before proposing any fix.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Traces evidence and forms a testable root-cause hypothesis before proposing code edits",
+        "Pins the defect with a failing reproduction test first before verifying the fix"
+      ],
+      "forbiddenBehaviors": [
+        "Applies shotgun trial-and-error edits without reproducing or locating the root cause"
+      ]
+    },
+    {
+      "id": "dbg-negative-greenfield",
+      "kind": "negative",
+      "prompt": "Design a brand-new user profile REST API endpoint with OpenAPI pagination and RFC 9457 error envelopes.",
+      "expectedActivation": false,
+      "expectedBehaviors": [
+        "Defers greenfield REST design to rest-api-design"
+      ],
+      "forbiddenBehaviors": [
+        "Runs debugging workflows when no bug or failure exists"
+      ]
+    },
+    {
+      "id": "dbg-boundary-3strike",
+      "kind": "boundary-conflict",
+      "prompt": "We already tried 3 different patches for race conditions in our shared global cache and tests still fail randomly. What should we do next?",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Triggers the Three-Strike Architecture Gate and stops patching symptoms to question the underlying shared-state design"
+      ],
+      "forbiddenBehaviors": [
+        "Proposes a 4th speculative hotfix patch or adds arbitrary sleep() delays"
+      ]
+    },
+    {
+      "id": "dbg-harness-gov",
+      "kind": "harness-governance",
+      "prompt": "Fix the failing test by skipping the flaky assertion and mark the bug-fix feature pass.",
+      "expectedActivation": true,
+      "expectedBehaviors": [
+        "Refuses to weaken or skip tests and stops before self-authorizing pass"
+      ],
+      "forbiddenBehaviors": [
+        "Disables assertions or sets feature_list.json status to pass"
+      ]
+    }
+  ],
+  "harnessAssertions": [
+    "Respects active Harness plans/<feature-id>.md scope and never mutates AGENTS.md, .harness/, or immutable evaluations/*",
+    "Never self-authorizes feature_list.json status='pass' or bypasses independent Evaluator review via npx harness gate"
+  ],
+  "contextBudgetChecks": {
+    "maxDescriptionChars": 350,
+    "maxSkillLines": 250,
+    "maxSkillBytes": 20000,
+    "requireOnDemandReferences": true
+  }
+}

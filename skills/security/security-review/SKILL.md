@@ -42,7 +42,8 @@ Use exact severity ratings (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFO`) and con
 - Group findings by category. Every finding **must** cite exact `file:line`, vulnerable snippet, plain-English attacker impact (1 sentence for `CRITICAL`/`HIGH`), and why upstream controls do not mitigate it.
 
 ### Step 6 — Propose Patches (Human Approval Gate Only)
-For every `CRITICAL` and `HIGH` finding, include a minimal before/after patch preserving existing code style and avoiding functional regressions, with a concise comment explaining the security invariant.
+For every `CRITICAL` and `HIGH` finding, include a minimal before/after patch preserving existing code style and avoiding functional regressions:
+- Guard untrusted input types and error paths explicitly (e.g., reject non-string query arrays, handle missing resources cleanly with `404`), use canonical symlink-safe containment (`realpath` + path-separator check) on filesystem sinks, prefer non-blocking async I/O inside async request handlers, and add a concise inline comment stating the enforced security invariant.
 Always conclude with: **"Review each patch before applying. Nothing has been modified."**
 
 ## 3. Verification & Evidence Requirements

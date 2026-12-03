@@ -53,7 +53,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/architecture-decision.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -114,7 +114,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/authentication-authorization.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -200,7 +200,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/browser-extension-development.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -261,7 +261,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/browser-extension-security.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -383,7 +383,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/context-engineering.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -505,7 +505,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/implementation-planning.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -566,7 +566,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/integration-testing.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -623,7 +623,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/llm-evaluation.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -684,7 +684,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/llm-integration.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -806,7 +806,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/prompt-engineering.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -864,7 +864,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/react.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -925,7 +925,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/refactoring.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -986,7 +986,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/requirement-analysis.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1047,7 +1047,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/rest-api-design.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1085,7 +1085,8 @@
         "modificationsSummary": [
           "Synthesized cross-file source-to-sink data-flow auditing, false-positive verification, local-TLS/Secure-cookie context awareness, and read-only human-approval patch proposals into one canonical skill owned by security and shared with core",
           "Stripped vendor agent wording and platform slash-command assumptions and added Antigravity negative triggers excluding code-review and browser-extension-security",
-          "Preserved verbatim MIT and Apache-2.0 texts in LICENSE.txt plus Apache-2.0 Section 4(b) modification statement in NOTICE.txt and offloaded checklists to references/dataflow-and-vuln-checklist.md"
+          "Preserved verbatim MIT and Apache-2.0 texts in LICENSE.txt plus Apache-2.0 Section 4(b) modification statement in NOTICE.txt and offloaded checklists to references/dataflow-and-vuln-checklist.md",
+        "Refined Step 6 in Phase 7 (v2) with generalizable patch-safety guardrails (untrusted type/404 guards, canonical symlink-safe realpath containment, non-blocking async I/O, inline security-invariant comments)"
         ]
       },
       "license": {
@@ -1103,15 +1104,15 @@
       },
       "contextBudget": {
         "descriptionChars": 331,
-        "skillLines": 56,
-        "skillBytes": 6315,
+        "skillLines": 57,
+        "skillBytes": 6630,
         "referenceCount": 1,
         "totalReferenceBytes": 2862
       },
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/security-review.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1172,7 +1173,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/structured-output.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1231,7 +1232,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/system-design.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1292,7 +1293,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/systematic-debugging.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1353,7 +1354,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/technical-documentation.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1409,7 +1410,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/technical-research.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1475,7 +1476,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/testing-strategy.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1532,7 +1533,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/typescript.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1593,7 +1594,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/unit-testing.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],
@@ -1654,7 +1655,7 @@
       "evaluation": {
         "staticStatus": "PASS",
         "behavioralStatus": "NOT_RUN",
-        "scenarioPath": null,
+        "scenarioPath": "evals/scenarios/verification.json",
         "lastEvaluatedAt": null
       },
       "requiredSkills": [],

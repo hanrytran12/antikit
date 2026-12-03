@@ -3,8 +3,8 @@
 > Tracks Maker-Checker loop iterations for `antikit`.
 
 ## Current Feature
-- ID: phase-6-integration-validation
-- Name: Phase 6: Full V1 Antigravity & Harness Integration Validation
+- ID: phase-7-behavioral-evaluation
+- Name: Phase 7: Full V1 Evaluation Scenarios, Controlled Behavioral Evals & Improvement Loop
 - Status (pending/pending-review/pass/failed): pass
 - Active Role: generator
 
@@ -26,6 +26,8 @@
 - **phase-5c-browser-extension-iter-1** (`run-20261203055900-c09f5e86`, 2026-12-03T06:07:55Z): PASS (`avg 5.00/5`, `0` blocking, `2` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-5c-browser-extension-iter-1.md`, `evaluations/evaluation-record-phase-5c-browser-extension-iter-1.json`.
 - **phase-6-integration-validation-iter-1** (`run-20261203061030-b3ff8811`, 2026-12-03T06:22:49Z): FAIL (`avg 4.22/5`, `min 2`, `Evidence Quality 3` Auto-FAIL `< 4`, `2` blocking, `3` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-6-integration-validation-iter-1.md`, `evaluations/evaluation-record-phase-6-integration-validation-iter-1.json`.
 - **phase-6-integration-validation-iter-2** (`run-20261203061030-b3ff8811`, 2026-12-03T06:31:22Z): PASS (`avg 5.00/5`, `min 5`, `Evidence Quality 5/SPECIFIC`, `0` blocking, `0` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-6-integration-validation-iter-2.md`, `evaluations/evaluation-record-phase-6-integration-validation-iter-2.json`.
+- **phase-7-behavioral-evaluation-iter-1** (`run-20261203063404-e48a755e`, 2026-12-03T06:54:38Z): FAIL (`avg 4.56/5`, `min 3`, `Evidence Quality 3` Auto-FAIL `< 4`, `1` blocking, `3` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-7-behavioral-evaluation-iter-1.md`, `evaluations/evaluation-record-phase-7-behavioral-evaluation-iter-1.json`.
+- **phase-7-behavioral-evaluation-iter-2** (`run-20261203063404-e48a755e`, 2026-12-03T07:02:31Z): PASS (`avg 5.00/5`, `min 5`, `Evidence Quality 5/SPECIFIC`, `0` blocking, `2` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-7-behavioral-evaluation-iter-2.md`, `evaluations/evaluation-record-phase-7-behavioral-evaluation-iter-2.json`.
 
 ## Next Action
-- Maker completes Step 9 closeout (`progress.md`, `session-handoff.md`, `clean-state-checklist.md`, remove transient `evaluation-request.md`, `npx harness events --archive --json`, `npx harness context --persist --json`, clean local commit on `main`) and proceeds to `phase-7-behavioral-evaluation`.
+- Generator completes Step 9 closeout for `phase-7-behavioral-evaluation` (`progress.md`, `session-handoff.md`, `clean-state-checklist.md`, remove transient `evaluation-request.md`, `npx harness events --archive`, `npx harness context --persist`, clean local commit) and advances to `phase-8-minimal-installer`.

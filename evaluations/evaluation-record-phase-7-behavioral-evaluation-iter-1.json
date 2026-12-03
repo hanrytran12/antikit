@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-7-behavioral-evaluation",
+  "runId": "run-20261203063404-e48a755e",
+  "iteration": 1,
+  "iterationId": "phase-7-behavioral-evaluation-iter-1",
+  "evaluatedAt": "2026-12-03T06:54:38.043Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "FAIL",
+  "snapshotHash": "sha256:860877c22212ad4f1838b8419080a507b9c6dd153ba10d4aea2aca9a008b88d4",
+  "gitHead": "af4bc439fac67b1126ade71efb12744612f414b5",
+  "reportPath": "evaluations/evaluation-report-phase-7-behavioral-evaluation-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 3,
+    "stateManagement": 5,
+    "verificationMechanisms": 5,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 3
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:860877c22212ad4f1838b8419080a507b9c6dd153ba10d4aea2aca9a008b88d4, fileCount 201, gitHead af4bc439fac67b1126ade71efb12744612f414b5"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-7-behavioral-evaluation, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 37 checked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (27 skills, 7 bundles, 2 profiles, 28 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (243 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "34/34 tests passed in 9852.4626ms across all test files including tests/phase-7-evals.test.mjs and tests/phase-6-integration.test.mjs"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (Result: PASSED)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (Audit Result: PASSED, skills/ contains 1 skill(s))"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [
+    "Criterion 9 / Automatic FAIL #3: Evidence Quality = 3 (< 4) due to factual coverage discrepancy in evals/reports/phase-7-behavioral-evaluation-2026-12-03.md line 36 claiming '10 distinct V1 skills (3 in Phase 3C pilot + 7 in Phase 7)' and '17 remaining', contradicting the 6 Phase 7 skills listed on the same line and Section 2's matrix (actual: 9 distinct V1 skills = 3 + 6, 18 remaining)."
+  ],
+  "issues": {
+    "blocking": [
+      "evals/reports/phase-7-behavioral-evaluation-2026-12-03.md (line 36): Section 4 claims 'EXECUTED on 10 distinct V1 skills (3 in Phase 3C pilot + 7 in Phase 7 [...]; 17 remaining V1 skills ...)', contradicting the 6 Phase 7 skills listed on that exact line (structured-output, browser-extension-development, security-review, react, requirement-analysis, implementation-planning) and Section 2's A/B matrix (structured-output appeared in both standalone Row 1 and cross-skill-workflows Row 5). Update line 36 to state 9 distinct V1 skills (3 in Phase 3C + 6 in Phase 7) and 18 remaining V1 skills (or evaluate 1 additional distinct V1 skill so 10 distinct skills are verified)."
+    ],
+    "nonBlocking": [
+      "tests/phase-7-evals.test.mjs: Optionally assert exact Level 2 evaluated + remaining arithmetic (9 + 18 = 27) in evals/reports/phase-7-behavioral-evaluation-2026-12-03.md and add explicit negative assertions for RUNTIME_VERIFIED/EVALUATED non-promotion.",
+      "src/validator/manifest-rules.mjs (validateEvalScenarioData): Optionally enforce schemaVersion (SemVer), phase enum, harnessAssertions (>= 2), and case.id/case.prompt (minLength 10) in a future validator hardening pass.",
+      "registry/skills.json (security-review.origin.modificationsSummary): Optionally mention the v2 Step 6 generalizable patch-safety guardrails (input type/404 guards, canonical realpath containment, non-blocking async I/O)."
+    ]
+  }
+}
