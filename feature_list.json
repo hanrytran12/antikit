@@ -300,17 +300,17 @@
         "bundles/{backend,frontend,testing,security,core}.json (core referencing canonical security-review without duplication) and registry/skills.json (25 sorted skills, exact contextBudget) pass npm run validate",
         "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-5b-backend-frontend-testing-security-iter-2.md",
+      "evidence": "Phase 5B Iter 2 verified: Resolved Iter 1 blocking 404 URL by replacing testing-on-toilet-testing-behavior-vs.html with verified live HTTP 200 URL https://testing.googleblog.com/2013/08/testing-on-toilet-test-behavior-not.html in skills/testing/unit-testing/SKILL.md L9 and registry/skills.json (exact unit-testing skillBytes updated to 5219), and expanded tests/domain-skills.test.mjs to scan references/*.md for vendor/model tokens, verify rest-api-design LICENSE.txt/NOTICE.txt, and assert deferred V2/V3 skills remain absent. All 7 Phase 5B V1 skills (rest-api-design, authentication-authorization, typescript, react, unit-testing, integration-testing, canonical security-review shared with core), bundles/{backend,frontend,testing,security,core}.json, registry/skills.json (25 sorted skills), NOTICE (93L), and THIRD_PARTY_LICENSES.md (50L) verified. Bound snapshot: sha256:ed1987218e0325b554b1c9fa093d7c5d1622f43784d648141baebd862e284229 (fileCount 161, gitHead fd33b19149bddad8b4bdd7be50147feb2529d613). Commands passed: npm run validate (25 skills, 6 bundles, 2 profiles, 3 scenarios, 0 issues); npm run check (195 files, 0 issues); npm test (28/28 pass incl. 'all 5 AI Engineering V1 skills and bundles/ai-engineering.json satisfy budgets, metrics, and Decision A3/B3 rules', 'AI Engineering skills enforce deterministic-vs-agentic discipline and crisp activation boundaries', and 'Phase 5B Backend, Frontend, Testing & Security skills uphold canonical security-review, Decision A2 Vercel hold, and Decision B3 notices'); bash init.sh (27/0/1-skip); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]).",
+      "testedAt": "2026-12-03T05:52:40.828Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T05:56:15.000Z",
+      "loopIterations": 2,
+      "lastRunId": "run-20261203053453-ac11194d",
+      "snapshotHash": "sha256:ed1987218e0325b554b1c9fa093d7c5d1622f43784d648141baebd862e284229",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-5b-backend-frontend-testing-security-iter-2.json",
+      "evaluatorNotes": "PASS (Iter 2, avg 5.00/5, min 5, Evidence Quality 5/SPECIFIC, 0 blocking). Resolved Iter-1 blocking 404 URL (skills/testing/unit-testing/SKILL.md L9 & registry/skills.json L1416 now cite live HTTP 200 https://testing.googleblog.com/2013/08/testing-on-toilet-test-behavior-not.html; unit-testing.contextBudget.skillBytes updated to exact 5219) and expanded tests/domain-skills.test.mjs (149L, scans references/*.md, checks rest-api-design notices & V2/V3 exclusion). Independently verified bound snapshot (fileCount 161, gitHead fd33b191), scope-check (inScope: true, 36 files), npm run validate (25 skills/6 bundles/2 profiles/3 scenarios, 0 issues), npm run check (195/0), npm test (28/28), init.sh (27/0/1-skip), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, 21/21 live HTTP-200 URLs, Decision A2 react.dev grounding, canonical security-review sharing, verbatim Decision B3 LICENSE.txt/NOTICE.txt/NOTICE/THIRD_PARTY_LICENSES.md parity, all-25 flattened .agents/skills/ & 7/7 fail-closed probes, and untouched Iter-1/evaluations/* artifacts. Non-blocking note: validate absorbedCapabilities[].referencePath on disk in src/validator/ before Phase 5C."
     },
     {
       "id": "phase-5c-browser-extension",

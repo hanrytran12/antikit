@@ -1,23 +1,17 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-03T05:34:44.992Z",
+  "generatedAt": "2026-12-03T05:58:48.578Z",
   "activeRun": null,
-  "activeFeatureId": "phase-5b-backend-frontend-testing-security",
+  "activeFeatureId": "phase-5c-browser-extension",
   "activePlanPath": null,
   "acceptanceCriteria": [
-    "skills/backend/{rest-api-design,authentication-authorization}/, skills/frontend/{typescript,react}/, skills/testing/{unit-testing,integration-testing}/, and canonical skills/security/security-review/ exist and satisfy docs/SKILL_STANDARD.md with verified official doc grounding (react authored cleanly from react.dev upholding Decision A2 Vercel hold; zero duplicate security-review directory)",
-    "ADAPT skills (rest-api-design MIT; security-review MIT / Apache-2.0 from awesome-copilot + openai/skills) include verbatim LICENSE.txt and NOTICE.txt per Decision B3; AUTHOR skills use Apache-2.0; NOTICE and THIRD_PARTY_LICENSES.md stay accurate (<200L)",
-    "bundles/{backend,frontend,testing,security,core}.json (core referencing canonical security-review without duplication) and registry/skills.json (25 sorted skills, exact contextBudget) pass npm run validate",
+    "skills/browser-extension/{browser-extension-development,browser-extension-security}/ exist, satisfy docs/SKILL_STANDARD.md, cover Manifest V3 architecture, content scripts, MutationObserver/DOM lifecycle, message passing, service workers, permissions, storage, privacy, CSP, untrusted page content, errors, and testing with zero Zalo-specific assumptions",
+    "browser-extension-development records absorbedCapabilities[] in registry/skills.json and provides dedicated conditional on-demand references for content-script, dom-observation, and browser-messaging",
+    "registry/skills.json contains exactly 27 distinct V1 skills covering 30 V1 capabilities across 7 V1 bundles with zero V2/V3 skills, zero placeholders, and exact measured contextBudget metrics",
     "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
   ],
-  "nextEligibleFeatureId": "phase-5b-backend-frontend-testing-security",
+  "nextEligibleFeatureId": "phase-5c-browser-extension",
   "blockedFeatures": [
-    {
-      "featureId": "phase-5c-browser-extension",
-      "unresolvedDependencies": [
-        "phase-5b-backend-frontend-testing-security"
-      ]
-    },
     {
       "featureId": "phase-6-integration-validation",
       "unresolvedDependencies": [

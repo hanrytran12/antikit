@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "id": "core",
   "name": "Core Engineering",
-  "description": "Foundational engineering workflow, ideation, architecture, planning, debugging, and review skills for Antigravity workspaces.",
+  "description": "Foundational engineering workflow, ideation, architecture, planning, debugging, security, and review skills for Antigravity workspaces.",
   "skills": [
     "architecture-decision",
     "code-review",
@@ -10,6 +10,7 @@
     "project-ideation",
     "refactoring",
     "requirement-analysis",
+    "security-review",
     "system-design",
     "systematic-debugging",
     "technical-documentation",
@@ -17,10 +18,8 @@
     "testing-strategy",
     "verification"
   ],
-  "plannedSkills": [
-    "security-review"
-  ],
+  "plannedSkills": [],
   "requiredBundles": [],
   "v1Release": true,
-  "notes": "Phase 4B completes all 12 owned Core Engineering V1 skills in skills[]; shared canonical security-review reference links in Phase 5B from skills/security/security-review/."
+  "notes": "Phase 5B completes the Core Engineering V1 bundle (12 owned skills plus canonical shared reference to skills/security/security-review/ with zero duplicate directories)."
 }

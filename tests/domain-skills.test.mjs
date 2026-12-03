@@ -8,11 +8,16 @@ import { hasCrlfBytes } from "../src/validator/path-safety.mjs";
 
 const ROOT = process.cwd();
 const AI_SKILL_IDS = [
-  "context-engineering",
-  "llm-evaluation",
-  "llm-integration",
-  "prompt-engineering",
-  "structured-output"
+  "context-engineering", "llm-evaluation", "llm-integration", "prompt-engineering", "structured-output"
+];
+const PHASE_5B_SPECS = [
+  ["backend", "rest-api-design"],
+  ["backend", "authentication-authorization"],
+  ["frontend", "typescript"],
+  ["frontend", "react"],
+  ["testing", "unit-testing"],
+  ["testing", "integration-testing"],
+  ["security", "security-review"]
 ];
 const MODEL_LOCKIN_RE = /\b(gpt-4o|gpt-4-turbo|claude-3|claude-sonnet|deepseek-chat|deepseek-r1|gemini-2\.5)\b/i;
 
@@ -22,39 +27,50 @@ function readLf(relPath) {
   return buf.toString("utf8");
 }
 
+function assertStandardSkill(reg, ownerBundle, id) {
+  const entry = reg.skills.find((s) => s.id === id);
+  assert.ok(entry, `Missing registry entry for ${id}`);
+  assert.equal(entry.ownerBundle, ownerBundle);
+  assert.equal(entry.compatibility.modelAgnostic, true);
+  assert.equal(entry.status, "STATIC_VALIDATED");
+  assert.equal(entry.compatibility.antigravity, "DOCS_VERIFIED");
+  assert.equal(entry.evaluation.behavioralStatus, "NOT_RUN");
+  assert.ok(entry.contextBudget.descriptionChars <= 350, `${id} description > 350 chars`);
+  assert.ok(entry.contextBudget.skillLines <= 250, `${id} SKILL.md > 250 lines`);
+  assert.ok(entry.contextBudget.skillBytes <= 20000, `${id} SKILL.md > 20KB`);
+  assert.ok(entry.contextBudget.referenceCount >= 1, `${id} requires >= 1 reference`);
+
+  const check = validateSkillDirectory(ROOT, entry);
+  assert.deepEqual(check.errors, []);
+  assert.deepEqual(check.metrics, entry.contextBudget);
+
+  const body = readLf(entry.canonicalPath);
+  const parsed = parseSkillFrontmatter(body);
+  assert.equal(parsed.ok, true);
+  assert.match(parsed.fields.description, /Don't use for/i);
+  assert.equal(MODEL_LOCKIN_RE.test(body), false, `${id} SKILL.md contains hardcoded vendor model string`);
+  const refsDir = path.join(ROOT, `skills/${ownerBundle}/${id}/references`);
+  if (fs.existsSync(refsDir)) {
+    for (const file of fs.readdirSync(refsDir).filter((f) => f.endsWith(".md"))) {
+      const refBody = readLf(`skills/${ownerBundle}/${id}/references/${file}`);
+      assert.equal(MODEL_LOCKIN_RE.test(refBody), false, `${id}/references/${file} contains hardcoded vendor model string`);
+    }
+  }
+  return { entry, body };
+}
+
 test("all 5 AI Engineering V1 skills and bundles/ai-engineering.json satisfy budgets, metrics, and Decision A3/B3 rules", () => {
   const res = validateToolkit(ROOT);
   assert.equal(res.ok, true, `Toolkit validation errors:\n${res.errors.join("\n")}`);
   const reg = JSON.parse(readLf("registry/skills.json"));
-  assert.ok(reg.skills.length >= 18, "Expected at least 18 registered skills after Phase 5A");
+  assert.ok(reg.skills.length >= 25, "Expected at least 25 registered skills after Phase 5B");
 
   const aiBundle = JSON.parse(readLf("bundles/ai-engineering.json"));
   assert.deepEqual(aiBundle.requiredBundles, ["core"]);
   assert.deepEqual(aiBundle.plannedSkills, []);
   for (const id of AI_SKILL_IDS) {
     assert.ok(aiBundle.skills.includes(id), `bundles/ai-engineering.json missing ${id}`);
-    const entry = reg.skills.find((s) => s.id === id);
-    assert.ok(entry, `Missing registry entry for ${id}`);
-    assert.equal(entry.ownerBundle, "ai-engineering");
-    assert.equal(entry.compatibility.modelAgnostic, true);
-    assert.equal(entry.status, "STATIC_VALIDATED");
-    assert.equal(entry.compatibility.antigravity, "DOCS_VERIFIED");
-    assert.equal(entry.evaluation.behavioralStatus, "NOT_RUN");
-    assert.ok(entry.contextBudget.descriptionChars <= 350, `${id} description > 350 chars`);
-    assert.ok(entry.contextBudget.skillLines <= 250, `${id} SKILL.md > 250 lines`);
-    assert.ok(entry.contextBudget.skillBytes <= 20000, `${id} SKILL.md > 20KB`);
-    assert.ok(entry.contextBudget.referenceCount >= 1, `${id} requires >= 1 reference`);
-
-    const check = validateSkillDirectory(ROOT, entry);
-    assert.deepEqual(check.errors, []);
-    assert.deepEqual(check.metrics, entry.contextBudget);
-
-    const body = readLf(entry.canonicalPath);
-    const parsed = parseSkillFrontmatter(body);
-    assert.equal(parsed.ok, true);
-    assert.match(parsed.fields.description, /Don't use for/i);
-    assert.equal(MODEL_LOCKIN_RE.test(body), false, `${id} contains hardcoded vendor model string`);
-
+    const { entry } = assertStandardSkill(reg, "ai-engineering", id);
     if (entry.strategy === "ADAPT") {
       assert.ok(readLf(`skills/ai-engineering/${id}/LICENSE.txt`).includes("MIT License"));
       assert.ok(readLf(`skills/ai-engineering/${id}/NOTICE.txt`).includes("Pinned Commit SHA"));
@@ -79,6 +95,55 @@ test("AI Engineering skills enforce deterministic-vs-agentic discipline and cris
       assert.ok(body.toLowerCase().includes(tok.toLowerCase()), `${id} missing '${tok}'`);
     }
   }
-  assert.ok(readLf("NOTICE").includes("skills/ai-engineering/context-engineering"));
-  assert.ok(readLf("THIRD_PARTY_LICENSES.md").includes("skills/ai-engineering/context-engineering"));
+});
+
+test("Phase 5B Backend, Frontend, Testing & Security skills uphold canonical security-review, Decision A2 Vercel hold, and Decision B3 notices", () => {
+  const reg = JSON.parse(readLf("registry/skills.json"));
+  for (const [bundle, id] of PHASE_5B_SPECS) {
+    assertStandardSkill(reg, bundle, id);
+  }
+  const coreBundle = JSON.parse(readLf("bundles/core.json"));
+  const secBundle = JSON.parse(readLf("bundles/security.json"));
+  const backBundle = JSON.parse(readLf("bundles/backend.json"));
+  const frontBundle = JSON.parse(readLf("bundles/frontend.json"));
+  const testBundle = JSON.parse(readLf("bundles/testing.json"));
+
+  assert.equal(coreBundle.skills.length, 13);
+  assert.ok(coreBundle.skills.includes("security-review"));
+  assert.deepEqual(coreBundle.plannedSkills, []);
+  assert.deepEqual(secBundle.skills, ["security-review"]);
+  assert.deepEqual(backBundle.skills, ["authentication-authorization", "fastapi", "rest-api-design"]);
+  assert.deepEqual(frontBundle.skills, ["react", "typescript"]);
+  assert.deepEqual(testBundle.skills, ["integration-testing", "unit-testing"]);
+  assert.equal(fs.existsSync(path.join(ROOT, "skills/core/security-review")), false, "Duplicate core/security-review forbidden");
+
+  const secEntry = reg.skills.find((s) => s.id === "security-review");
+  assert.deepEqual(secEntry.bundles, ["security", "core"]);
+  assert.equal(secEntry.license.spdx, "MIT / Apache-2.0");
+  const secLic = readLf("skills/security/security-review/LICENSE.txt");
+  const secNotice = readLf("skills/security/security-review/NOTICE.txt");
+  assert.ok(secLic.includes("MIT License") && secLic.includes("Apache License"));
+  assert.ok(secNotice.includes("Section 4(b)") && secNotice.includes("248b8a4c2574212218cf6b219c9d8c6eca1eefca") && secNotice.includes("49f948faa9258a0c61caceaf225e179651397431"));
+
+  const reactEntry = reg.skills.find((s) => s.id === "react");
+  assert.equal(reactEntry.strategy, "AUTHOR");
+  assert.deepEqual(reactEntry.origin.repositories, ["https://react.dev/"]);
+  assert.equal(readLf("skills/frontend/react/SKILL.md").toLowerCase().includes("vercel-labs"), false);
+
+  const restLic = readLf("skills/backend/rest-api-design/LICENSE.txt");
+  const restNotice = readLf("skills/backend/rest-api-design/NOTICE.txt");
+  assert.ok(restLic.includes("MIT License") && restLic.includes("Addy Osmani"));
+  assert.ok(restNotice.includes("e997ac5b9a74eab332d5e9793bb38a38c8cfdd74"));
+
+  const regIds = new Set(reg.skills.map((s) => s.id));
+  for (const deferred of ["nextjs", "graphql", "grpc", "rag-engineering", "django", "e2e-testing", "secure-coding"]) {
+    assert.equal(regIds.has(deferred), false, `Deferred V2/V3 skill '${deferred}' must not be registered in V1`);
+  }
+
+  const notice = readLf("NOTICE");
+  const ledger = readLf("THIRD_PARTY_LICENSES.md");
+  for (const p of ["skills/ai-engineering/context-engineering", "skills/backend/rest-api-design", "skills/security/security-review"]) {
+    assert.ok(notice.includes(p), `NOTICE missing ${p}`);
+    assert.ok(ledger.includes(p), `THIRD_PARTY_LICENSES.md missing ${p}`);
+  }
 });

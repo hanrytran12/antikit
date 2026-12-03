@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "testing",
+  "name": "Testing and Quality Engineering",
+  "description": "Behavior-driven unit testing and hermetic real-boundary integration testing skills for Antigravity workspaces.",
+  "skills": [
+    "integration-testing",
+    "unit-testing"
+  ],
+  "plannedSkills": [],
+  "requiredBundles": [
+    "core"
+  ],
+  "v1Release": true,
+  "notes": "Phase 5B completes both approved V1 Testing skills (composing with core/testing-strategy and core/verification)."
+}

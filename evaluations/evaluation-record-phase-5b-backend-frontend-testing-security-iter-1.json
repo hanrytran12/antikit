@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-5b-backend-frontend-testing-security",
+  "runId": "run-20261203053453-ac11194d",
+  "iteration": 1,
+  "iterationId": "phase-5b-backend-frontend-testing-security-iter-1",
+  "evaluatedAt": "2026-12-03T05:49:00.000Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "FAIL",
+  "snapshotHash": "sha256:52b0a7d1b719bb8ec1ac2c666bb71733ab092c1184a436f559c6ed861c28bd3b",
+  "gitHead": "fd33b19149bddad8b4bdd7be50147feb2529d613",
+  "reportPath": "evaluations/evaluation-report-phase-5b-backend-frontend-testing-security-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 3,
+    "stateManagement": 4,
+    "verificationMechanisms": 4,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 4
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:52b0a7d1b719bb8ec1ac2c666bb71733ab092c1184a436f559c6ed861c28bd3b, fileCount 161, gitHead fd33b19149bddad8b4bdd7be50147feb2529d613"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-5b-backend-frontend-testing-security, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 34 checked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (25 skills, 6 bundles, 2 profiles, 3 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (193 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "28/28 tests passed in 1730.58ms across all 8 test files including tests/domain-skills.test.mjs"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (optional lint script skipped)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (Audit Result: PASSED, all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [
+      "skills/testing/unit-testing/SKILL.md (line 9) and registry/skills.json (line 1416): Cite dead HTTP 404 URL 'https://testing.googleblog.com/2013/08/testing-on-toilet-testing-behavior-vs.html' under 'Grounded Standards (2026-12-03)' / origin.repositories[], violating Acceptance Criterion 1 and docs/SKILL_STANDARD.md Section 5.1 ('Verified official technical documentation URLs'). Replace both occurrences with the live verified Google Testing Blog URL 'https://testing.googleblog.com/2013/08/testing-on-toilet-test-behavior-not.html' (HTTP 200)."
+    ],
+    "nonBlocking": [
+      "tests/domain-skills.test.mjs: Expand vendor/model-lock-in regex scanning to references/*.md (carryover from Phase 5A), add explicit LICENSE.txt/NOTICE.txt assertions for rest-api-design, and assert deferred V2/V3 skills remain absent from backend, frontend, testing, security, and registry/skills.json.",
+      "src/validator/: Carryover Phase 4B/5A reminder to validate absorbedCapabilities[] referencePath existence on disk before Phase 5C implements browser-extension-development.",
+      "evaluation-request.md: Include bound snapshotHash, fileCount, full 40-char gitHead, and verbatim test names inline in submission headers."
+    ]
+  }
+}
