@@ -8,6 +8,22 @@
   "engines": {
     "node": ">=22.0.0"
   },
+  "bin": {
+    "antikit": "./bin/antikit.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "registry/",
+    "bundles/",
+    "profiles/",
+    "schemas/",
+    "skills/",
+    "!skills/harness-creator/**",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_LICENSES.md"
+  ],
   "scripts": {
     "check": "node scripts/verify-repo.mjs",
     "validate": "node src/validator/index.mjs",

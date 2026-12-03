@@ -404,17 +404,17 @@
         "tests/installer.test.mjs & tests/installer-security.test.mjs (<200L each) verify fresh install, repeated idempotent install, deduplicated core+security install, user-edit conflict skip/sidecar, malformed manifest, path traversal, junction escape, protected Harness target, activeReviewGuard refusal, partial-failure rollback, and standalone target without Harness",
         "package.json distribution independence (bin, files, runtime vs devDependency separation, lockfile/fresh-checkout audit documented in docs/DISTRIBUTION.md) and all mandatory Harness gates exit 0 without modifying Harness Core or publishing"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-8-minimal-installer-iter-1.md",
+      "evidence": "Phase 8 verified: (1) Implemented zero-dependency ESM installer under src/installer/ ({safety.mjs 187L/7775B, resolve.mjs 188L/6426B, manifest.mjs 152L/6370B, plan.mjs 127L/4370B, engine.mjs 110L/4675B, validate-target.mjs 105L/4397B, index.mjs 23L/607B}) and CLI entrypoint bin/antikit.mjs (140L/5299B), all pure LF, <200L, named exports only, zero external deps, zero script/network execution, supporting list, plan/--dry-run, install (--target, --profile standalone|harness, --bundles, --skills, --conflict), and validate (--strict-hashes) with flattened .agents/skills/<skill-id>/ and SHA-256 .agents/.antikit-manifest.json. (2) Enforced path traversal/drive/UNC/NUL rejection, symlink & Windows directory-junction escape defense, destination containment, fail-closed manifest integrity, user-modified/unmanaged preservation (preserve-user-skip & preserve-user-sidecar via .agents/.antikit-conflicts/), all 12 protected Harness paths, activeReviewGuard (.harness/runtime-state.json & feature_list.json), standalone LICENSE.txt/NOTICE.txt preservation, idempotency, and complete atomic rollback on mid-install or manifest write failure. (3) Updated package.json (35L/822B: bin.antikit, files allowlist excluding !skills/harness-creator/**, zero runtime dependencies, private:true), scripts/verify-repo.mjs (98L/3721B: bin/ <200L enforcement), and authored docs/DISTRIBUTION.md (36L/4122B: runtime vs devDependency separation, npm pack --dry-run 113-entry audit, lockfile SSH/mutable-ref contributor risk audit, Decision B9 no-publish guardrail). (4) Added tests/installer.test.mjs (171L/7974B) and tests/installer-security.test.mjs (195L/9116B). Commands passed: npm run validate (27 skills, 7 bundles, 2 profiles, 28 scenarios, 0 issues); npm run check (258 files, 0 issues); npm test (45/45 pass incl. all 11 new installer & security tests: 'listCatalog reports all 27 V1 skills, 7 V1 bundles, and 2 profiles', 'planInstall and --dry-run resolve transitive bundles, deduplicate security-review, and perform zero writes', 'fresh standalone install works without Harness, deduplicates core+security, preserves legal files, and is idempotent', 'user-modified and unmanaged files are preserved under preserve-user-skip and preserve-user-sidecar', 'bin/antikit.mjs CLI executes help, list, plan, install, validate, and fails cleanly on invalid args', 'installer rejects path traversal, drive letters, UNC paths, NUL bytes, and invalid skill or bundle IDs', 'installer and target validator reject symlink and Windows directory junction escapes', 'installer and target validator fail closed on malformed or unsafe .agents/.antikit-manifest.json', 'harness profile protects all 12 Harness paths and blocks installation during active review', 'partial write failure and manifest write failure trigger complete atomic rollback', and 'distribution independence: zero runtime deps, zero script/network calls, and clean npm pack tarball'); bash init.sh (27/0/1-skip); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]).",
+      "testedAt": "2026-12-03T07:16:34.746Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T07:22:00.000Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261203070559-a9752f80",
+      "snapshotHash": "sha256:24b591c69d518c03c0d5bdf13943516640a429889fa73a6c804a95f1ed4ce67f",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-8-minimal-installer-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.89/5, min 4, Evidence Quality 5/SPECIFIC, 0 blocking). Independently verified bound snapshot (sha256:24b591c6..., 213 files, gitHead c34cb021), scope-check (inScope: true, 19 files), npm run validate (27/7/2/28/0), npm run check (259/0), npm test (45/45 verbatim), npm pack --dry-run (113 entries, 0 bundled, 27 skills, 12 LICENSE.txt, 12 NOTICE.txt, 0 harness-creator), init.sh (27/0/1-skip), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, 27/27 MJS pure-LF/<200L/0-default/0-any/0-cycles/0-exec-or-net, 6 isolated adversarial probe suites (path/drive/UNC/NUL, junction/symlink escapes, manifest tampering, sidecar/all-unmanaged collisions, 2-level nesting, 4-phase activeReviewGuard + live repo refusal, atomic rollback, standalone CLI cwd invocation), untouched evaluations/*, private:true preserved, and 0 Harness Core edits. Non-blocking notes: sync package.json L17->L33 ref in docs/DISTRIBUTION.md L22; check subStat?.isSymbolicLink() before skipping references in validate-target.mjs L34."
     },
     {
       "id": "phase-9-pilot-readiness",

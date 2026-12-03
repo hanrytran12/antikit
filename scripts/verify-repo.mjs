@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const TEXT_EXTENSIONS = new Set([".md", ".json", ".mjs", ".js", ".ts", ".sh", ".yml", ".yaml", ".txt"]);
 const EXACT_TEXT_FILES = new Set(["LICENSE", "NOTICE"]);
-const LINE_LIMIT_DIRS = new Set(["docs", "research", "scripts", "src", "tests", "plans", "evals"]);
+const LINE_LIMIT_DIRS = new Set(["bin", "docs", "research", "scripts", "src", "tests", "plans", "evals"]);
 const LINE_LIMIT_EXTS = new Set([".md", ".mjs", ".js", ".ts", ".sh"]);
 const ROOT_MANIFESTS = new Set(["package.json", "feature_list.json"]);
 const SKIP_DIRS = new Set([".git", "node_modules", ".harness", "dist", "coverage"]);

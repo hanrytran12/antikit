@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-03T07:03:11.468Z",
+  "updatedAt": "2026-12-03T07:22:11.568Z",
   "activeRun": null,
   "completedRuns": [
     {
@@ -255,6 +255,23 @@
         "iteration": 2,
         "snapshotHash": "sha256:a34ea5a0b693d121a91946339ae969906cd5b9b228b5f65601cb51a71e111cef",
         "timestamp": "2026-12-03T07:03:11.468Z",
+        "note": "quality gate authorized PASS"
+      }
+    },
+    {
+      "runId": "run-20261203070559-a9752f80",
+      "featureId": "phase-8-minimal-installer",
+      "outcome": "pass",
+      "iterations": 1,
+      "finishedAt": "2026-12-03T07:22:11.568Z",
+      "verdictKey": "run-20261203070559-a9752f80:phase-8-minimal-installer-iter-1:evaluations/evaluation-record-phase-8-minimal-installer-iter-1.json",
+      "postGateCheckpoint": {
+        "checkpointId": "chk-20261203072212-3e75299d",
+        "stage": "post_gate",
+        "phase": "completed",
+        "iteration": 1,
+        "snapshotHash": "sha256:24b591c69d518c03c0d5bdf13943516640a429889fa73a6c804a95f1ed4ce67f",
+        "timestamp": "2026-12-03T07:22:11.568Z",
         "note": "quality gate authorized PASS"
       }
     }

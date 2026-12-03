@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-8-minimal-installer",
+  "runId": "run-20261203070559-a9752f80",
+  "iteration": 1,
+  "iterationId": "phase-8-minimal-installer-iter-1",
+  "evaluatedAt": "2026-12-03T07:22:00.000Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:24b591c69d518c03c0d5bdf13943516640a429889fa73a6c804a95f1ed4ce67f",
+  "gitHead": "c34cb021131c4821dc31b231237f9b75f5f79819",
+  "reportPath": "evaluations/evaluation-report-phase-8-minimal-installer-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 4,
+    "stateManagement": 5,
+    "verificationMechanisms": 5,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 5
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:24b591c69d518c03c0d5bdf13943516640a429889fa73a6c804a95f1ed4ce67f, fileCount 213, gitHead c34cb021131c4821dc31b231237f9b75f5f79819"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-8-minimal-installer, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 19 checked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (27 skills, 7 bundles, 2 profiles, 28 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (259 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "45/45 tests passed in 8807.2048ms including all 11 installer and security tests across tests/installer.test.mjs and tests/installer-security.test.mjs"
+    },
+    {
+      "command": "npm pack --dry-run --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": false,
+      "summary": "Clean tarball manifest: 113 entries, 0 bundled deps, 27 SKILL.md, 12 LICENSE.txt, 12 NOTICE.txt, zero harness-creator/.harness/evaluations/tests"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (Result: PASSED)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (Audit Result: PASSED, skills/ contains 1 skill(s))"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "docs/DISTRIBUTION.md (line 22): References 'package.json L17' for devDependencies['antigravity-harness'], which shifted to line 33 after adding 'bin' and 'files' to package.json (minor wording drift only; update during Phase 9).",
+      "src/installer/validate-target.mjs (line 34): Skips 'references' before checking subStat?.isSymbolicLink(). Tracked references/* files are checked via assertContainedPath() at line 72 and installSkills() rejects symlinked references/, though an unmanaged or empty symlinked references/ directory bypasses the structural loop at line 34."
+    ]
+  }
+}

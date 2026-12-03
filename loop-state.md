@@ -3,8 +3,8 @@
 > Tracks Maker-Checker loop iterations for `antikit`.
 
 ## Current Feature
-- ID: phase-7-behavioral-evaluation
-- Name: Phase 7: Full V1 Evaluation Scenarios, Controlled Behavioral Evals & Improvement Loop
+- ID: phase-8-minimal-installer
+- Name: Phase 8: Safe Zero-Dependency Minimal Installer & Distribution Independence
 - Status (pending/pending-review/pass/failed): pass
 - Active Role: generator
 
@@ -28,6 +28,7 @@
 - **phase-6-integration-validation-iter-2** (`run-20261203061030-b3ff8811`, 2026-12-03T06:31:22Z): PASS (`avg 5.00/5`, `min 5`, `Evidence Quality 5/SPECIFIC`, `0` blocking, `0` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-6-integration-validation-iter-2.md`, `evaluations/evaluation-record-phase-6-integration-validation-iter-2.json`.
 - **phase-7-behavioral-evaluation-iter-1** (`run-20261203063404-e48a755e`, 2026-12-03T06:54:38Z): FAIL (`avg 4.56/5`, `min 3`, `Evidence Quality 3` Auto-FAIL `< 4`, `1` blocking, `3` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-7-behavioral-evaluation-iter-1.md`, `evaluations/evaluation-record-phase-7-behavioral-evaluation-iter-1.json`.
 - **phase-7-behavioral-evaluation-iter-2** (`run-20261203063404-e48a755e`, 2026-12-03T07:02:31Z): PASS (`avg 5.00/5`, `min 5`, `Evidence Quality 5/SPECIFIC`, `0` blocking, `2` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-7-behavioral-evaluation-iter-2.md`, `evaluations/evaluation-record-phase-7-behavioral-evaluation-iter-2.json`.
+- **phase-8-minimal-installer-iter-1** (`run-20261203070559-a9752f80`, 2026-12-03T07:22:00Z): PASS (`avg 4.89/5`, `min 4`, `Evidence Quality 5/SPECIFIC`, `0` blocking, `2` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-8-minimal-installer-iter-1.md`, `evaluations/evaluation-record-phase-8-minimal-installer-iter-1.json`.
 
 ## Next Action
-- Generator completes Step 9 closeout for `phase-7-behavioral-evaluation` (`progress.md`, `session-handoff.md`, `clean-state-checklist.md`, remove transient `evaluation-request.md`, `npx harness events --archive`, `npx harness context --persist`, clean local commit) and advances to `phase-8-minimal-installer`.
+- Generator completes Step 9 closeout for `phase-8-minimal-installer` (update `progress.md`, `session-handoff.md`, `clean-state-checklist.md`, remove transient `evaluation-request.md`, run `harness events --archive` and `harness context --persist`, commit locally on `main`), then proceeds to `phase-9-pilot-readiness`.
