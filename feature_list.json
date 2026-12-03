@@ -196,17 +196,17 @@
         "evals/reports/phase-3-behavioral-pilot-2026-12-03.md records controlled fresh-context baseline-vs-with-skill behavioral pilot observations (explicitly distinguished as prompt-supplied context, NOT native discovery), records DeepSeek evaluation as BLOCKED/NOT_RUN with exact setup requirements, and preserves skill status at STATIC_VALIDATED / behavioralStatus NOT_RUN without fabricating results",
         "Zero Harness Core edits, zero remaining V1 bulk skills, zero installer code, and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-3c-pilot-and-runtime-validation-iter-1.md",
+      "evidence": "Phase 3C verified: (1) Isolated scratch-fixture suite tests/phase-3-fixtures.test.mjs (158L, LF) passes 3 tests: Fixture S (Standalone) flattened .agents/skills/{code-review,fastapi,project-ideation}/ layout + 2-level nested negative control, forward-slash ref containment, Windows path safety, standalone LICENSE.txt/NOTICE.txt preservation, and exact footprints (818 desc chars, 24070 SKILL.md bytes, 18137 ref bytes); Fixture H (Harness-Governed) coexistence with SHA-256 protected-file invariance and live bash tools/audit-harness.sh . exit 0; and deterministic registry id sort + honest STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN gates. (2) evals/reports/phase-3-runtime-validation-2026-12-03.md (63L, LF) records verified host probe (win32, Node v22.16.0, Antigravity.exe present, agy CLI absent, DEEPSEEK_API_KEY unset, ollama qwen3:4b/qwen2.5:7b only), automated Fixture S/H results, honest NOT_RUN/UNKNOWN native App checks, and turnkey manual verification steps. (3) evals/reports/phase-3-behavioral-pilot-2026-12-03.md (57L, LF) documents 6 isolated fresh-context prompt-supplied A/B pilot runs (70c72738 vs ded2c9b9 on ideation-boundary-ambiguity; 252b9f74 vs 06211d3a on fastapi-positive-endpoint; 0a0d6b68 vs 84ebb81b on code-review-boundary-vague-evidence), explicitly separated from native discovery and noting AGENTS.md confound & DeepSeek BLOCKED/NOT_RUN status. (4) Applied Phase 3B non-blocking polish (sorted registry/skills.json, guarded non-string description in src/validator/frontmatter.mjs, imported Request in fastapi async-lifespan-and-db.md). (5) Commands passed: npm run validate (3 skills, 2 bundles, 2 profiles, 3 scenarios, 0 issues); npm run check (108 files, 0 issues); npm test (23/23 pass); bash init.sh (27/27); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]); npx harness verify --json (valid:true).",
+      "testedAt": "2026-12-03T03:24:29.120Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T03:30:30.000Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261203031457-94f6e944",
+      "snapshotHash": "sha256:26f89fb65af09f277b16ca3f050a10853e13533c92e0673f1293e92f728d727d",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-3c-pilot-and-runtime-validation-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.67/5, min 4, Evidence Quality 4/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 85, gitHead d9b2cb9c), scope-check (inScope: true), npm run validate (3 skills/2 bundles/2 profiles/3 scenarios, 0 issues), npm run check (109/0), npm test (23/23), init.sh (27/0), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, isolated Fixture S/H execution (zero tmpdir leftovers, exact 818 desc chars / 24,070B skills / 18,137B refs, Decision B3 preservation, 18-file SHA-256 invariance, audit-harness PASSED), verbatim host telemetry & scenario prompt parity, honest STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN/BLOCKED framing, Phase 3B polish (sorted registry, frontmatter description guard, fastapi Request import + 9507B refs), 6 isolated probes (incl. Fixture H init.sh pass), untouched evaluations/*, zero bulk skills/installer/Harness Core edits. Non-blocking notes: align RT-01..RT-10 1:1 with RUNTIME_VALIDATION_PLAN Checks 1-10 & fix typo in pilot report L38, spawn bash init.sh in Fixture H, handle leading comment before first key in nested YAML map (frontmatter.mjs L48) + optional registry id-sort / evals line-limit checks, repeat full gitHead/snapshotHash in evaluation-request.md & quote verbatim test names."
     }
   ]
 }

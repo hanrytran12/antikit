@@ -94,3 +94,15 @@
 - Passed independent Maker-Checker review (`phase-3b-representative-skills-iter-1`, **PASS**, avg `4.67/5.00`, min `4`, Evidence `4/5 SPECIFIC`, `0` blocking, bound snapshot `sha256:ae3a563d04785bcf260b69c9128d4934b1e3c344f39816d89ddbb935c64e9a39`, report `evaluations/evaluation-report-phase-3b-representative-skills-iter-1.md`).
 
 **Next**: Proceed automatically to `phase-3c-pilot-and-runtime-validation` (isolated Fixture S & Fixture H automated tests, verified capability discovery report, controlled fresh-context baseline-vs-with-skill behavioral pilot strictly distinguished from native discovery, honest `NOT_RUN`/`BLOCKED` reporting, then STOP ONCE AT CONSOLIDATED GATE B).
+
+## Session 8 - Phase 3C Runtime Fixtures, Capability Discovery, Preliminary Pilot & Consolidated Gate B Stop (2026-12-03)
+
+**Date**: 2026-12-03
+**Goal**: Complete `phase-3c-pilot-and-runtime-validation` under Harness V2 Maker-Checker governance and stop cleanly at **Consolidated Gate B (Foundation Approval)**
+**What was done**:
+- Implemented isolated scratch-fixture tests in `tests/phase-3-fixtures.test.mjs` (158L, LF) validating Fixture S (Standalone flattened `.agents/skills/` layout, 1-level vs 2-level nested negative control, forward-slash refs, Windows path safety, Decision B3 standalone `LICENSE.txt`/`NOTICE.txt` preservation, exact footprints `818` desc chars / `24,070B` SKILL.md / `18,137B` refs) and Fixture H (Harness-Governed coexistence with 18-file SHA-256 invariance and live `bash tools/audit-harness.sh .` exit 0).
+- Executed verified host capability discovery and authored `evals/reports/phase-3-runtime-validation-2026-12-03.md` (63L, LF) recording automated Fixture S/H passes, honest `NOT_RUN`/`UNKNOWN` status for unavailable headless native Antigravity CLI/App checks, and turnkey reproducible manual steps.
+- Executed a 6-run controlled fresh-context prompt-supplied A/B behavioral pilot (`ideation-boundary-ambiguity`, `fastapi-positive-endpoint`, `code-review-boundary-vague-evidence`) and authored `evals/reports/phase-3-behavioral-pilot-2026-12-03.md` (57L, LF), strictly separated from `NOT_RUN` native discovery and `BLOCKED` DeepSeek evaluation, while preserving all 3 skills at `STATIC_VALIDATED` / `DOCS_VERIFIED` / `behavioralStatus: "NOT_RUN"`.
+- Applied Phase 3B non-blocking polish (`registry/skills.json` deterministic `id` sort, `src/validator/frontmatter.mjs` non-string `description` guard, `skills/backend/fastapi/references/async-lifespan-and-db.md` `Request` import + `totalReferenceBytes: 9507`) and passed independent Maker-Checker review (`phase-3c-pilot-and-runtime-validation-iter-1`, **PASS**, avg `4.67/5.00`, min `4`, Evidence `4/5 SPECIFIC`, `0` blocking, bound snapshot `sha256:26f89fb65af09f277b16ca3f050a10853e13533c92e0673f1293e92f728d727d`, report `evaluations/evaluation-report-phase-3c-pilot-and-runtime-validation-iter-1.md`).
+
+**Next**: **STOP AT CONSOLIDATED GATE B (Foundation Approval).** Deliver the 21-section Phase 3 Completion Report and await explicit human foundation sign-off before registering or starting Phases 4–9 toward Gate C.

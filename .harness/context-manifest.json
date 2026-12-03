@@ -1,16 +1,11 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-03T03:14:35.966Z",
+  "generatedAt": "2026-12-03T03:34:20.305Z",
   "activeRun": null,
-  "activeFeatureId": "phase-3c-pilot-and-runtime-validation",
+  "activeFeatureId": null,
   "activePlanPath": null,
-  "acceptanceCriteria": [
-    "Automated isolated scratch-fixture tests (tests/phase-3-fixtures.test.mjs) verify flattened .agents/skills/ installation layout, 1-level vs nested 2-level directory distinction, forward-slash reference resolution, Windows path safety, standalone LICENSE.txt/NOTICE.txt preservation, Fixture H init.sh/audit-harness.sh non-interference, and exact measured context/byte/description metrics without mutating unrelated workspaces",
-    "evals/reports/phase-3-runtime-validation-2026-12-03.md records verified environment capability discovery, automated fixture findings, honest NOT_RUN/UNKNOWN status for unavailable live native Antigravity CLI/App discovery checks, and turnkey reproducible manual steps without promoting compatibility.antigravity to RUNTIME_VERIFIED",
-    "evals/reports/phase-3-behavioral-pilot-2026-12-03.md records controlled fresh-context baseline-vs-with-skill behavioral pilot observations (explicitly distinguished as prompt-supplied context, NOT native discovery), records DeepSeek evaluation as BLOCKED/NOT_RUN with exact setup requirements, and preserves skill status at STATIC_VALIDATED / behavioralStatus NOT_RUN without fabricating results",
-    "Zero Harness Core edits, zero remaining V1 bulk skills, zero installer code, and all mandatory Harness gates exit 0"
-  ],
-  "nextEligibleFeatureId": "phase-3c-pilot-and-runtime-validation",
+  "acceptanceCriteria": [],
+  "nextEligibleFeatureId": null,
   "blockedFeatures": [],
   "essentialFiles": [
     "AGENTS.md",

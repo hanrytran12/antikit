@@ -49,7 +49,7 @@ Use a `yield` dependency so every request receives an isolated session with expl
 ```python
 from collections.abc import AsyncIterator
 from typing import Annotated
-from fastapi import Depends
+from fastapi import Depends, Request
 
 async def get_db_session(request: Request) -> AsyncIterator[AsyncSession]:
     session_factory = request.app.state.session_factory

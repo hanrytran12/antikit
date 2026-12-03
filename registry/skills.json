@@ -4,6 +4,122 @@
   "updatedAt": "2026-12-03",
   "skills": [
     {
+      "id": "code-review",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": ["core"],
+      "canonicalPath": "skills/core/code-review/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "EVALUATION",
+      "strategy": "ADAPT",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "UPSTREAM_ADAPTED",
+        "repositories": [
+          "https://github.com/addyosmani/agent-skills"
+        ],
+        "sourcePaths": [
+          "skills/code-review-and-quality/SKILL.md"
+        ],
+        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "modificationsSummary": [
+          "Restructured upstream 402-line five-axis guide into a concise Antigravity EVALUATION skill with explicit negative triggers and progressive disclosure reference",
+          "Replaced in-place code mutation test instruction with analytical read-only branch-regression auditing to guarantee zero edits during review",
+          "Stripped sibling skill assumptions and team SLA prose, and added explicit Antigravity Harness V2 Maker-Checker non-bypass boundaries"
+        ]
+      },
+      "license": {
+        "spdx": "MIT",
+        "preserveUpstreamLicense": true,
+        "attributionRequired": true,
+        "licenseFilePath": "skills/core/code-review/LICENSE.txt",
+        "noticeFilePath": "skills/core/code-review/NOTICE.txt"
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 274,
+        "skillLines": 72,
+        "skillBytes": 7592,
+        "referenceCount": 1,
+        "totalReferenceBytes": 4157
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": "evals/scenarios/code-review.json",
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "security-review",
+        "verification",
+        "refactoring"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "fastapi",
+      "version": "0.1.0",
+      "ownerBundle": "backend",
+      "bundles": ["backend"],
+      "canonicalPath": "skills/backend/fastapi/SKILL.md",
+      "layer": "L3_TECHNOLOGY",
+      "skillType": "KNOWLEDGE",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://fastapi.tiangolo.com/",
+          "https://docs.pydantic.dev/latest/"
+        ],
+        "sourcePaths": [
+          "tutorial/ and advanced/events/ and advanced/async-tests/",
+          "concepts/models/ and concepts/validators/ and concepts/config/"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 283,
+        "skillLines": 67,
+        "skillBytes": 8565,
+        "referenceCount": 2,
+        "totalReferenceBytes": 9507
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": "evals/scenarios/fastapi.json",
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "rest-api-design",
+        "authentication-authorization",
+        "backend-architecture"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
       "id": "project-ideation",
       "version": "0.1.0",
       "ownerBundle": "core",
@@ -61,122 +177,6 @@
         "requirement-analysis",
         "system-design",
         "technical-research"
-      ],
-      "status": "STATIC_VALIDATED"
-    },
-    {
-      "id": "fastapi",
-      "version": "0.1.0",
-      "ownerBundle": "backend",
-      "bundles": ["backend"],
-      "canonicalPath": "skills/backend/fastapi/SKILL.md",
-      "layer": "L3_TECHNOLOGY",
-      "skillType": "KNOWLEDGE",
-      "strategy": "AUTHOR",
-      "priority": "V1_P0",
-      "origin": {
-        "originType": "ORIGINAL_ANTIKIT",
-        "repositories": [
-          "https://fastapi.tiangolo.com/",
-          "https://docs.pydantic.dev/latest/"
-        ],
-        "sourcePaths": [
-          "tutorial/ and advanced/events/ and advanced/async-tests/",
-          "concepts/models/ and concepts/validators/ and concepts/config/"
-        ],
-        "revision": "official-docs-2026-12-03",
-        "modificationsSummary": []
-      },
-      "license": {
-        "spdx": "Apache-2.0",
-        "preserveUpstreamLicense": false,
-        "attributionRequired": false,
-        "licenseFilePath": null,
-        "noticeFilePath": null
-      },
-      "compatibility": {
-        "antigravity": "DOCS_VERIFIED",
-        "harnessCompatible": true,
-        "modelAgnostic": true,
-        "requiresScripts": false
-      },
-      "contextBudget": {
-        "descriptionChars": 283,
-        "skillLines": 67,
-        "skillBytes": 8565,
-        "referenceCount": 2,
-        "totalReferenceBytes": 9498
-      },
-      "evaluation": {
-        "staticStatus": "PASS",
-        "behavioralStatus": "NOT_RUN",
-        "scenarioPath": "evals/scenarios/fastapi.json",
-        "lastEvaluatedAt": null
-      },
-      "requiredSkills": [],
-      "relatedSkills": [
-        "rest-api-design",
-        "authentication-authorization",
-        "backend-architecture"
-      ],
-      "status": "STATIC_VALIDATED"
-    },
-    {
-      "id": "code-review",
-      "version": "0.1.0",
-      "ownerBundle": "core",
-      "bundles": ["core"],
-      "canonicalPath": "skills/core/code-review/SKILL.md",
-      "layer": "L1_ENGINEERING",
-      "skillType": "EVALUATION",
-      "strategy": "ADAPT",
-      "priority": "V1_P0",
-      "origin": {
-        "originType": "UPSTREAM_ADAPTED",
-        "repositories": [
-          "https://github.com/addyosmani/agent-skills"
-        ],
-        "sourcePaths": [
-          "skills/code-review-and-quality/SKILL.md"
-        ],
-        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
-        "modificationsSummary": [
-          "Restructured upstream 402-line five-axis guide into a concise Antigravity EVALUATION skill with explicit negative triggers and progressive disclosure reference",
-          "Replaced in-place code mutation test instruction with analytical read-only branch-regression auditing to guarantee zero edits during review",
-          "Stripped sibling skill assumptions and team SLA prose, and added explicit Antigravity Harness V2 Maker-Checker non-bypass boundaries"
-        ]
-      },
-      "license": {
-        "spdx": "MIT",
-        "preserveUpstreamLicense": true,
-        "attributionRequired": true,
-        "licenseFilePath": "skills/core/code-review/LICENSE.txt",
-        "noticeFilePath": "skills/core/code-review/NOTICE.txt"
-      },
-      "compatibility": {
-        "antigravity": "DOCS_VERIFIED",
-        "harnessCompatible": true,
-        "modelAgnostic": true,
-        "requiresScripts": false
-      },
-      "contextBudget": {
-        "descriptionChars": 274,
-        "skillLines": 72,
-        "skillBytes": 7592,
-        "referenceCount": 1,
-        "totalReferenceBytes": 4157
-      },
-      "evaluation": {
-        "staticStatus": "PASS",
-        "behavioralStatus": "NOT_RUN",
-        "scenarioPath": "evals/scenarios/code-review.json",
-        "lastEvaluatedAt": null
-      },
-      "requiredSkills": [],
-      "relatedSkills": [
-        "security-review",
-        "verification",
-        "refactoring"
       ],
       "status": "STATIC_VALIDATED"
     }

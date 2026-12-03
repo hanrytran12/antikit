@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-3c-pilot-and-runtime-validation",
+  "runId": "run-20261203031457-94f6e944",
+  "iteration": 1,
+  "iterationId": "phase-3c-pilot-and-runtime-validation-iter-1",
+  "evaluatedAt": "2026-12-03T03:30:30.000Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:26f89fb65af09f277b16ca3f050a10853e13533c92e0673f1293e92f728d727d",
+  "gitHead": "d9b2cb9c7da281036df7e9eadcbea627e62d9065",
+  "reportPath": "evaluations/evaluation-report-phase-3c-pilot-and-runtime-validation-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 4,
+    "stateManagement": 5,
+    "verificationMechanisms": 4,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 4
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:26f89fb65af09f277b16ca3f050a10853e13533c92e0673f1293e92f728d727d, fileCount 85, gitHead d9b2cb9c7da281036df7e9eadcbea627e62d9065"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-3c-pilot-and-runtime-validation, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 12 Git-detected changed/untracked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (3 skills, 2 bundles, 2 profiles, 3 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (109 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "23/23 tests passed in 4304.8ms (3 phase-3-fixtures.test.mjs + 3 representative-skills.test.mjs + 5 validator.test.mjs + 4 phase-2-schemas.test.mjs + 5 repo-baseline.test.mjs + 3 research-inventory.test.mjs)"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (skills/ directory exists with 1 skill(s), docs/ contains 12 markdown files)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "evals/reports/phase-3-runtime-validation-2026-12-03.md (lines 42-55) & evals/reports/phase-3-behavioral-pilot-2026-12-03.md (line 38): Section 4 (RT-01..RT-10) reorganizes the 10-check table from docs/RUNTIME_VALIDATION_PLAN.md rather than mapping Checks 1-10 1:1 (leaving live Check #6 progressive disclosure, Check #9 standalone prompt execution, and Check #10 Harness-governed active-feature prompt execution without dedicated rows, though none are falsely claimed as passing); align 1:1 on the next live pass and fix the typo 'over a already-cautious baseline'.",
+      "tests/phase-3-fixtures.test.mjs (lines 107-148): Fixture H hashes init.sh and runs tools/audit-harness.sh ., but does not also spawn bash init.sh directly inside Fixture H (Evaluator Probe F independently verified bash init.sh exits 0 with Passed: 23 | Failed: 0 | N/A: 1 inside the same minimal Fixture H); add a live init.sh assertion during Phase 6 integration hardening.",
+      "src/validator/frontmatter.mjs (line 48), src/validator/schema-rules.mjs, & scripts/verify-repo.mjs (line 7): Line 48 lookahead misses a '#' comment placed before the first key inside a nested YAML block (fails closed cleanly; comments/blanks between keys work); optionally also enforce deterministic skills[] id sort order inside validateRegistryData and add 'evals' to LINE_LIMIT_DIRS in scripts/verify-repo.mjs before Phase 4 bulk authoring.",
+      "evaluation-request.md (line 6) & feature_list.json (line 201): Repeat the verbatim 40-char gitHead, fileCount, and bound snapshotHash inline in future evaluation-request.md files (currently present in feature_list.json/handoff while evaluation-request.md cites only short d9b2cb9) and quote exact test(...) titles verbatim in feature_list.json evidence."
+    ]
+  }
+}

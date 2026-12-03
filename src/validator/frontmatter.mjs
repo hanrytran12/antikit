@@ -47,9 +47,11 @@ export function parseSkillFrontmatter(text) {
       val = (val.startsWith(">") ? block.join(" ") : block.join("\n")).trim();
     } else if (val === "" && i + 1 < lines.length && /^\s+[A-Za-z0-9_-]+:\s*/.test(lines[i + 1])) {
       const nested = {};
-      while (i + 1 < lines.length && /^\s+/.test(lines[i + 1])) {
+      while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || !lines[i + 1].trim() || lines[i + 1].trim().startsWith("#"))) {
         i += 1;
-        const nkv = lines[i].trim().match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+        const trimmed = lines[i].trim();
+        if (!trimmed || trimmed.startsWith("#")) continue;
+        const nkv = trimmed.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
         if (!nkv) return { ok: false, error: `Malformed nested frontmatter line: '${lines[i]}'` };
         nested[nkv[1]] = nkv[2].trim().replace(/^['"]|['"]$/g, "");
       }
@@ -94,11 +96,11 @@ export function validateSkillDirectory(rootDir, skillEntry) {
 
   const { fields } = parsed;
   if (fields.name !== skillEntry.id) errors.push(`${skillEntry.id}: frontmatter name '${String(fields.name)}' != id`);
-  if (!fields.description || !fields.description.trim()) errors.push(`${skillEntry.id}: frontmatter description is required`);
+  if (typeof fields.description !== "string" || !fields.description.trim()) errors.push(`${skillEntry.id}: frontmatter description must be a non-empty string`);
   if (Object.prototype.hasOwnProperty.call(fields, "allowed-tools")) {
     errors.push(`${skillEntry.id}: experimental 'allowed-tools' frontmatter is forbidden`);
   }
-  const desc = (fields.description ?? "").trim();
+  const desc = typeof fields.description === "string" ? fields.description.trim() : "";
   if (desc.length > MAX_DESC_CHARS) errors.push(`${skillEntry.id}: description (${desc.length} chars) exceeds ${MAX_DESC_CHARS}`);
   if (!NEGATIVE_TRIGGER_RE.test(desc)) errors.push(`${skillEntry.id}: description must include explicit negative trigger`);
 
