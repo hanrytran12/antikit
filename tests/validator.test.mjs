@@ -127,7 +127,14 @@ test("skill directory validation rejects allowed-tools, banned patterns, broken/
     writeLf(tmp, "skills/core/stray-unregistered/SKILL.md", "---\nname: stray-unregistered\ndescription: \"Stray. Don't use.\"\n---\n# Stray\n");
     writeLf(tmp, "registry/skills.json", JSON.stringify({
       schemaVersion: "1.0.0", repositoryLicense: "Apache-2.0", updatedAt: "2026-12-03",
-      skills: [makeSkill("bad-skill", "core", "ADAPT", { bundles: ["core", "ghost"], contextBudget: { descriptionChars: 1, skillLines: 1, skillBytes: bytes + 5, referenceCount: 0, totalReferenceBytes: 0 } })]
+      skills: [makeSkill("bad-skill", "core", "ADAPT", {
+        bundles: ["core", "ghost"],
+        absorbedCapabilities: [
+          { capabilityId: "Bad_Cap", referencePath: "../escape.md", loadCondition: "short" },
+          { capabilityId: "missing-cap", referencePath: "references/ghost-cap.md", loadCondition: "Read only when testing missing ref." }
+        ],
+        contextBudget: { descriptionChars: 1, skillLines: 1, skillBytes: bytes + 5, referenceCount: 0, totalReferenceBytes: 0 }
+      })]
     }, null, 2) + "\n");
     writeLf(tmp, "bundles/core.json", JSON.stringify({
       schemaVersion: "1.0.0", id: "core", name: "Core", description: "Core test bundle",
@@ -135,7 +142,7 @@ test("skill directory validation rejects allowed-tools, banned patterns, broken/
     }, null, 2) + "\n");
     const res = validateToolkit(tmp);
     assert.equal(res.ok, false);
-    for (const needle of ["allowed-tools", "explicit negative trigger", "piped-curl-shell", "claude-tool-ref", "claude-webfetch-ref", "broken or unsafe reference 'references/nope.md'", "<= 1 directory level deep", "nested directory references/sub", "missing or unsafe licenseFilePath", "missing or unsafe noticeFilePath", "contextBudget.skillBytes", "Unregistered skill on disk", "missing bundle manifest 'bundles/ghost.json'"]) {
+    for (const needle of ["allowed-tools", "explicit negative trigger", "piped-curl-shell", "claude-tool-ref", "claude-webfetch-ref", "broken or unsafe reference 'references/nope.md'", "<= 1 directory level deep", "nested directory references/sub", "missing or unsafe licenseFilePath", "missing or unsafe noticeFilePath", "contextBudget.skillBytes", "Unregistered skill on disk", "missing bundle manifest 'bundles/ghost.json'", "valid kebab-case capabilityId", "missing or unsafe absorbedCapabilities reference 'references/ghost-cap.md'"]) {
       assert.ok(res.errors.some((e) => e.includes(needle)), `Missing directory error: ${needle}\nActual:\n${res.errors.join("\n")}`);
     }
   } finally {

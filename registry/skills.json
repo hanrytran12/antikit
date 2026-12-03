@@ -126,6 +126,153 @@
       "status": "STATIC_VALIDATED"
     },
     {
+      "id": "browser-extension-development",
+      "version": "0.1.0",
+      "ownerBundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": "skills/browser-extension/browser-extension-development/SKILL.md",
+      "layer": "L2_DOMAIN",
+      "skillType": "KNOWLEDGE",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "absorbedCapabilities": [
+        {
+          "capabilityId": "content-script",
+          "referencePath": "references/content-scripts-and-dom.md",
+          "loadCondition": "Read references/content-scripts-and-dom.md only when injecting content scripts, isolating worlds, or encapsulating Shadow DOM UI."
+        },
+        {
+          "capabilityId": "dom-observation",
+          "referencePath": "references/content-scripts-and-dom.md",
+          "loadCondition": "Read references/content-scripts-and-dom.md only when observing dynamic webpage DOM mutations or SPA navigation."
+        },
+        {
+          "capabilityId": "browser-messaging",
+          "referencePath": "references/messaging-and-storage.md",
+          "loadCondition": "Read references/messaging-and-storage.md only when designing typed cross-context messaging, Ports, or chrome.storage contracts."
+        },
+        {
+          "capabilityId": "browser-service-worker",
+          "referencePath": "references/service-worker-lifecycle.md",
+          "loadCondition": "Read references/service-worker-lifecycle.md only when implementing ephemeral service worker listeners, chrome.alarms, or chrome.offscreen documents."
+        }
+      ],
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3",
+          "https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts",
+          "https://developer.chrome.com/docs/extensions/develop/concepts/messaging",
+          "https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle",
+          "https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions",
+          "https://developer.chrome.com/docs/extensions/reference/api/storage",
+          "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver"
+        ],
+        "sourcePaths": [
+          "Chrome Extensions MV3 overview, content scripts, messaging, service worker lifecycle, permissions, and storage docs",
+          "MDN Web API MutationObserver specification"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 297,
+        "skillLines": 56,
+        "skillBytes": 7834,
+        "referenceCount": 3,
+        "totalReferenceBytes": 8277
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "browser-extension-security",
+        "typescript",
+        "react"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "browser-extension-security",
+      "version": "0.1.0",
+      "ownerBundle": "browser-extension",
+      "bundles": [
+        "browser-extension"
+      ],
+      "canonicalPath": "skills/browser-extension/browser-extension-security/SKILL.md",
+      "layer": "L2_DOMAIN",
+      "skillType": "EVALUATION",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure",
+          "https://developer.chrome.com/docs/extensions/reference/manifest/content-security-policy",
+          "https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions",
+          "https://developer.chrome.com/docs/webstore/program-policies/privacy"
+        ],
+        "sourcePaths": [
+          "Chrome Extensions Stay Secure, MV3 CSP, and Declare Permissions docs",
+          "Chrome Web Store Program Policies — Privacy"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 310,
+        "skillLines": 56,
+        "skillBytes": 6436,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2746
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "browser-extension-development",
+        "security-review",
+        "authentication-authorization"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
       "id": "code-review",
       "version": "0.1.0",
       "ownerBundle": "core",

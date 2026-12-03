@@ -3,10 +3,10 @@
 > Tracks Maker-Checker loop iterations for `antikit`.
 
 ## Current Feature
-- ID: phase-5b-backend-frontend-testing-security
-- Name: Phase 5B: Backend, Frontend, Testing & Security V1 Skills (7 Skills)
+- ID: phase-5c-browser-extension
+- Name: Phase 5C: Browser Extension MV3 Bundle & 2 Distinct V1 Skills (5 Capabilities)
 - Status (pending/pending-review/pass/failed): pass
-- Active Role: maker
+- Active Role: generator
 
 ## Iteration History
 - **initial-setup-iter-1** (`run-20261202192021-12f58264`, 2026-12-02T19:26:35Z): PASS (`avg 4.89/5`). Artifacts: `evaluations/evaluation-report-initial-setup-iter-1.md`, `evaluations/evaluation-record-initial-setup-iter-1.json`.
@@ -22,7 +22,8 @@
 - **phase-4b-core-execution-and-quality-iter-1** (`run-20261203045938-fd4f11a2`, 2026-12-03T05:12:06Z): PASS (`avg 4.78/5`, `0` blocking, `3` non-blocking notes; committed `4699046`). Artifacts: `evaluations/evaluation-report-phase-4b-core-execution-and-quality-iter-1.md`, `evaluations/evaluation-record-phase-4b-core-execution-and-quality-iter-1.json`.
 - **phase-5a-ai-engineering-iter-1** (`run-20261203051730-9a84b948`, 2026-12-03T05:32:10Z): PASS (`avg 4.78/5`, `0` blocking, `3` non-blocking notes; committed `fd33b19`). Artifacts: `evaluations/evaluation-report-phase-5a-ai-engineering-iter-1.md`, `evaluations/evaluation-record-phase-5a-ai-engineering-iter-1.json`.
 - **phase-5b-backend-frontend-testing-security-iter-1** (`run-20261203053453-ac11194d`, 2026-12-03T05:49:00Z): FAIL (`avg 4.44/5`, `1` blocking, `3` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-5b-backend-frontend-testing-security-iter-1.md`, `evaluations/evaluation-record-phase-5b-backend-frontend-testing-security-iter-1.json`.
-- **phase-5b-backend-frontend-testing-security-iter-2** (`run-20261203053453-ac11194d`, 2026-12-03T05:56:15Z): PASS (`avg 5.00/5`, `0` blocking, `1` carryover non-blocking reminder). Artifacts: `evaluations/evaluation-report-phase-5b-backend-frontend-testing-security-iter-2.md`, `evaluations/evaluation-record-phase-5b-backend-frontend-testing-security-iter-2.json`.
+- **phase-5b-backend-frontend-testing-security-iter-2** (`run-20261203053453-ac11194d`, 2026-12-03T05:56:15Z): PASS (`avg 5.00/5`, `0` blocking, `1` carryover non-blocking reminder; committed `f40a600`). Artifacts: `evaluations/evaluation-report-phase-5b-backend-frontend-testing-security-iter-2.md`, `evaluations/evaluation-record-phase-5b-backend-frontend-testing-security-iter-2.json`.
+- **phase-5c-browser-extension-iter-1** (`run-20261203055900-c09f5e86`, 2026-12-03T06:07:55Z): PASS (`avg 5.00/5`, `0` blocking, `2` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-5c-browser-extension-iter-1.md`, `evaluations/evaluation-record-phase-5c-browser-extension-iter-1.json`.
 
 ## Next Action
-- Maker closes out `phase-5b-backend-frontend-testing-security` (update `progress.md` & `session-handoff.md`, complete `clean-state-checklist.md`, remove transient `evaluation-request.md`, archive events via `npx harness events --archive --json`, persist context, commit cleanly) before starting `phase-5c-browser-extension`.
+- Maker completes Step 9 closeout (`progress.md`, `session-handoff.md`, `clean-state-checklist.md`, remove transient `evaluation-request.md`, `npx harness events --archive --json`, `npx harness context --persist --json`, clean local commit on `main`) and proceeds to `phase-6-integration-validation` (fold `schema-rules.mjs` type guard & `NOTICE` header update if convenient).

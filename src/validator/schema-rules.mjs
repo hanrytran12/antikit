@@ -146,6 +146,27 @@ export function validateRegistryData(reg) {
     else if (new Set(s.requiredSkills).size !== s.requiredSkills.length || new Set(s.relatedSkills).size !== s.relatedSkills.length) {
       errors.push(`${s.id}: requiredSkills and relatedSkills must not contain duplicates`);
     }
+    if (s.absorbedCapabilities !== undefined) {
+      if (!Array.isArray(s.absorbedCapabilities)) {
+        errors.push(`${s.id}: absorbedCapabilities must be an array`);
+      } else {
+        const capIds = new Set();
+        for (const cap of s.absorbedCapabilities) {
+          if (!cap || typeof cap !== "object" || !KEBAB_RE.test(String(cap.capabilityId ?? ""))) {
+            errors.push(`${s.id}: absorbedCapabilities entry requires valid kebab-case capabilityId`);
+            continue;
+          }
+          if (capIds.has(cap.capabilityId)) errors.push(`${s.id}: duplicate absorbedCapability '${cap.capabilityId}'`);
+          capIds.add(cap.capabilityId);
+          if (!/^references\/[a-z0-9][a-z0-9._-]*\.md$/.test(String(cap.referencePath ?? ""))) {
+            errors.push(`${s.id}: absorbedCapability '${cap.capabilityId}' has invalid referencePath '${String(cap.referencePath)}'`);
+          }
+          if (typeof cap.loadCondition !== "string" || cap.loadCondition.trim().length < 10) {
+            errors.push(`${s.id}: absorbedCapability '${cap.capabilityId}' requires loadCondition (>= 10 chars)`);
+          }
+        }
+      }
+    }
   }
   const reqGraph = new Map();
   for (const s of skillById.values()) {

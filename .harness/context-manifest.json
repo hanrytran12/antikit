@@ -1,23 +1,17 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-03T05:58:48.578Z",
+  "generatedAt": "2026-12-03T06:10:15.484Z",
   "activeRun": null,
-  "activeFeatureId": "phase-5c-browser-extension",
+  "activeFeatureId": "phase-6-integration-validation",
   "activePlanPath": null,
   "acceptanceCriteria": [
-    "skills/browser-extension/{browser-extension-development,browser-extension-security}/ exist, satisfy docs/SKILL_STANDARD.md, cover Manifest V3 architecture, content scripts, MutationObserver/DOM lifecycle, message passing, service workers, permissions, storage, privacy, CSP, untrusted page content, errors, and testing with zero Zalo-specific assumptions",
-    "browser-extension-development records absorbedCapabilities[] in registry/skills.json and provides dedicated conditional on-demand references for content-script, dom-observation, and browser-messaging",
-    "registry/skills.json contains exactly 27 distinct V1 skills covering 30 V1 capabilities across 7 V1 bundles with zero V2/V3 skills, zero placeholders, and exact measured contextBudget metrics",
+    "Isolated Fixture S (standalone, zero Harness runtime) and Fixture H (Harness-governed, running both bash init.sh and bash tools/audit-harness.sh . with SHA-256 protected-file invariance) validate all 27 V1 skills, 7 V1 bundles, canonical security-review deduplication, 1-level vs 2-level nested layout, forward-slash refs, Decision B3 legal preservation, and exact full-V1 context metrics",
+    "docs/MANUAL_NATIVE_VALIDATION.md (<200L, LF) provides turnkey reproducible steps for human interactive verification of native .agents/skills/ discovery and activation in Antigravity Desktop App using an isolated scratch workspace",
+    "evals/reports/phase-6-integration-validation-2026-12-03.md (<200L, LF) documents complete V1 filesystem/Harness fixture results, aligns Checks 1-10 cleanly with docs/RUNTIME_VALIDATION_PLAN.md, and preserves honest compatibility.antigravity='DOCS_VERIFIED' where native App checks remain NOT_RUN",
     "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
   ],
-  "nextEligibleFeatureId": "phase-5c-browser-extension",
+  "nextEligibleFeatureId": "phase-6-integration-validation",
   "blockedFeatures": [
-    {
-      "featureId": "phase-6-integration-validation",
-      "unresolvedDependencies": [
-        "phase-5c-browser-extension"
-      ]
-    },
     {
       "featureId": "phase-7-behavioral-evaluation",
       "unresolvedDependencies": [

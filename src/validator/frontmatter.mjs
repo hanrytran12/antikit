@@ -159,6 +159,16 @@ export function validateSkillDirectory(rootDir, skillEntry) {
     }
   }
 
+  for (const cap of Array.isArray(skillEntry.absorbedCapabilities) ? skillEntry.absorbedCapabilities : []) {
+    if (typeof cap?.referencePath === "string") {
+      try {
+        resolveContainedFile(rootDir, `${skillDirRel}/${cap.referencePath}`);
+      } catch (err) {
+        errors.push(`${skillEntry.id}: missing or unsafe absorbedCapabilities reference '${cap.referencePath}': ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+  }
+
   for (const legalField of ["licenseFilePath", "noticeFilePath"]) {
     const legalRel = skillEntry.license?.[legalField];
     if (typeof legalRel === "string") {

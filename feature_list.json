@@ -326,17 +326,17 @@
         "registry/skills.json contains exactly 27 distinct V1 skills covering 30 V1 capabilities across 7 V1 bundles with zero V2/V3 skills, zero placeholders, and exact measured contextBudget metrics",
         "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-5c-browser-extension-iter-1.md",
+      "evidence": "Phase 5C verified: (1) Implemented both distinct Browser Extension MV3 V1 skills (AUTHOR Apache-2.0, verified live HTTP 200 official Chrome MV3/MDN URLs, zero Zalo coupling): skills/browser-extension/browser-extension-development/ (297 desc chars, 56L, 7834B, 3 conditional refs totaling 8277B covering absorbed content-script, dom-observation, browser-messaging, and browser-service-worker capabilities) and skills/browser-extension/browser-extension-security/ (EVALUATION; 310 desc chars, 56L, 6436B, 1 ref 2746B covering 5-axis MV3 security/privacy audit). (2) Added bundles/browser-extension.json (requiredBundles:['core'], plannedSkills:[]), updated registry/skills.json (exactly 27 distinct V1 skills covering 30 V1 capabilities across 7 V1 bundles, zero V2/V3 skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) and THIRD_PARTY_LICENSES.md (15 AUTHOR + 12 ADAPT = 27). (3) Folded in Phase 4B/5B Evaluator carryover by validating absorbedCapabilities[] schema & on-disk referencePath existence in src/validator/{schema-rules,frontmatter}.mjs with fail-closed assertions in tests/validator.test.mjs and tests/domain-skills.test.mjs. Bound snapshot: sha256:753e82cdedb4da04c807783a0933f3bdbe942b3cc23b43e71dbb132472833818 (fileCount 169, gitHead f40a600428187dee71a2d13c1ba11b9d565c4475). Commands passed: npm run validate (27 skills, 7 bundles, 2 profiles, 3 scenarios, 0 issues); npm run check (204 files, 0 issues); npm test (29/29 pass incl. 'Phase 5C completes all 27 distinct V1 skills covering 30 V1 capabilities across 7 V1 bundles with zero Zalo coupling' and 'skill directory validation rejects allowed-tools, banned patterns, broken/deep refs, missing notices, and stray skills'); bash init.sh (27/0/1-skip); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]).",
+      "testedAt": "2026-12-03T06:04:39.911Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T06:07:55.000Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261203055900-c09f5e86",
+      "snapshotHash": "sha256:753e82cdedb4da04c807783a0933f3bdbe942b3cc23b43e71dbb132472833818",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-5c-browser-extension-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 5.00/5, min 5, Evidence Quality 5/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 169, gitHead f40a6004), scope-check (inScope: true, 18 files), npm run validate (27 skills/7 bundles/2 profiles/3 scenarios, 0 issues), npm run check (205/0 incl. evaluation-request.md), npm test (29/29), init.sh (27/0/1-skip), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, 10/10 live HTTP-200 Chrome MV3/MDN URLs, 0 Zalo coupling & 0 hardcoded vendor models across all 27 skills+refs, 100% Gate A inventory parity (27 distinct V1 skills + 3 V1 consolidated = 30 V1 capabilities across 7 bundles with plannedSkills:[]), carryover absorbedCapabilities[] validation in src/validator/{schema-rules,frontmatter}.mjs, 27-skill flattened .agents/skills/ & 3/3 fail-closed probes, and untouched historical evaluations/*. Non-blocking notes: add typeof==='string' & <=64 length guard in schema-rules.mjs L155/L161 before String() coercion, update NOTICE L26 heading from PHASE 5B to PHASE 5C during Phase 6+ cleanup."
     },
     {
       "id": "phase-6-integration-validation",

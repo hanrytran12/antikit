@@ -147,3 +147,36 @@ test("Phase 5B Backend, Frontend, Testing & Security skills uphold canonical sec
     assert.ok(ledger.includes(p), `THIRD_PARTY_LICENSES.md missing ${p}`);
   }
 });
+
+test("Phase 5C completes all 27 distinct V1 skills covering 30 V1 capabilities across 7 V1 bundles with zero Zalo coupling", () => {
+  const reg = JSON.parse(readLf("registry/skills.json"));
+  assert.equal(reg.skills.length, 27, "V1 must register exactly 27 distinct skills");
+  assert.equal(reg.skills.filter((s) => s.priority.startsWith("V1_")).length, 27);
+
+  const dev = assertStandardSkill(reg, "browser-extension", "browser-extension-development");
+  const sec = assertStandardSkill(reg, "browser-extension", "browser-extension-security");
+  assert.equal(dev.entry.contextBudget.referenceCount, 3);
+  const absorbedIds = (dev.entry.absorbedCapabilities ?? []).map((c) => c.capabilityId).sort();
+  assert.deepEqual(absorbedIds, ["browser-messaging", "browser-service-worker", "content-script", "dom-observation"]);
+  assert.ok(sec.body.includes("Manifest Least-Privilege") && sec.body.includes("Confused-Deputy"));
+
+  const extBundle = JSON.parse(readLf("bundles/browser-extension.json"));
+  assert.deepEqual(extBundle.requiredBundles, ["core"]);
+  assert.deepEqual(extBundle.skills, ["browser-extension-development", "browser-extension-security"]);
+  assert.deepEqual(extBundle.plannedSkills, []);
+
+  const bundleFiles = fs.readdirSync(path.join(ROOT, "bundles")).filter((f) => f.endsWith(".json")).sort();
+  assert.deepEqual(bundleFiles, ["ai-engineering.json", "backend.json", "browser-extension.json", "core.json", "frontend.json", "security.json", "testing.json"]);
+  for (const bf of bundleFiles) {
+    const b = JSON.parse(readLf(`bundles/${bf}`));
+    assert.deepEqual(b.plannedSkills ?? [], [], `${bf} must have empty plannedSkills once V1 completes`);
+  }
+  const v1Consolidated = ["content-script", "dom-observation", "browser-messaging"];
+  for (const capId of v1Consolidated) {
+    assert.ok(absorbedIds.includes(capId), `Missing V1 consolidated capability ${capId}`);
+  }
+  assert.equal(reg.skills.length + v1Consolidated.length, 30, "V1 must cover exactly 30 capabilities (27 distinct + 3 consolidated)");
+  for (const s of reg.skills) {
+    assert.equal(readLf(s.canonicalPath).toLowerCase().includes("zalo"), false, `Reusable skill ${s.id} must not hardcode Zalo`);
+  }
+});

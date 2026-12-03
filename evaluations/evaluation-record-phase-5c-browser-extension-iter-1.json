@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-5c-browser-extension",
+  "runId": "run-20261203055900-c09f5e86",
+  "iteration": 1,
+  "iterationId": "phase-5c-browser-extension-iter-1",
+  "evaluatedAt": "2026-12-03T06:07:55.000Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:753e82cdedb4da04c807783a0933f3bdbe942b3cc23b43e71dbb132472833818",
+  "gitHead": "f40a600428187dee71a2d13c1ba11b9d565c4475",
+  "reportPath": "evaluations/evaluation-report-phase-5c-browser-extension-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 5,
+    "stateManagement": 5,
+    "verificationMechanisms": 5,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 5
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:753e82cdedb4da04c807783a0933f3bdbe942b3cc23b43e71dbb132472833818, fileCount 169, gitHead f40a600428187dee71a2d13c1ba11b9d565c4475"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-5c-browser-extension, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 18 checked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (27 skills, 7 bundles, 2 profiles, 3 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (205 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "29/29 tests passed in 2721.49ms across all 8 test files including tests/validator.test.mjs and tests/domain-skills.test.mjs"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (optional lint script skipped)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (Audit Result: PASSED, all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "src/validator/schema-rules.mjs (L155, L161): Add explicit typeof === 'string' and maxLength <= 64 checks before String(...) coercion in absorbedCapabilities[] validation (and optionally verify each referencePath is linked in SKILL.md).",
+      "NOTICE (L26): Update section header from 'PHASE 5B — 12 ADAPTED SKILLS' to 'PHASE 5C V1 COMPLETE — 12 ADAPTED SKILLS' during Phase 6+ cleanup."
+    ]
+  }
+}
