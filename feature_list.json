@@ -129,6 +129,84 @@
       "snapshotHash": "sha256:9ebbe3d8254b388ccf4096f7b46afd2f7af9e0cb763fa8438e2911090fb1c667",
       "evaluationRecordPath": "evaluations/evaluation-record-phase-2c-schemas-and-evaluation-iter-1.json",
       "evaluatorNotes": "PASS (Iter 1, avg 4.78/5, min 4, Evidence Quality 5/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 56, gitHead 88d70b49), scope-check (inScope: true), npm run check (74/0), npm test (12/12 verbatim), init.sh (27/0, 12 docs), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, recursive Draft 2020-12 audit across all 4 schemas (0 issues, v1Release aligned), 3/3 snapshot-bound NOT_RUN scenarios schema-valid, 100% Gate A count & 27/27 V1 skill parity in IMPLEMENTATION_BACKLOG.md, 5/5 valid links, 33 in-memory + isolated tmpdir adversarial probes, untouched historical evaluations/*, and zero Phase 3 or Harness Core edits. Non-blocking notes: replace d:\\antikit in RUNTIME_VALIDATION_PLAN.md L11 with <workspace-root>, fix (Section 3.4) ref in IMPLEMENTATION_BACKLOG.md L19, harden 4 test-helper edge checks + bundle validator in Phase 3 src/validator/, align LICENSE.txt vs NOTICE.txt noticePath pattern in Phase 3A."
+    },
+    {
+      "id": "phase-3a-validator-and-manifests",
+      "name": "Phase 3A: Production Validator, Schemas Reconciliation, and Minimal Manifests",
+      "description": "Implement zero-dependency src/validator/ modules, update schemas and docs for Decision B3 (separate LICENSE.txt and NOTICE.txt), 3-gate simplification (Gate A/B/C), and Phase 2C non-blocking polish, create minimal production registry/skills.json, bundles/{core,backend}.json, and profiles/{standalone,harness}.json without unimplemented placeholders, and verify with positive, negative, and adversarial tests.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-2c-schemas-and-evaluation"
+      ],
+      "acceptanceCriteria": [
+        "schemas/skill-registry.schema.json, schemas/bundle.schema.json, and docs/{PRODUCT,ARCHITECTURE,REGISTRY_SPEC,SKILL_STANDARD,LICENSING,BUNDLES_AND_PROFILES,RUNTIME_VALIDATION_PLAN,IMPLEMENTATION_BACKLOG}.md reflect Decision B3 (separate licenseFilePath and noticeFilePath), the revised 3-gate approval structure (Gate A/B/C), and all Phase 2C non-blocking polish fixes",
+        "src/validator/ (path-safety.mjs, frontmatter.mjs, schema-rules.mjs, index.mjs; each <200 lines, pure ESM, named exports, LF) validates metadata, canonical ownership, bundles, profiles, frontmatter, license/notice files, DAG acyclicity, broken 1-level refs, context ceilings, lifecycle statuses, cross-field origin/strategy/priority/integer/conflictPolicy checks, path containment, and symlink/junction safety",
+        "Minimal registry/skills.json (skills: []), bundles/core.json & bundles/backend.json (skills: [] with plannedSkills separated cleanly), and profiles/{standalone,harness}.json pass src/validator/ with zero unimplemented skill placeholders and zero installer code",
+        "tests/validator.test.mjs (and updated tests/phase-2-schemas.test.mjs) passes positive, negative, and adversarial tests (path traversal, symlink escape, cycles, bad SPDX, missing LICENSE.txt/NOTICE.txt, broken refs, lifecycle bypass, context overflow), and all mandatory Harness gates exit 0"
+      ],
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-3a-validator-and-manifests-iter-1.md",
+      "evidence": "Phase 3A verified: (1) Schemas & docs reconciled for Decision B3 (separate licenseFilePath + noticeFilePath in schemas/skill-registry.schema.json, required priority), plannedSkills in schemas/bundle.schema.json, 3-gate structure (Gate A/B/C), and Phase 2C non-blocking polish across docs/{PRODUCT,ARCHITECTURE,SKILL_STANDARD,REGISTRY_SPEC,BUNDLES_AND_PROFILES,LICENSING,HARNESS_INTEGRATION,RUNTIME_VALIDATION_PLAN,IMPLEMENTATION_BACKLOG}.md. (2) Zero-dependency src/validator/{path-safety,frontmatter,schema-rules,manifest-rules,index}.mjs (all <200 lines, pure ESM/LF, named exports) + package.json validate script. (3) Minimal manifests registry/skills.json (skills: []), bundles/{core,backend}.json (skills: [], plannedSkills separated), profiles/{standalone,harness}.json with zero placeholders and zero installer code. (4) Commands passed: npm run validate (0 skills, 2 bundles, 2 profiles, 3 scenarios, 0 issues); npm run check (87 files, 0 issues); npm test (17/17 pass incl. live AntiKit repository passes validateToolkit with zero placeholders and zero errors; valid isolated fixture with AUTHOR, ADAPT (LICENSE+NOTICE), and REUSE skills passes cleanly; path-safety rejects traversal, drive letters, UNC, NUL, CRLF, and symlink/junction escapes; registry, bundle, and profile rules fail closed on cycles, SPDX, Decision B3, placeholders, and lifecycle; skill directory validation rejects allowed-tools, banned patterns, broken/deep refs, missing notices, and stray skills); bash init.sh (27/27); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]); npx harness verify --json (valid:true).",
+      "testedAt": "2026-12-03T02:41:41.956Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T02:49:55.675Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261203022927-526d9c28",
+      "snapshotHash": "sha256:0285431f0939c79f4cc2e0315db3210d9041db7b455d8de47c360120972e0467",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-3a-validator-and-manifests-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.67/5, min 4, Evidence Quality 4/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 68, gitHead 8542c9d1), scope-check (inScope: true), npm run validate (0 skills/2 bundles/2 profiles/3 scenarios, 0 issues), npm run check (88/0), npm test (17/17), init.sh (27/0), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, recursive Draft 2020-12 & live-manifest schema conformance, Decision B3 & 3-gate reconciliation, 8 isolated adversarial probe suites (29 path vectors, Windows junctions, 499/500 & 1024/1025 & 20000/20001 boundaries, diamond DAG vs cycles, multi-bundle ownership), untouched evaluations/*, zero placeholders/installer/Harness Core edits. Non-blocking notes: reject missing bundle manifests/non-kebab bundles[1..], tighten EVALUATION_PENDING/scenarioPath/lastEvaluatedAt/duplicate-skill-refs/whitespace-modSummary, support YAML >-/|- & nested metadata + WebFetch ban, fail-loud symlinked .json in listJsonFiles, mention manifest-rules.mjs in IMPLEMENTATION_BACKLOG.md L13."
+    },
+    {
+      "id": "phase-3b-representative-skills",
+      "name": "Phase 3B: Three Approved Representative Skills and Registry Integration",
+      "description": "Implement the three Gate A/B approved representative skills (project-ideation PROCESS, fastapi KNOWLEDGE, code-review EVALUATION) with progressive references, verified provenance, preserved upstream LICENSE.txt and NOTICE.txt files, updated registry/skills.json, bundles/{core,backend}.json, NOTICE, and THIRD_PARTY_LICENSES.md, validated cleanly via src/validator/.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-3a-validator-and-manifests"
+      ],
+      "acceptanceCriteria": [
+        "skills/core/project-ideation/ (PROCESS, ADAPT from MIT addyosmani/idea-refine + obra/superpowers/brainstorming), skills/backend/fastapi/ (KNOWLEDGE, research-driven AUTHOR from official FastAPI + Pydantic v2 docs, Apache-2.0), and skills/core/code-review/ (EVALUATION, ADAPT from MIT addyosmani/code-review-and-quality) exist and satisfy docs/SKILL_STANDARD.md with explicit reference-loading triggers and zero Harness governance conflicts",
+        "Adapted skills include both LICENSE.txt (verbatim upstream MIT license text) and NOTICE.txt (upstream copyright, attribution, pinned SHA, and modification notice) per Decision B3, while NOTICE and THIRD_PARTY_LICENSES.md are updated accurately",
+        "registry/skills.json and bundles/{core,backend}.json register all 3 implemented skills with exact measured contextBudget metrics, status STATIC_VALIDATED, compatibility.antigravity DOCS_VERIFIED, and evaluation.behavioralStatus NOT_RUN (never prematurely claiming RUNTIME_VERIFIED or EVALUATED)",
+        "npm run validate, npm run check, npm test (including representative skill structural & negative assertions), and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
+    },
+    {
+      "id": "phase-3c-pilot-and-runtime-validation",
+      "name": "Phase 3C: Isolated Runtime Fixtures, Capability Discovery, and Early Behavioral Pilot",
+      "description": "Record verified environment capabilities, execute automated isolated scratch-fixture validation (Fixture S standalone and Fixture H Harness-governed with flattened .agents/skills/ layout), run available controlled fresh-context baseline-vs-with-skill behavioral pilot strictly distinguished from native discovery, document exact reproducible procedures for unavailable native Antigravity App/CLI and DeepSeek checks, and stop cleanly at consolidated Gate B.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-3b-representative-skills"
+      ],
+      "acceptanceCriteria": [
+        "Automated isolated scratch-fixture tests (tests/phase-3-fixtures.test.mjs) verify flattened .agents/skills/ installation layout, 1-level vs nested 2-level directory distinction, forward-slash reference resolution, Windows path safety, standalone LICENSE.txt/NOTICE.txt preservation, Fixture H init.sh/audit-harness.sh non-interference, and exact measured context/byte/description metrics without mutating unrelated workspaces",
+        "evals/reports/phase-3-runtime-validation-2026-12-03.md records verified environment capability discovery, automated fixture findings, honest NOT_RUN/UNKNOWN status for unavailable live native Antigravity CLI/App discovery checks, and turnkey reproducible manual steps without promoting compatibility.antigravity to RUNTIME_VERIFIED",
+        "evals/reports/phase-3-behavioral-pilot-2026-12-03.md records controlled fresh-context baseline-vs-with-skill behavioral pilot observations (explicitly distinguished as prompt-supplied context, NOT native discovery), records DeepSeek evaluation as BLOCKED/NOT_RUN with exact setup requirements, and preserves skill status at STATIC_VALIDATED / behavioralStatus NOT_RUN without fabricating results",
+        "Zero Harness Core edits, zero remaining V1 bulk skills, zero installer code, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Architecture — AntiKit
 
-> Status: `PROPOSED` (Phase 2 Architecture Specification awaiting Gate B Approval; verified platform facts tagged `VERIFIED`).
+> Status: `VERIFIED` (Phase 2 Approved Baseline; Phase 3 Foundation active toward consolidated **Gate B — Foundation Approval**).
 
 ## 1. Strict Separation of Responsibilities (`VERIFIED`)
 | Layer | Owner | Authoritative Scope |
@@ -32,8 +32,8 @@ Consolidation is **never** performed merely to reduce total skill count. Every p
   - AntiKit skill content under `skills/<owner-bundle>/<skill-id>/SKILL.md` follows the dedicated Skill Content Policy (`docs/SKILL_STANDARD.md`): target `<= 250` lines (prefer `< 200` when lossless), hard cap `< 500` lines and `<= 20,000` bytes (safely under Antigravity's 24 KB preload truncation). Verbatim OSI license files (`LICENSE`, `LICENSE.txt`) and machine-readable JSON schemas/inventories are exempt from line caps.
 
 ## 5. Repository Layout & Snapshot-Bound Evaluation Isolation
-- **Active (Phase 0–2)**: Harness governance root files, `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.md`, `docs/`, `research/`, `schemas/`, `evals/scenarios/`, `plans/`, `evaluations/` (Harness immutable verdicts only), `scripts/`, `tests/`.
-- **Planned (Phase 3+, Pending Gate B/C/D)**: `skills/<owner-bundle>/<skill-id>/`, `registry/skills.json`, `bundles/*.json`, `profiles/{standalone,harness}.json`, `src/{validator,manifest,installer}/`, `bin/`.
+- **Active (Phase 0–3A)**: Harness governance root files, `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.md`, `docs/`, `research/`, `schemas/`, `evals/scenarios/`, `src/validator/`, `registry/skills.json`, `bundles/{core,backend}.json`, `profiles/{standalone,harness}.json`, `plans/`, `evaluations/` (Harness immutable verdicts only), `scripts/`, `tests/`.
+- **Planned (Phase 3B+ / Gate C)**: `skills/<owner-bundle>/<skill-id>/` (3 representative skills in Phase 3B; remaining V1 in Phases 4–5), `evals/reports/`, `src/{manifest,installer}/`, `bin/` (Phase 8 under Gate C milestone).
 - **Why `evals/` Is Separate from `evaluations/` (`VERIFIED`)**: `node_modules/antigravity-harness/dist/src/shared/snapshot-hash.js` excludes root `evaluations/**` from `snapshotHash` because Harness reserves `evaluations/` for immutable Evaluator reports/records. Storing AntiKit skill behavioral scenarios/rubrics/pilot reports under `evals/` keeps them 100% snapshot-bound and collision-free with zero Harness Core modifications.
 
 ## 6. Security Boundaries & Conflict Resolution Hierarchy

@@ -18,10 +18,7 @@ AntiKit equips AI coding agents running in Google Antigravity (standalone or und
 - **Research- & Evidence-Driven**: Every skill has verified upstream provenance, license clearance, and explicit static + behavioral evaluation separation.
 - **Composable**: Three conceptual layers (Layer 1 Engineering, Layer 2 Domain, Layer 3 Technology) and three primary types (`PROCESS`, `KNOWLEDGE`, `EVALUATION`).
 
-## Phased Delivery & Human Approval Gates
-- **Phase 0-1 (Active)**: Environment inspection, Antigravity/Harness compatibility verification, 12-bundle / 120-skill inventory, license audit, gap/overlap analysis, and architecture/V1 backlog proposals -> **Gate A (Research Approval)**.
-- **Phase 2**: Finalize architecture, Skill Standard, registry schema, bundle specification, and evaluation framework -> **Gate B (Architecture Approval)**.
-- **Phase 3**: Foundation (registry, bundles, static validator) + 3 representative skills (`PROCESS`, `KNOWLEDGE`, `EVALUATION`) -> **Gate C (Foundation Approval)**.
-- **Phase 4-7**: Approved V1 Core & Domain/Technology skills, integration validation, and behavioral evaluation.
-- **Phase 8**: Minimal safe installer (Standalone & Harness profiles) -> **Gate D (Distribution Approval)**.
-- **Phase 9-10**: Pilot readiness documentation -> **Gate E (Release Approval)**, followed by backlog expansion.
+## Phased Delivery & Three-Gate Human Approval Structure (`VERIFIED`)
+- **Gate A — Research Approval (`APPROVED`)**: Phases 0–1 (environment inspection, Antigravity/Harness compatibility, 12-bundle / 120-capability / 113-distinct-skill inventory, licensing audit, gap/overlap reconciliation).
+- **Gate B — Foundation Approval (`IN PROGRESS`)**: Phase 2 (architecture, standards, legal artifacts, schemas, evaluation specs — approved) + Phase 3 (minimal validator/manifests, 3 representative skills `project-ideation`/`fastapi`/`code-review`, isolated runtime fixtures, and early behavioral pilot). Stops at consolidated Gate B after Phase 3.
+- **Gate C — Final Release Approval (`PROPOSED`)**: Phases 4–9 (remaining 24 distinct V1 skills, integration validation, expanded evaluation, safe minimal installer, and pilot readiness) executed autonomously under Harness V2 quality gates without intermediate mandatory human gates, stopping at Gate C before final release or remote publishing.

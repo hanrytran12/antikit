@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-3a-validator-and-manifests",
+  "runId": "run-20261203022927-526d9c28",
+  "iteration": 1,
+  "iterationId": "phase-3a-validator-and-manifests-iter-1",
+  "evaluatedAt": "2026-12-03T02:49:55.675Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:0285431f0939c79f4cc2e0315db3210d9041db7b455d8de47c360120972e0467",
+  "gitHead": "8542c9d102728812fb7c512ee22aa8d9f22020b8",
+  "reportPath": "evaluations/evaluation-report-phase-3a-validator-and-manifests-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 4,
+    "stateManagement": 5,
+    "verificationMechanisms": 4,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 4
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:0285431f0939c79f4cc2e0315db3210d9041db7b455d8de47c360120972e0467, fileCount 68, gitHead 8542c9d102728812fb7c512ee22aa8d9f22020b8"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-3a-validator-and-manifests, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 30 Git-detected changed/untracked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (0 skills, 2 bundles, 2 profiles, 3 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (88 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "17/17 tests passed in 448.6ms (5 validator.test.mjs + 4 phase-2-schemas.test.mjs + 5 repo-baseline.test.mjs + 3 research-inventory.test.mjs)"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (docs/ contains 12 markdown files)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "src/validator/index.mjs (lines 108-116) & src/validator/schema-rules.mjs (line 99): Validate KEBAB_RE on all s.bundles entries and reject implemented skills listing a bundle ID with no matching bundles/<bId>.json manifest.",
+      "src/validator/schema-rules.mjs (lines 73, 120-129) & tests/validator.test.mjs (line 45): Require staticStatus === PASS on EVALUATION_PENDING, validate evaluation.scenarioPath pattern and evaluation.lastEvaluatedAt (also add lastEvaluatedAt: null to tests/validator.test.mjs makeSkill), reject duplicate requiredSkills/relatedSkills, and reject whitespace-only ADAPT modificationsSummary entries.",
+      "src/validator/frontmatter.mjs (lines 8-17, 36-46): Support YAML block chomp indicators (>- / |-) and optional nested metadata: mappings in parseSkillFrontmatter, and add WebFetch to BANNED_PATTERNS.",
+      "src/validator/index.mjs (line 28): Emit an explicit validation error in listJsonFiles when encountering symlinked .json files under bundles/ or evals/scenarios/ instead of silently filtering them out.",
+      "docs/IMPLEMENTATION_BACKLOG.md (line 13): Mention extracted manifest-rules.mjs alongside path-safety.mjs, frontmatter.mjs, schema-rules.mjs, and index.mjs."
+    ]
+  }
+}

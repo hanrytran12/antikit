@@ -69,6 +69,7 @@
         "layer",
         "skillType",
         "strategy",
+        "priority",
         "origin",
         "license",
         "compatibility",
@@ -104,6 +105,10 @@
           "type": "string",
           "enum": ["AUTHOR", "REUSE", "ADAPT"]
         },
+        "priority": {
+          "type": "string",
+          "enum": ["V1_P0", "V1_P1", "V2_BACKLOG", "V3_BACKLOG"]
+        },
         "absorbedCapabilities": {
           "type": "array",
           "items": { "$ref": "#/$defs/absorbedCapability" }
@@ -137,14 +142,24 @@
         "license": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["spdx", "preserveUpstreamLicense", "attributionRequired", "noticePath"],
+          "required": [
+            "spdx",
+            "preserveUpstreamLicense",
+            "attributionRequired",
+            "licenseFilePath",
+            "noticeFilePath"
+          ],
           "properties": {
             "spdx": { "$ref": "#/$defs/permissiveSpdx" },
             "preserveUpstreamLicense": { "type": "boolean" },
             "attributionRequired": { "type": "boolean" },
-            "noticePath": {
+            "licenseFilePath": {
               "type": ["string", "null"],
               "pattern": "^skills/[a-z0-9-]+/[a-z0-9-]+/LICENSE\\.txt$"
+            },
+            "noticeFilePath": {
+              "type": ["string", "null"],
+              "pattern": "^skills/[a-z0-9-]+/[a-z0-9-]+/NOTICE\\.txt$"
             }
           }
         },

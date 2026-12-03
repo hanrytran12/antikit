@@ -111,6 +111,13 @@ test("all Phase 2 JSON schemas exist, use pure LF, and follow Draft 2020-12 stri
     assert.equal(schema.additionalProperties, false);
     assert.ok(Array.isArray(schema.required) && schema.required.length >= 4);
   }
+  const regSchema = JSON.parse(fs.readFileSync(path.join(SCHEMAS_DIR, "skill-registry.schema.json"), "utf8"));
+  const licProps = regSchema.$defs.skillEntry.properties.license.properties;
+  assert.ok("licenseFilePath" in licProps && "noticeFilePath" in licProps, "Decision B3 license/notice separation required");
+  assert.ok(regSchema.$defs.skillEntry.required.includes("priority"), "priority must be required in skill registry schema");
+  const bundleSchema = JSON.parse(fs.readFileSync(path.join(SCHEMAS_DIR, "bundle.schema.json"), "utf8"));
+  assert.equal(bundleSchema.properties.skills.minItems, 0);
+  assert.ok("plannedSkills" in bundleSchema.properties);
 });
 
 test("Apache-2.0 legal artifacts and all 12 Phase 2 docs plus evals/scenarios/README.md pass hygiene checks", () => {

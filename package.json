@@ -10,6 +10,7 @@
   },
   "scripts": {
     "check": "node scripts/verify-repo.mjs",
+    "validate": "node src/validator/index.mjs",
     "test": "node --test \"tests/**/*.test.mjs\""
   },
   "devDependencies": {

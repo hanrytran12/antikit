@@ -3,7 +3,7 @@
 > Verify every applicable item before committing or handing off a completed feature.
 
 ## Build & Verification
-- [x] `npm run check` and `npm test` pass with zero errors
+- [x] `npm run validate`, `npm run check`, and `npm test` pass with zero errors
 - [x] `bash init.sh` exits 0 (read-only verification)
 - [x] `bash tools/audit-harness.sh .` exits 0
 - [x] `bash tools/ci-verify.sh --static .` and `bash tools/ci-verify.sh --state .` exit 0
@@ -14,5 +14,5 @@
 - [x] `feature_list.json` authorized `status = "pass"`, `verifiedBy = "evaluator"` via `npx harness gate`
 - [x] Transient `evaluation-request.md` removed and completed events archived (`npx harness events --archive --json`)
 - [x] `progress.md`, `session-handoff.md`, `loop-state.md`, and `quality-document.md` updated (< 200 lines, pure LF)
-- [x] Stopped cleanly at **Gate B (Standards & Architecture Approval)** with zero Phase 3 representative skills, installer code, or Harness Core modifications
-- [x] `git status` is clean after local commit on `main` (zero remotes configured; zero push/publish)
+- [x] Zero unimplemented skill placeholders, zero installer code, and zero Harness Core modifications
+- [x] `git status` is clean after local commit on `main` (zero remote push or publish)

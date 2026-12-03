@@ -12,8 +12,10 @@ skills/<owner-bundle>/<skill-id>/
   examples/                # Optional: concrete worked examples (1 level deep)
   assets/                  # Optional: non-executable supporting files (1 level deep)
   scripts/                 # Optional: deterministic local helpers ONLY when strictly justified
-  LICENSE.txt              # Required when adapted/reused from Apache-2.0 upstream component
+  LICENSE.txt              # Required when adapted/reused from an upstream component (license text)
+  NOTICE.txt               # Required when upstream notices, attribution, or modification statements apply
 ```
+- Per Decision B3, `LICENSE.txt` (upstream license text) and `NOTICE.txt` (upstream copyright, attribution, modification notices) serve distinct legal roles and are **never** treated as interchangeable; a reused or adapted skill may require **both**, and standalone installation preserves both inside `.agents/skills/<skill-id>/`.
 - `<skill-id>` must be lowercase kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`, `1..64` chars) and match frontmatter `name`.
 - Subdirectories are created **only** when needed (no empty placeholder folders). All references must stay **one level deep** from `SKILL.md` using forward-slash relative paths (`references/foo.md`).
 - Installation into consumer projects flattens `<owner-bundle>/<skill-id>/` into `<target>/.agents/skills/<skill-id>/` because Antigravity scans `.agents/skills/` strictly one level deep (`VERIFIED`).

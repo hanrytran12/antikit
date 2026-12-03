@@ -29,7 +29,8 @@ Bundles are **logical collections** stored in `bundles/<bundle-id>.json` referen
 - `schemaVersion`: SemVer string (`"1.0.0"`).
 - `id`: Lowercase kebab-case bundle ID matching filename `<bundle-id>.json`.
 - `name`, `description`: Concise human-readable metadata.
-- `skills`: Non-empty unique array of canonical skill IDs present in `registry/skills.json`.
+- `skills`: Unique array of **implemented, installable** canonical skill IDs present in `registry/skills.json` with a real `SKILL.md` on disk (may be `[]` during bootstrap before skills are implemented; never lists unimplemented placeholders).
+- `plannedSkills`: Optional unique array of planned skill IDs from `research/skill-inventory.json` (informational only; never treated as installed or available).
 - `requiredBundles`: Array of prerequisite bundle IDs (must be acyclic; `core` has `[]`).
 - `v1Release`: Boolean indicating whether the bundle contains V1 priority skills.
 - `notes`: Optional installation/context-budget guidance.
@@ -47,7 +48,7 @@ Profiles define declarative target rules consumed by the future Phase 8 installe
 | Active Review Guard | N/A | Refuses/warns if `.harness/runtime-state.json` is in `awaiting_review`, `under_review`, or `quality_gate` (protects bound `snapshotHash`) |
 | User-Modified Conflict Policy | Preserve user file; write incoming copy to `.agents/.antikit-conflicts/` or skip (`--dry-run` reports first) | Same — never silently overwrite user edits |
 
-## 4. Mandatory Security Requirements for Future Installer (Phase 8 Gate D)
+## 4. Mandatory Security Requirements for Future Installer (Phase 8 under Gate C Milestone)
 Any executable installer or validator code added in Phase 3/8 MUST enforce:
 1. **Path Traversal Defense**: Reject `..`, absolute paths, drive letters, and null bytes in all skill IDs, manifest entries, and relative paths.
 2. **Symlink & Junction Handling**: Inspect every destination component with `lstatSync` / `realpathSync`; refuse symlink/junction escapes outside the target skill root.

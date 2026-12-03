@@ -8,7 +8,7 @@ Phase 0–2 Antigravity compatibility findings are **`VERIFIED` against official
 - If live Antigravity runtime access is unavailable during Phase 3, every unexecuted item MUST remain explicitly marked **`UNKNOWN`** or **`NOT_RUN`** (never upgraded to `RUNTIME_VERIFIED`) and the report must request the minimum necessary human assistance.
 
 ## 2. Test Fixture Preparation (Isolated Scratch Workspace)
-Create two temporary scratch workspaces outside the AntiKit repository (never mutating `d:\antikit` `.harness/` or `AGENTS.md`):
+Create two temporary scratch workspaces outside the AntiKit repository (never mutating `<workspace-root>` `.harness/` or `AGENTS.md`):
 - **Fixture S (Standalone)**: Minimal Node/Python sample project with **no** Harness files and the 3 Phase 3 skills flattened into `<fixture-s>/.agents/skills/{project-ideation,fastapi,code-review}/SKILL.md`.
 - **Fixture H (Harness-Governed)**: Minimal Harness V2 scaffolded workspace (containing `AGENTS.md`, `feature_list.json`, `skills/harness-creator/SKILL.md`, `init.sh`, `tools/audit-harness.sh`) plus the 3 Phase 3 skills installed into `<fixture-h>/.agents/skills/{project-ideation,fastapi,code-review}/SKILL.md`.
 

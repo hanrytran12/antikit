@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "standalone",
+  "name": "Antigravity Standalone Profile",
+  "description": "Workspace-first installation profile for Google Antigravity projects without Antigravity Harness governance.",
+  "defaultInstallRoot": ".agents/skills",
+  "optionalGlobalRoot": "~/.gemini/config/skills",
+  "managedManifestPath": ".agents/.antikit-manifest.json",
+  "forbidRootRuleMutation": true,
+  "protectedPaths": [
+    "AGENTS.md",
+    "GEMINI.md",
+    ".agents/rules/**"
+  ],
+  "activeReviewGuard": false,
+  "conflictPolicy": "preserve-user-sidecar",
+  "securityControls": {
+    "rejectPathTraversal": true,
+    "rejectSymlinkEscape": true,
+    "enforceDestinationContainment": true,
+    "verifyManifestHashes": true,
+    "forbidUntrustedScriptExecution": true
+  }
+}

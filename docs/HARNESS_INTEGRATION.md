@@ -23,7 +23,7 @@ Skill Markdown instructions, negative triggers, and YAML frontmatter are **advis
 1. **Advisory Instructions (Untrusted / Best-Effort)**: `SKILL.md`, `references/*.md`, negative triggers, and frontmatter descriptions guide model reasoning but can be ignored or prompt-injected; never claim they enforce security.
 2. **Static Validation (Deterministic Pre-Execution Checks)**: `scripts/verify-repo.mjs` and future `src/validator/` enforce schema validity, pure LF, byte/line caps, SPDX license allowlists, provenance SHAs, and ban unsafe instruction patterns (`curl | sh`, `Invoke-Expression`, `npx --yes` auto-installs, `AGENTS.md` mutation).
 3. **Runtime Governance Enforcement (Harness V2)**: `antigravity-harness` enforces single-feature locking, dependency checks, `plans/<feature-id>.md` scope checks, SHA-256 snapshot binding, independent Evaluator separation, and bounded retries.
-4. **Human Authorization (Final Authority)**: Explicit human approval governs Gate A–E transitions, scope expansions, security/auth modifications, VCS pushes/releases, and external script/package execution.
+4. **Human Authorization (Final Authority)**: Explicit human approval governs Gate A–C transitions, scope expansions, security/auth modifications, VCS pushes/releases, and external script/package execution.
 5. **OS-Level & Process Isolation**: Filesystem permissions, sandboxed tool boundaries, container/process isolation, and path-containment (`realpathSync` + `lstatSync`) enforce hard system security.
 
 ## 4. Mandatory Security Controls for Future Executable Components (Phase 3 / Phase 8)

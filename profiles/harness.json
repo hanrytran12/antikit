@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "harness",
+  "name": "Antigravity Harness V2 Profile",
+  "description": "Governance-safe installation profile for Antigravity Harness V2 repositories preserving protected Harness files and snapshot invariance.",
+  "defaultInstallRoot": ".agents/skills",
+  "optionalGlobalRoot": null,
+  "managedManifestPath": ".agents/.antikit-manifest.json",
+  "forbidRootRuleMutation": true,
+  "protectedPaths": [
+    "AGENTS.md",
+    "ANTIGRAVITY.md",
+    "GEMINI.md",
+    ".agents/rules/**",
+    "feature_list.json",
+    "init.sh",
+    "tools/audit-harness.sh",
+    "tools/ci-verify.sh",
+    ".github/workflows/harness-ci.yml",
+    ".harness/**",
+    "evaluations/**",
+    "skills/harness-creator/**"
+  ],
+  "activeReviewGuard": true,
+  "conflictPolicy": "preserve-user-skip",
+  "securityControls": {
+    "rejectPathTraversal": true,
+    "rejectSymlinkEscape": true,
+    "enforceDestinationContainment": true,
+    "verifyManifestHashes": true,
+    "forbidUntrustedScriptExecution": true
+  }
+}

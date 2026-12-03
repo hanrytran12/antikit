@@ -1,12 +1,24 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-02T21:07:03.046Z",
+  "generatedAt": "2026-12-03T02:53:24.764Z",
   "activeRun": null,
-  "activeFeatureId": null,
+  "activeFeatureId": "phase-3b-representative-skills",
   "activePlanPath": null,
-  "acceptanceCriteria": [],
-  "nextEligibleFeatureId": null,
-  "blockedFeatures": [],
+  "acceptanceCriteria": [
+    "skills/core/project-ideation/ (PROCESS, ADAPT from MIT addyosmani/idea-refine + obra/superpowers/brainstorming), skills/backend/fastapi/ (KNOWLEDGE, research-driven AUTHOR from official FastAPI + Pydantic v2 docs, Apache-2.0), and skills/core/code-review/ (EVALUATION, ADAPT from MIT addyosmani/code-review-and-quality) exist and satisfy docs/SKILL_STANDARD.md with explicit reference-loading triggers and zero Harness governance conflicts",
+    "Adapted skills include both LICENSE.txt (verbatim upstream MIT license text) and NOTICE.txt (upstream copyright, attribution, pinned SHA, and modification notice) per Decision B3, while NOTICE and THIRD_PARTY_LICENSES.md are updated accurately",
+    "registry/skills.json and bundles/{core,backend}.json register all 3 implemented skills with exact measured contextBudget metrics, status STATIC_VALIDATED, compatibility.antigravity DOCS_VERIFIED, and evaluation.behavioralStatus NOT_RUN (never prematurely claiming RUNTIME_VERIFIED or EVALUATED)",
+    "npm run validate, npm run check, npm test (including representative skill structural & negative assertions), and all mandatory Harness gates exit 0"
+  ],
+  "nextEligibleFeatureId": "phase-3b-representative-skills",
+  "blockedFeatures": [
+    {
+      "featureId": "phase-3c-pilot-and-runtime-validation",
+      "unresolvedDependencies": [
+        "phase-3b-representative-skills"
+      ]
+    }
+  ],
   "essentialFiles": [
     "AGENTS.md",
     "ANTIGRAVITY.md",

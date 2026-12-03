@@ -18,13 +18,15 @@
 - Rewriting (`REWRITE`) is **never** used to evade license obligations or copy structure/prose from a `LICENSE_BLOCKED` source.
 - When a candidate upstream skill is blocked or held (`trailofbits/skills`, BasedKit unattributed ClaudeKit skills, `anthropics/skills/doc-coauthoring`, or `vercel-labs/agent-skills`), AntiKit either adapts an independently verified permissive source OR independently authors (`AUTHOR`) the skill from verified official technical documentation (e.g., `react.dev`, `fastapi.tiangolo.com`, Chrome MV3 docs).
 
-## 4. Mandatory Attribution & Modification Obligations by Strategy
+## 4. Mandatory Attribution & Modification Obligations by Strategy (Decision B3)
+Per Decision B3, `LICENSE.txt` (verbatim upstream license text) and `NOTICE.txt` (required upstream notices, copyright statements, attribution, and modification statements) are **distinct legal files** and are never treated as interchangeable. Standalone installation preserves both inside `.agents/skills/<skill-id>/`.
+
 | Strategy | Required Attribution Artifacts |
 |----------|--------------------------------|
-| `AUTHOR` (Original AntiKit) | `origin.originType = "ORIGINAL_ANTIKIT"`, `license.spdx = "Apache-2.0"`, verified official documentation URLs + revision tag (e.g., `official-docs-2026-12-02`) in `registry/skills.json` |
-| `REUSE` (Verbatim Permissive) | Pinned 40-char upstream commit SHA, `license.preserveUpstreamLicense = true`, entry in [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md) & [NOTICE](../NOTICE), plus component `LICENSE.txt` if upstream is Apache-2.0 (no artificial edits required) |
-| `ADAPT` (Modified Permissive) | All `REUSE` obligations **plus** explicit `origin.modificationsSummary[]` in `registry/skills.json` and a prominent modification statement per Apache-2.0 Section 4(b) when adapting Apache-2.0 material |
-| `MERGE` (Consolidated Reference) | Original consolidated references use `Apache-2.0`; upstream-backed consolidated references follow full `ADAPT` attribution rules inside the target skill's provenance & `THIRD_PARTY_LICENSES.md` |
+| `AUTHOR` (Original AntiKit) | `origin.originType = "ORIGINAL_ANTIKIT"`, `license.spdx = "Apache-2.0"`, `licenseFilePath = null`, `noticeFilePath = null`, verified official documentation URLs + revision tag (e.g., `official-docs-2026-12-02`) in `registry/skills.json` |
+| `REUSE` (Verbatim Permissive) | Pinned 40-char upstream commit SHA, `license.preserveUpstreamLicense = true`, entry in [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md) & [NOTICE](../NOTICE), component `LICENSE.txt` (`licenseFilePath`), plus `NOTICE.txt` (`noticeFilePath`) when upstream attribution/notices apply |
+| `ADAPT` (Modified Permissive) | All `REUSE` obligations **plus** explicit `origin.modificationsSummary[]` in `registry/skills.json`, component `LICENSE.txt` (`licenseFilePath`), AND component `NOTICE.txt` (`noticeFilePath`) carrying upstream copyright, attribution, pinned SHA, and modification notice (including Apache-2.0 Sec 4(b) when applicable) |
+| `MERGE` (Consolidated Reference) | Original consolidated references use `Apache-2.0`; upstream-backed consolidated references follow full `ADAPT` attribution rules inside the target skill's `LICENSE.txt`, `NOTICE.txt`, registry provenance, and `THIRD_PARTY_LICENSES.md` |
 
 ## 5. Gate A Decision A2 — Vercel Conservative Hold & Reconsideration Protocol
 - **Current Status (`VERIFIED`)**: `vercel-labs/agent-skills` (`5a37a6329fbad3666c3207392a6a7c0110e92efb`) declares `MIT` in `README.md` and 4 of 9 `SKILL.md` frontmatters (`react-best-practices`, `composition-patterns`, `react-native-skills`, `web-design-guidelines`), but lacks a root `LICENSE` file containing full MIT permission text and copyright holder.

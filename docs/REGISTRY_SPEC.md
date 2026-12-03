@@ -28,18 +28,20 @@ Every entry in `skills[]` MUST include:
 - **`layer`**: `"L1_ENGINEERING" | "L2_DOMAIN" | "L3_TECHNOLOGY"`.
 - **`skillType`**: `"PROCESS" | "KNOWLEDGE" | "EVALUATION"`.
 - **`strategy`**: `"AUTHOR" | "REUSE" | "ADAPT"`. *(Approved consolidated capabilities are documented under `absorbedCapabilities[]` on their target skill rather than creating duplicate skill directories.)*
+- **`priority`**: `"V1_P0" | "V1_P1" | "V2_BACKLOG" | "V3_BACKLOG"` (validated cross-field against strategy and catalog).
 - **`absorbedCapabilities`**: Optional array of approved consolidated capability records (`capabilityId`, `referencePath`, `loadCondition`) — e.g., `browser-extension-development` lists `content-script`, `dom-observation`, `browser-messaging`, and `browser-service-worker`.
 - **`origin`**:
-  - `originType`: `"ORIGINAL_ANTIKIT" | "UPSTREAM_REUSED" | "UPSTREAM_ADAPTED"`.
+  - `originType`: `"ORIGINAL_ANTIKIT" | "UPSTREAM_REUSED" | "UPSTREAM_ADAPTED"` (bound strictly to `strategy`: `AUTHOR` <-> `ORIGINAL_ANTIKIT`, `REUSE` <-> `UPSTREAM_REUSED`, `ADAPT` <-> `UPSTREAM_ADAPTED`).
   - `repositories`: Non-empty array of upstream repo slugs (`owner/repo`) for reused/adapted skills, or official documentation identifiers for `AUTHOR` skills.
   - `sourcePaths`: Inspected upstream file paths or official documentation URLs.
   - `revision`: Verified 40-char Git commit SHA(s) for `REUSE`/`ADAPT`, or verified official-docs date/version tag (e.g., `"official-docs-2026-12-02"`) for `AUTHOR`.
   - `modificationsSummary`: Array of changes made (`[]` permitted for verbatim `REUSE`; non-empty required for `ADAPT`).
-- **`license`**:
+- **`license`** (Decision B3 — Separate License Text vs Notice Files):
   - `spdx`: Verified SPDX expression from the approved permissive allowlist (`Apache-2.0`, `MIT`, `MIT / Apache-2.0`, `Apache-2.0 / MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`). Original `AUTHOR` skills MUST declare `"Apache-2.0"`.
   - `preserveUpstreamLicense`: Boolean (`true` required for every `REUSE`/`ADAPT` skill).
   - `attributionRequired`: Boolean (`true` required for every `REUSE`/`ADAPT` skill).
-  - `noticePath`: Relative path to component `LICENSE.txt` when required (e.g., Apache-2.0 upstream components) or `null`.
+  - `licenseFilePath`: Relative path to `skills/<ownerBundle>/<id>/LICENSE.txt` (upstream license text; required for `REUSE`/`ADAPT`) or `null` (original `AUTHOR`).
+  - `noticeFilePath`: Relative path to `skills/<ownerBundle>/<id>/NOTICE.txt` (upstream notices, copyright, attribution, and modification statements; required whenever upstream notices or modifications apply) or `null`.
 - **`compatibility`**: `{ antigravity: "DOCS_VERIFIED" | "RUNTIME_VERIFIED" | "UNKNOWN", harnessCompatible: boolean, modelAgnostic: boolean, requiresScripts: boolean }`.
 - **`contextBudget`**: Measured metrics `{ descriptionChars, skillLines, skillBytes, referenceCount, totalReferenceBytes }`.
 - **`evaluation`**: `{ staticStatus: "NOT_RUN" | "PASS" | "FAIL", behavioralStatus: "NOT_RUN" | "BLOCKED" | "PASS" | "FAIL", scenarioPath: string | null, lastEvaluatedAt: string | null }`.
