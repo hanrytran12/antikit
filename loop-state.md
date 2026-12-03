@@ -3,10 +3,10 @@
 > Tracks Maker-Checker loop iterations for `antikit`.
 
 ## Current Feature
-- ID: phase-4b-core-execution-and-quality
-- Name: Phase 4B: Core Debugging, Refactoring, Testing, Verification & Docs Skills (5 Skills)
+- ID: phase-5a-ai-engineering
+- Name: Phase 5A: AI Engineering Bundle & 5 Model-Agnostic V1 Skills
 - Status (pending/pending-review/pass/failed): pass
-- Active Role: generator
+- Active Role: evaluator
 
 ## Iteration History
 - **initial-setup-iter-1** (`run-20261202192021-12f58264`, 2026-12-02T19:26:35Z): PASS (`avg 4.89/5`). Artifacts: `evaluations/evaluation-report-initial-setup-iter-1.md`, `evaluations/evaluation-record-initial-setup-iter-1.json`.
@@ -19,7 +19,8 @@
 - **phase-3b-representative-skills-iter-1** (`run-20261203025343-d8b97042`, 2026-12-03T03:11:00Z): PASS (`avg 4.67/5`, `0` blocking; committed `d9b2cb9`). Artifacts: `evaluations/evaluation-report-phase-3b-representative-skills-iter-1.md`, `evaluations/evaluation-record-phase-3b-representative-skills-iter-1.json`.
 - **phase-3c-pilot-and-runtime-validation-iter-1** (`run-20261203031457-94f6e944`, 2026-12-03T03:30:30Z): PASS (`avg 4.67/5`, `0` blocking; committed `a459306`). Artifacts: `evaluations/evaluation-report-phase-3c-pilot-and-runtime-validation-iter-1.md`, `evaluations/evaluation-record-phase-3c-pilot-and-runtime-validation-iter-1.json`.
 - **phase-4a-core-planning-and-research-iter-1** (`run-20261203044127-047839ba`, 2026-12-03T04:56:30Z): PASS (`avg 4.78/5`, `0` blocking; committed `1679cbf`). Artifacts: `evaluations/evaluation-report-phase-4a-core-planning-and-research-iter-1.md`, `evaluations/evaluation-record-phase-4a-core-planning-and-research-iter-1.json`.
-- **phase-4b-core-execution-and-quality-iter-1** (`run-20261203045938-fd4f11a2`, 2026-12-03T05:12:06Z): PASS (`avg 4.78/5`, `0` blocking, `3` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-4b-core-execution-and-quality-iter-1.md`, `evaluations/evaluation-record-phase-4b-core-execution-and-quality-iter-1.json`.
+- **phase-4b-core-execution-and-quality-iter-1** (`run-20261203045938-fd4f11a2`, 2026-12-03T05:12:06Z): PASS (`avg 4.78/5`, `0` blocking, `3` non-blocking notes; committed `4699046`). Artifacts: `evaluations/evaluation-report-phase-4b-core-execution-and-quality-iter-1.md`, `evaluations/evaluation-record-phase-4b-core-execution-and-quality-iter-1.json`.
+- **phase-5a-ai-engineering-iter-1** (`run-20261203051730-9a84b948`, 2026-12-03T05:32:10Z): PASS (`avg 4.78/5`, `0` blocking, `3` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-5a-ai-engineering-iter-1.md`, `evaluations/evaluation-record-phase-5a-ai-engineering-iter-1.json`.
 
 ## Next Action
-- Generator executes Step 9 closeout for `phase-4b-core-execution-and-quality`: update `progress.md` and `session-handoff.md`, complete `clean-state-checklist.md`, remove transient `evaluation-request.md`, run `npx harness events --archive --json` and `npx harness context --persist --json`, verify clean state, commit locally on `main`, and proceed to `phase-5a-ai-engineering`.
+- Maker completes Step 9 closeout for `phase-5a-ai-engineering` (`progress.md`, `session-handoff.md`, `clean-state-checklist.md`, remove transient `evaluation-request.md`, `harness events --archive`, `harness context --persist`, clean local commit on `main`) and proceeds to `phase-5b-backend-frontend-testing-security`.

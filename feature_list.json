@@ -274,17 +274,17 @@
         "bundles/ai-engineering.json and registry/skills.json (18 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) pass npm run validate",
         "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-5a-ai-engineering-iter-1.md",
+      "evidence": "Phase 5A verified: (1) Implemented all 5 AI Engineering V1 skills matching docs/SKILL_STANDARD.md (strictly model-agnostic, deterministic-vs-agentic discipline, explicit negative triggers and conditional refs): skills/ai-engineering/llm-integration/ (AUTHOR Apache-2.0; 331 desc chars, 50L, 6354B, 1 ref 3045B), skills/ai-engineering/prompt-engineering/ (AUTHOR Apache-2.0; 301 desc chars, 48L, 6123B, 1 ref 2646B), skills/ai-engineering/context-engineering/ (ADAPT MIT addyosmani@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74; 318 desc chars, 52L, 6490B, 1 ref 2676B; verbatim LICENSE.txt + NOTICE.txt), skills/ai-engineering/structured-output/ (AUTHOR Apache-2.0 standalone per Gate A Decision A3; 313 desc chars, 64L, 7310B, 1 ref 2929B), skills/ai-engineering/llm-evaluation/ (EVALUATION, AUTHOR Apache-2.0 grounded in agentskills.io; 332 desc chars, 58L, 6707B, 1 ref 2471B). (2) Added bundles/ai-engineering.json (requiredBundles: ['core'], all 5 skills in skills[]), updated registry/skills.json (18 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN), synchronized NOTICE and THIRD_PARTY_LICENSES.md (<200L), and added tests/domain-skills.test.mjs. (3) Commands passed: npm run validate (18 skills, 3 bundles, 2 profiles, 3 scenarios, 0 issues); npm run check (167 files, 0 issues); npm test (27/27 pass incl. 'all 5 AI Engineering V1 skills and bundles/ai-engineering.json satisfy budgets, metrics, and Decision A3/B3 rules' and 'AI Engineering skills enforce deterministic-vs-agentic discipline and crisp activation boundaries'); bash init.sh (Passed: 27 | Failed: 0 | Skipped: 1); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]).",
+      "testedAt": "2026-12-03T05:24:36.251Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T05:32:10.000Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261203051730-9a84b948",
+      "snapshotHash": "sha256:67a9f2317e878368ca2518f69d50ac681a37e33f1a0cfd80dd4422cece4d6176",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-5a-ai-engineering-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.78/5, min 4, Evidence Quality 4/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 138, gitHead 4699046a), scope-check (inScope: true, 23 files), npm run validate (18 skills/3 bundles/2 profiles/3 scenarios, 0 issues), npm run check (168/0), npm test (27/27), init.sh (27/0/1-skip), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, 5/5 AI V1 Gate A inventory & Draft 2020-12 schema parity, Skill Standard budgets/boundaries/0 vendor-model tokens across all 10 AI files, live HTTP-200 official doc URLs & byte-for-byte MIT LICENSE.txt (sha256:6f202f8b...) + Decision B3 NOTICE.txt/NOTICE/THIRD_PARTY_LICENSES.md parity, honest STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN states, isolated 18-skill .agents/skills/ & 4 fail-closed mutation probes, untouched evaluations/*, and zero V2/V3/Harness Core edits. Non-blocking notes: scan references/*.md for vendor/model tokens & optionally check V2/V3 exclusion in tests/domain-skills.test.mjs, validate absorbedCapabilities[] referencePath in src/validator/ before Phase 5C, include verbatim snapshotHash/fileCount/gitHead & verbatim test names in evaluation-request.md."
     },
     {
       "id": "phase-5b-backend-frontend-testing-security",

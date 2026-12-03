@@ -1,23 +1,17 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-03T05:16:48.667Z",
+  "generatedAt": "2026-12-03T05:34:44.992Z",
   "activeRun": null,
-  "activeFeatureId": "phase-5a-ai-engineering",
+  "activeFeatureId": "phase-5b-backend-frontend-testing-security",
   "activePlanPath": null,
   "acceptanceCriteria": [
-    "skills/ai-engineering/{llm-integration,prompt-engineering,context-engineering,structured-output,llm-evaluation}/ exist, satisfy docs/SKILL_STANDARD.md, remain strictly model-agnostic, distinguish deterministic workflows from agentic systems, and preserve crisp activation boundaries (llm-integration vs structured-output; prompt-engineering vs context-engineering)",
-    "context-engineering (ADAPT MIT addyosmani/agent-skills) includes verbatim LICENSE.txt and NOTICE.txt per Decision B3; the 4 research-driven AUTHOR skills cite official standards/docs under Apache-2.0; NOTICE and THIRD_PARTY_LICENSES.md stay synchronized (<200L)",
-    "bundles/ai-engineering.json and registry/skills.json (18 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) pass npm run validate",
+    "skills/backend/{rest-api-design,authentication-authorization}/, skills/frontend/{typescript,react}/, skills/testing/{unit-testing,integration-testing}/, and canonical skills/security/security-review/ exist and satisfy docs/SKILL_STANDARD.md with verified official doc grounding (react authored cleanly from react.dev upholding Decision A2 Vercel hold; zero duplicate security-review directory)",
+    "ADAPT skills (rest-api-design MIT; security-review MIT / Apache-2.0 from awesome-copilot + openai/skills) include verbatim LICENSE.txt and NOTICE.txt per Decision B3; AUTHOR skills use Apache-2.0; NOTICE and THIRD_PARTY_LICENSES.md stay accurate (<200L)",
+    "bundles/{backend,frontend,testing,security,core}.json (core referencing canonical security-review without duplication) and registry/skills.json (25 sorted skills, exact contextBudget) pass npm run validate",
     "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
   ],
-  "nextEligibleFeatureId": "phase-5a-ai-engineering",
+  "nextEligibleFeatureId": "phase-5b-backend-frontend-testing-security",
   "blockedFeatures": [
-    {
-      "featureId": "phase-5b-backend-frontend-testing-security",
-      "unresolvedDependencies": [
-        "phase-5a-ai-engineering"
-      ]
-    },
     {
       "featureId": "phase-5c-browser-extension",
       "unresolvedDependencies": [

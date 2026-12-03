@@ -126,6 +126,67 @@
       "status": "STATIC_VALIDATED"
     },
     {
+      "id": "context-engineering",
+      "version": "0.1.0",
+      "ownerBundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/context-engineering/SKILL.md",
+      "layer": "L2_DOMAIN",
+      "skillType": "KNOWLEDGE",
+      "strategy": "ADAPT",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "UPSTREAM_ADAPTED",
+        "repositories": [
+          "https://github.com/addyosmani/agent-skills"
+        ],
+        "sourcePaths": [
+          "skills/context-engineering/SKILL.md"
+        ],
+        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "modificationsSummary": [
+          "Adapted upstream 353-line context-engineering guide into a concise Antigravity KNOWLEDGE skill covering attention budgets, positioning, tool-output pruning, and structured compaction",
+          "Replaced multi-provider rules with Google Antigravity AGENTS.md/.agents/skills/ and shared 20,000-token customization budget guidance",
+          "Separated application LLM context allocation from coding-agent workspace hygiene inside references/context-budget-and-hygiene.md"
+        ]
+      },
+      "license": {
+        "spdx": "MIT",
+        "preserveUpstreamLicense": true,
+        "attributionRequired": true,
+        "licenseFilePath": "skills/ai-engineering/context-engineering/LICENSE.txt",
+        "noticeFilePath": "skills/ai-engineering/context-engineering/NOTICE.txt"
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 318,
+        "skillLines": 52,
+        "skillBytes": 6490,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2676
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "prompt-engineering",
+        "llm-integration",
+        "llm-evaluation"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
       "id": "fastapi",
       "version": "0.1.0",
       "ownerBundle": "backend",
@@ -248,6 +309,124 @@
       "status": "STATIC_VALIDATED"
     },
     {
+      "id": "llm-evaluation",
+      "version": "0.1.0",
+      "ownerBundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/llm-evaluation/SKILL.md",
+      "layer": "L2_DOMAIN",
+      "skillType": "EVALUATION",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://agentskills.io/skill-creation/evaluating-skills.md"
+        ],
+        "sourcePaths": [
+          "Agent Skills Evaluation Guidance (golden datasets, deterministic assertions, calibrated blind A/B rubrics)"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 332,
+        "skillLines": 58,
+        "skillBytes": 6707,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2471
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "prompt-engineering",
+        "structured-output",
+        "verification"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "llm-integration",
+      "version": "0.1.0",
+      "ownerBundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/llm-integration/SKILL.md",
+      "layer": "L3_TECHNOLOGY",
+      "skillType": "KNOWLEDGE",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "https://opentelemetry.io/docs/specs/semconv/gen-ai/",
+          "https://genai.owasp.org/llm-top-10/"
+        ],
+        "sourcePaths": [
+          "HTTP semantics (status codes, Retry-After)",
+          "OpenTelemetry GenAI Semantic Conventions",
+          "OWASP Top 10 for LLM Applications"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 331,
+        "skillLines": 50,
+        "skillBytes": 6354,
+        "referenceCount": 1,
+        "totalReferenceBytes": 3045
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "structured-output",
+        "prompt-engineering",
+        "context-engineering"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
       "id": "project-ideation",
       "version": "0.1.0",
       "ownerBundle": "core",
@@ -307,6 +486,65 @@
         "requirement-analysis",
         "system-design",
         "technical-research"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "prompt-engineering",
+      "version": "0.1.0",
+      "ownerBundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/prompt-engineering/SKILL.md",
+      "layer": "L2_DOMAIN",
+      "skillType": "KNOWLEDGE",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://genai.owasp.org/llm-top-10/",
+          "https://agentskills.io/skill-creation/evaluating-skills.md"
+        ],
+        "sourcePaths": [
+          "OWASP LLM01 Prompt Injection guidance",
+          "Agent Skills evaluation-driven iteration principles"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 301,
+        "skillLines": 48,
+        "skillBytes": 6123,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2646
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "context-engineering",
+        "structured-output",
+        "llm-evaluation"
       ],
       "status": "STATIC_VALIDATED"
     },
@@ -429,6 +667,67 @@
         "project-ideation",
         "system-design",
         "implementation-planning"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "structured-output",
+      "version": "0.1.0",
+      "ownerBundle": "ai-engineering",
+      "bundles": [
+        "ai-engineering"
+      ],
+      "canonicalPath": "skills/ai-engineering/structured-output/SKILL.md",
+      "layer": "L2_DOMAIN",
+      "skillType": "KNOWLEDGE",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://json-schema.org/draft/2020-12",
+          "https://docs.pydantic.dev/latest/",
+          "https://zod.dev/"
+        ],
+        "sourcePaths": [
+          "JSON Schema Draft 2020-12 specification",
+          "Pydantic v2 models and validators",
+          "Zod strict schema parsing and error paths"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 313,
+        "skillLines": 64,
+        "skillBytes": 7310,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2929
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "llm-integration",
+        "prompt-engineering",
+        "llm-evaluation"
       ],
       "status": "STATIC_VALIDATED"
     },

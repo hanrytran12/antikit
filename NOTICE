@@ -23,54 +23,59 @@ Repository: https://github.com/agentskills/agentskills (Apache-2.0)
 Commit: 83021e2be457a9b6679148719c1f6074f0ad975e
 
 ===============================================================================
-ACTIVE THIRD-PARTY SKILL COMPONENT NOTICES (PHASE 4B — 9 ADAPTED SKILLS)
+ACTIVE THIRD-PARTY SKILL COMPONENT NOTICES (PHASE 5A — 10 ADAPTED SKILLS)
 ===============================================================================
 
-1. skills/core/architecture-decision (ADAPT — MIT)
+1. skills/ai-engineering/context-engineering (ADAPT — MIT)
+   Upstream: addyosmani/agent-skills (skills/context-engineering/SKILL.md)
+   Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
+   Texts: skills/ai-engineering/context-engineering/{LICENSE.txt,NOTICE.txt}
+
+2. skills/core/architecture-decision (ADAPT — MIT)
    Upstream: addyosmani/agent-skills (skills/documentation-and-adrs/SKILL.md)
    Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
    Texts: skills/core/architecture-decision/{LICENSE.txt,NOTICE.txt}
 
-2. skills/core/code-review (ADAPT — MIT)
+3. skills/core/code-review (ADAPT — MIT)
    Upstream: addyosmani/agent-skills (skills/code-review-and-quality/SKILL.md)
    Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
    Texts: skills/core/code-review/{LICENSE.txt,NOTICE.txt}
 
-3. skills/core/implementation-planning (ADAPT — MIT)
+4. skills/core/implementation-planning (ADAPT — MIT)
    Upstream 1: addyosmani/agent-skills (skills/planning-and-task-breakdown/SKILL.md)
      Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
    Upstream 2: obra/superpowers (skills/writing-plans/SKILL.md)
      Commit: 22f0b463e7a5e579904dd6211a520321035526f7 | Copyright (c) 2025 Jesse Vincent
    Texts: skills/core/implementation-planning/{LICENSE.txt,NOTICE.txt}
 
-4. skills/core/project-ideation (ADAPT — MIT)
+5. skills/core/project-ideation (ADAPT — MIT)
    Upstream 1: addyosmani/agent-skills (skills/idea-refine/SKILL.md)
      Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
    Upstream 2: obra/superpowers (skills/brainstorming/SKILL.md)
      Commit: 22f0b463e7a5e579904dd6211a520321035526f7 | Copyright (c) 2025 Jesse Vincent
    Texts: skills/core/project-ideation/{LICENSE.txt,NOTICE.txt}
 
-5. skills/core/refactoring (ADAPT — MIT)
+6. skills/core/refactoring (ADAPT — MIT)
    Upstream: addyosmani/agent-skills (skills/code-simplification/SKILL.md)
    Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
    Texts: skills/core/refactoring/{LICENSE.txt,NOTICE.txt}
 
-6. skills/core/requirement-analysis (ADAPT — MIT)
+7. skills/core/requirement-analysis (ADAPT — MIT)
    Upstream: addyosmani/agent-skills (skills/spec-driven-development/SKILL.md)
    Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
    Texts: skills/core/requirement-analysis/{LICENSE.txt,NOTICE.txt}
 
-7. skills/core/systematic-debugging (ADAPT — MIT)
+8. skills/core/systematic-debugging (ADAPT — MIT)
    Upstream: obra/superpowers (skills/systematic-debugging/SKILL.md)
    Commit: 22f0b463e7a5e579904dd6211a520321035526f7 | Copyright (c) 2025 Jesse Vincent
    Texts: skills/core/systematic-debugging/{LICENSE.txt,NOTICE.txt}
 
-8. skills/core/technical-documentation (ADAPT — MIT)
+9. skills/core/technical-documentation (ADAPT — MIT)
    Upstream: addyosmani/agent-skills (skills/documentation-and-adrs/SKILL.md)
    Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
    Texts: skills/core/technical-documentation/{LICENSE.txt,NOTICE.txt}
 
-9. skills/core/verification (ADAPT — MIT)
-   Upstream: obra/superpowers (skills/verification-before-completion/SKILL.md)
-   Commit: 22f0b463e7a5e579904dd6211a520321035526f7 | Copyright (c) 2025 Jesse Vincent
-   Texts: skills/core/verification/{LICENSE.txt,NOTICE.txt}
+10. skills/core/verification (ADAPT — MIT)
+    Upstream: obra/superpowers (skills/verification-before-completion/SKILL.md)
+    Commit: 22f0b463e7a5e579904dd6211a520321035526f7 | Copyright (c) 2025 Jesse Vincent
+    Texts: skills/core/verification/{LICENSE.txt,NOTICE.txt}

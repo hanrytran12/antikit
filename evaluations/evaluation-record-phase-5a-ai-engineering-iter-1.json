@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-5a-ai-engineering",
+  "runId": "run-20261203051730-9a84b948",
+  "iteration": 1,
+  "iterationId": "phase-5a-ai-engineering-iter-1",
+  "evaluatedAt": "2026-12-03T05:32:10.000Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:67a9f2317e878368ca2518f69d50ac681a37e33f1a0cfd80dd4422cece4d6176",
+  "gitHead": "4699046ad8c64cc4a8bbda1752adeb947f598ed0",
+  "reportPath": "evaluations/evaluation-report-phase-5a-ai-engineering-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 5,
+    "stateManagement": 5,
+    "verificationMechanisms": 4,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 4
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:67a9f2317e878368ca2518f69d50ac681a37e33f1a0cfd80dd4422cece4d6176, fileCount 138, gitHead 4699046ad8c64cc4a8bbda1752adeb947f598ed0"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-5a-ai-engineering, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 23 checked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (18 skills, 3 bundles, 2 profiles, 3 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (168 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "27/27 tests passed in 2060.0ms (2 core-skills + 2 domain-skills + 4 phase-2-schemas + 3 phase-3-fixtures + 5 repo-baseline + 3 representative-skills + 3 research-inventory + 5 validator)"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (optional lint script skipped)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (Audit Result: PASSED, all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "tests/domain-skills.test.mjs: Expand vendor/model-lock-in regex checking to references/*.md as well as SKILL.md, and optionally assert V2/V3 AI backlog skills stay absent from bundles/ai-engineering.json and registry/skills.json.",
+      "src/validator/: Carryover Phase 4B reminder to validate absorbedCapabilities[] referencePath existence on disk before Phase 5C implements browser-extension-development.",
+      "evaluation-request.md: Include verbatim bound snapshotHash, fileCount, full 40-char gitHead, and verbatim test names in future submission headers."
+    ]
+  }
+}
