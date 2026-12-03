@@ -170,17 +170,17 @@
         "registry/skills.json and bundles/{core,backend}.json register all 3 implemented skills with exact measured contextBudget metrics, status STATIC_VALIDATED, compatibility.antigravity DOCS_VERIFIED, and evaluation.behavioralStatus NOT_RUN (never prematurely claiming RUNTIME_VERIFIED or EVALUATED)",
         "npm run validate, npm run check, npm test (including representative skill structural & negative assertions), and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-3b-representative-skills-iter-1.md",
+      "evidence": "Phase 3B verified: (1) Implemented 3 representative skills matching docs/SKILL_STANDARD.md: skills/core/project-ideation/ (PROCESS, ADAPT MIT from addyosmani/agent-skills@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 + obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7; 261 desc chars, 82L, 7913B, 1 ref 4473B; LICENSE.txt + NOTICE.txt), skills/backend/fastapi/ (KNOWLEDGE, research-driven AUTHOR Apache-2.0 citing official FastAPI & Pydantic v2 docs rev official-docs-2026-12-03; 283 desc chars, 67L, 8565B, 2 refs 9498B), skills/core/code-review/ (EVALUATION, ADAPT MIT from addyosmani/agent-skills@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74; 274 desc chars, 72L, 7592B, 1 ref 4157B; LICENSE.txt + NOTICE.txt). (2) Updated registry/skills.json (exact measured contextBudget, STATIC_VALIDATED, DOCS_VERIFIED, behavioralStatus NOT_RUN), bundles/{core,backend}.json, root NOTICE, THIRD_PARTY_LICENSES.md, and folded all 5 Phase 3A non-blocking validator refinements into src/validator/{frontmatter,schema-rules,index}.mjs & docs/IMPLEMENTATION_BACKLOG.md. (3) Commands passed: npm run validate (3 skills, 2 bundles, 2 profiles, 3 scenarios, 0 issues); npm run check (102 files, 0 issues); npm test (20/20 pass incl. tests/representative-skills.test.mjs: only the 3 approved Phase 3B representative skills exist and pass strict Skill Standard budgets; Decision B3 legal artifacts (LICENSE.txt, NOTICE.txt, root NOTICE, THIRD_PARTY_LICENSES.md) are complete; each representative skill satisfies required domain depth, conditional ref triggers, and Harness non-interference); bash init.sh (27/27); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]); npx harness verify --json (valid:true).",
+      "testedAt": "2026-12-03T03:04:01.336Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T03:11:00.000Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261203025343-d8b97042",
+      "snapshotHash": "sha256:ae3a563d04785bcf260b69c9128d4934b1e3c344f39816d89ddbb935c64e9a39",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-3b-representative-skills-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.67/5, min 4, Evidence Quality 4/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 81, gitHead 859a0194), scope-check (inScope: true), npm run validate (3 skills/2 bundles/2 profiles/3 scenarios, 0 issues), npm run check (103/0), npm test (20/20), init.sh (27/0), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, Skill Standard budgets & 0 banned tokens across all 3 skills/4 refs, live byte-for-byte GitHub verbatim MIT LICENSE.txt verification & Decision B3 NOTICE.txt/NOTICE/THIRD_PARTY_LICENSES.md parity, Draft 2020-12 conformance, Gate A inventory parity, honest STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN states, all 5 Phase 3A validator refinements + 10 isolated adversarial probes, untouched evaluations/*, zero bulk skills/installer/Harness Core edits. Non-blocking notes: sort registry/skills.json skills[] by id per REGISTRY_SPEC.md L19, guard non-string fields.description in frontmatter.mjs L97/L101, split tests/validator.test.mjs (199L) before next addition & optionally check .txt LF in verify-repo.mjs, import Request in fastapi async-lifespan-and-db.md L50-63 & repeat snapshotHash/gitHead in evaluation-request.md."
     },
     {
       "id": "phase-3c-pilot-and-runtime-validation",

@@ -70,7 +70,9 @@ function validateSkillOriginAndLicense(s, errors) {
     if (lic.attributionRequired !== true) errors.push(`${s.id}: ${s.strategy} must set attributionRequired=true`);
     if (lic.licenseFilePath !== expLicPath) errors.push(`${s.id}: ${s.strategy} licenseFilePath must be '${expLicPath}'`);
     if (s.strategy === "ADAPT") {
-      if (!Array.isArray(orig.modificationsSummary) || !orig.modificationsSummary.length) errors.push(`${s.id}: ADAPT requires non-empty modificationsSummary`);
+      if (!Array.isArray(orig.modificationsSummary) || !orig.modificationsSummary.length || orig.modificationsSummary.some((m) => typeof m !== "string" || !m.trim())) {
+        errors.push(`${s.id}: ADAPT requires non-empty non-whitespace modificationsSummary`);
+      }
       if (lic.noticeFilePath !== expNoticePath) errors.push(`${s.id}: ADAPT noticeFilePath must be '${expNoticePath}'`);
     } else if (lic.noticeFilePath !== null && lic.noticeFilePath !== expNoticePath) {
       errors.push(`${s.id}: REUSE noticeFilePath must be null or '${expNoticePath}'`);
@@ -96,8 +98,8 @@ export function validateRegistryData(reg) {
     else skillById.set(s.id, s);
     if (!SEMVER_RE.test(String(s.version ?? ""))) errors.push(`${s.id}: version must be SemVer`);
     if (!KEBAB_RE.test(String(s.ownerBundle ?? ""))) errors.push(`${s.id}: invalid ownerBundle`);
-    if (!Array.isArray(s.bundles) || !s.bundles.length || s.bundles[0] !== s.ownerBundle || new Set(s.bundles).size !== s.bundles.length) {
-      errors.push(`${s.id}: bundles[] must be unique, non-empty, and start with ownerBundle`);
+    if (!Array.isArray(s.bundles) || !s.bundles.length || s.bundles[0] !== s.ownerBundle || new Set(s.bundles).size !== s.bundles.length || s.bundles.some((b) => !KEBAB_RE.test(String(b ?? "")))) {
+      errors.push(`${s.id}: bundles[] must be unique valid kebab-case IDs starting with ownerBundle`);
     }
     const expPath = `skills/${s.ownerBundle}/${s.id}/SKILL.md`;
     if (s.canonicalPath !== expPath) errors.push(`${s.id}: canonicalPath must be '${expPath}'`);
@@ -120,13 +122,25 @@ export function validateRegistryData(reg) {
     const ev = s.evaluation;
     if (!ev || !["NOT_RUN", "PASS", "FAIL"].includes(ev.staticStatus) || !["NOT_RUN", "BLOCKED", "PASS", "FAIL"].includes(ev.behavioralStatus)) {
       errors.push(`${s.id}: invalid evaluation metadata`);
+    } else {
+      if (ev.scenarioPath !== null && !/^evals\/scenarios\/[a-z0-9-]+\.json$/.test(String(ev.scenarioPath ?? ""))) {
+        errors.push(`${s.id}: evaluation.scenarioPath must be null or evals/scenarios/<id>.json`);
+      }
+      if (ev.lastEvaluatedAt !== null && (typeof ev.lastEvaluatedAt !== "string" || !ev.lastEvaluatedAt.trim())) {
+        errors.push(`${s.id}: evaluation.lastEvaluatedAt must be null or non-empty string`);
+      }
     }
-    if (s.status === "STATIC_VALIDATED" && ev?.staticStatus !== "PASS") errors.push(`${s.id}: STATIC_VALIDATED requires staticStatus='PASS'`);
+    if ((s.status === "STATIC_VALIDATED" || s.status === "EVALUATION_PENDING") && ev?.staticStatus !== "PASS") {
+      errors.push(`${s.id}: ${s.status} requires staticStatus='PASS'`);
+    }
     if (s.status === "EVALUATED" && (ev?.staticStatus !== "PASS" || ev?.behavioralStatus !== "PASS")) errors.push(`${s.id}: EVALUATED requires static PASS and behavioral PASS`);
     if (s.status === "RELEASE_READY" && (ev?.staticStatus !== "PASS" || ev?.behavioralStatus !== "PASS" || comp?.antigravity !== "RUNTIME_VERIFIED")) {
       errors.push(`${s.id}: RELEASE_READY requires static PASS, behavioral PASS, and RUNTIME_VERIFIED`);
     }
     if (!Array.isArray(s.requiredSkills) || !Array.isArray(s.relatedSkills)) errors.push(`${s.id}: requiredSkills and relatedSkills must be arrays`);
+    else if (new Set(s.requiredSkills).size !== s.requiredSkills.length || new Set(s.relatedSkills).size !== s.relatedSkills.length) {
+      errors.push(`${s.id}: requiredSkills and relatedSkills must not contain duplicates`);
+    }
   }
   const reqGraph = new Map();
   for (const s of skillById.values()) {

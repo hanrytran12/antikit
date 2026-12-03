@@ -3,13 +3,16 @@
   "id": "backend",
   "name": "Backend Engineering",
   "description": "Backend API, service architecture, async I/O, data validation, and framework-specific engineering skills for Antigravity workspaces.",
-  "skills": [],
-  "plannedSkills": [
+  "skills": [
     "fastapi"
+  ],
+  "plannedSkills": [
+    "rest-api-design",
+    "authentication-authorization"
   ],
   "requiredBundles": [
     "core"
   ],
   "v1Release": true,
-  "notes": "Phase 3A bootstrap manifest containing only implemented skills in skills[] (zero unimplemented placeholders). Phase 3B adds fastapi; remaining V1 backend skills follow after Gate B approval."
+  "notes": "Phase 3B populates the approved Backend representative skill (fastapi) in skills[]; remaining V1 backend skills stay separated in plannedSkills until Phases 4-7 after Gate B approval."
 }

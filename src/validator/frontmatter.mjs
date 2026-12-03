@@ -11,6 +11,7 @@ const BANNED_PATTERNS = [
   { name: "silent-npx-install", re: /\bnpx\s+(?:--yes|-y)\b/i },
   { name: "claude-md-ref", re: /\bCLAUDE\.md\b/ },
   { name: "claude-tool-ref", re: /\bAskUserQuestion\b/ },
+  { name: "claude-webfetch-ref", re: /\bWebFetch\b/ },
   { name: "copilot-selection-var", re: /\$\{selection\}/ },
   { name: "superpowers-prefix", re: /\bsuperpowers:[a-z0-9-]+/i },
   { name: "expo-agents-setup", re: /\bagents:setup\b/ }
@@ -37,13 +38,22 @@ export function parseSkillFrontmatter(text) {
     if (!kv) return { ok: false, error: `Malformed frontmatter line: '${line}'` };
     const key = kv[1];
     let val = kv[2].trim();
-    if (val === "|" || val === ">") {
+    if (val === "|" || val === ">" || val === "|-" || val === ">-") {
       const block = [];
       while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1].trim() === "")) {
         i += 1;
         block.push(lines[i].replace(/^\s{2}/, ""));
       }
-      val = (val === ">" ? block.join(" ") : block.join("\n")).trim();
+      val = (val.startsWith(">") ? block.join(" ") : block.join("\n")).trim();
+    } else if (val === "" && i + 1 < lines.length && /^\s+[A-Za-z0-9_-]+:\s*/.test(lines[i + 1])) {
+      const nested = {};
+      while (i + 1 < lines.length && /^\s+/.test(lines[i + 1])) {
+        i += 1;
+        const nkv = lines[i].trim().match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+        if (!nkv) return { ok: false, error: `Malformed nested frontmatter line: '${lines[i]}'` };
+        nested[nkv[1]] = nkv[2].trim().replace(/^['"]|['"]$/g, "");
+      }
+      val = nested;
     } else if ((val.startsWith("'") && val.endsWith("'")) || (val.startsWith('"') && val.endsWith('"'))) {
       val = val.slice(1, -1);
     }

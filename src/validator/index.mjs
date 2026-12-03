@@ -24,10 +24,16 @@ function listJsonFiles(rootDir, relDir, errors) {
     errors.push(`${relDir}: symlink or non-directory rejected`);
     return [];
   }
-  return fs.readdirSync(full, { withFileTypes: true })
-    .filter((e) => !e.isSymbolicLink() && e.isFile() && e.name.endsWith(".json"))
-    .map((e) => e.name)
-    .sort((a, b) => a.localeCompare(b));
+  const files = [];
+  for (const e of fs.readdirSync(full, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!e.name.endsWith(".json")) continue;
+    if (e.isSymbolicLink()) {
+      errors.push(`${relDir}/${e.name}: symlink JSON file rejected`);
+      continue;
+    }
+    if (e.isFile()) files.push(e.name);
+  }
+  return files;
 }
 
 function findNestedSkillPaths(rootDir, errors) {
@@ -109,7 +115,8 @@ export function validateToolkit(rootDir) {
     if (s.status === "PLANNED" || s.status === "RESEARCHED") continue;
     for (const bId of Array.isArray(s.bundles) ? s.bundles : []) {
       const b = bundleMap.get(bId);
-      if (b && Array.isArray(b.skills) && !b.skills.includes(s.id)) {
+      if (!b) errors.push(`${s.id}: implemented skill references missing bundle manifest 'bundles/${bId}.json'`);
+      else if (Array.isArray(b.skills) && !b.skills.includes(s.id)) {
         errors.push(`${s.id}: implemented skill missing from bundle '${bId}' skills[]`);
       }
     }

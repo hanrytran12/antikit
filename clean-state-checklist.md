@@ -14,5 +14,5 @@
 - [x] `feature_list.json` authorized `status = "pass"`, `verifiedBy = "evaluator"` via `npx harness gate`
 - [x] Transient `evaluation-request.md` removed and completed events archived (`npx harness events --archive --json`)
 - [x] `progress.md`, `session-handoff.md`, `loop-state.md`, and `quality-document.md` updated (< 200 lines, pure LF)
-- [x] Zero unimplemented skill placeholders, zero installer code, and zero Harness Core modifications
+- [x] Zero unapproved bulk skills, zero installer code, and zero Harness Core modifications
 - [x] `git status` is clean after local commit on `main` (zero remote push or publish)

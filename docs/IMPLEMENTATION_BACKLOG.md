@@ -10,7 +10,7 @@ Supersedes the earlier 5-gate structure without altering, weakening, or bypassin
 
 ## 2. Phase 3 — Consolidated Foundation Milestone (Active -> Gate B)
 1. **Feature `phase-3a-validator-and-manifests`**:
-   - Implement zero-dependency `src/validator/` (`path-safety.mjs`, `frontmatter.mjs`, `schema-rules.mjs`, `index.mjs` — explicitly scoped to the AntiKit schema subset, not claiming a full general-purpose Draft 2020-12 engine).
+   - Implement zero-dependency `src/validator/` (`path-safety.mjs`, `frontmatter.mjs`, `schema-rules.mjs`, `manifest-rules.mjs`, `index.mjs` — explicitly scoped to the AntiKit schema subset, not claiming a full general-purpose Draft 2020-12 engine).
    - Enforce all mandatory validator & security criteria (carried forward from Phases 1–2):
      1. Keep `totalBundles`/`totalProposedSkills` inside reusable inventory validators and enforce integer/range checks on `contextBudget` and `contextBudgetChecks`.
      2. Normalize/trim strings before boilerplate and enum comparisons.

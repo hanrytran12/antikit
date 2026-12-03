@@ -80,3 +80,17 @@
 - Passed independent Maker-Checker review (`phase-3a-validator-and-manifests-iter-1`, **PASS**, avg `4.67/5.00`, min `4`, Evidence `4/5 SPECIFIC`, `0` blocking, bound snapshot `sha256:0285431f0939c79f4cc2e0315db3210d9041db7b455d8de47c360120972e0467`, report `evaluations/evaluation-report-phase-3a-validator-and-manifests-iter-1.md`).
 
 **Next**: Proceed automatically to `phase-3b-representative-skills` (implement `project-ideation`, `fastapi`, and `code-review`, update `registry/skills.json`, `bundles/{core,backend}.json`, `NOTICE`, and `THIRD_PARTY_LICENSES.md`, and fold in applicable Phase 3A non-blocking validator refinements).
+
+## Session 7 - Phase 3B Three Approved Representative Skills (2026-12-03)
+
+**Date**: 2026-12-03
+**Goal**: Complete `phase-3b-representative-skills` under Harness V2 Maker-Checker governance
+**What was done**:
+- Implemented the 3 approved representative skills strictly matching `docs/SKILL_STANDARD.md` and Decision B3:
+  - `skills/core/project-ideation/` (`PROCESS`, `ADAPT` MIT from `addyosmani/agent-skills` + `obra/superpowers`; `82L` / `7,913B` / `261` desc chars; `references/ideation-artifact-templates.md` `4,473B`; verbatim `LICENSE.txt` + `NOTICE.txt`).
+  - `skills/backend/fastapi/` (`KNOWLEDGE`, research-driven `AUTHOR` Apache-2.0 citing official FastAPI & Pydantic v2 docs; `67L` / `8,565B` / `283` desc chars; `references/async-lifespan-and-db.md` + `references/testing-security-and-errors.md` `9,498B`).
+  - `skills/core/code-review/` (`EVALUATION`, `ADAPT` MIT from `addyosmani/agent-skills`; `72L` / `7,592B` / `274` desc chars; `references/review-checklist-and-remedies.md` `4,157B`; verbatim `LICENSE.txt` + `NOTICE.txt`).
+- Registered all 3 skills in `registry/skills.json` (`STATIC_VALIDATED`, `DOCS_VERIFIED`, `behavioralStatus: "NOT_RUN"`, exact measured `contextBudget`) and `bundles/{core,backend}.json`, updated root `NOTICE` and `THIRD_PARTY_LICENSES.md`, folded in all 5 Phase 3A non-blocking validator refinements, and added `tests/representative-skills.test.mjs` (`20/20` tests pass).
+- Passed independent Maker-Checker review (`phase-3b-representative-skills-iter-1`, **PASS**, avg `4.67/5.00`, min `4`, Evidence `4/5 SPECIFIC`, `0` blocking, bound snapshot `sha256:ae3a563d04785bcf260b69c9128d4934b1e3c344f39816d89ddbb935c64e9a39`, report `evaluations/evaluation-report-phase-3b-representative-skills-iter-1.md`).
+
+**Next**: Proceed automatically to `phase-3c-pilot-and-runtime-validation` (isolated Fixture S & Fixture H automated tests, verified capability discovery report, controlled fresh-context baseline-vs-with-skill behavioral pilot strictly distinguished from native discovery, honest `NOT_RUN`/`BLOCKED` reporting, then STOP ONCE AT CONSOLIDATED GATE B).

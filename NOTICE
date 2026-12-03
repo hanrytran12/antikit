@@ -2,8 +2,9 @@ AntiKit — Agent Skill Toolkit for Google Antigravity
 Copyright 2026 AntiKit Contributors
 
 Original AntiKit artifacts (documentation, schemas, validation tooling,
-evaluation scenarios, and independently authored skills) are licensed under
-the Apache License, Version 2.0 (see root LICENSE).
+evaluation scenarios, and independently authored skills such as
+skills/backend/fastapi) are licensed under the Apache License, Version 2.0
+(see root LICENSE).
 
 ===============================================================================
 COMPONENT-LEVEL LICENSING POLICY
@@ -11,9 +12,9 @@ COMPONENT-LEVEL LICENSING POLICY
 
 AntiKit does NOT automatically relicense third-party or upstream components.
 Every reused or adapted skill retains its original upstream license, copyright
-notice, attribution, and modification notice as documented in
-THIRD_PARTY_LICENSES.md, registry/skills.json (Phase 3+), and per-component
-LICENSE.txt / provenance sections where applicable.
+notice, attribution, and modification notice in THIRD_PARTY_LICENSES.md,
+registry/skills.json, and per-component LICENSE.txt and NOTICE.txt files
+(Decision B3).
 
 ===============================================================================
 SPECIFICATION & STANDARD ATTRIBUTION
@@ -26,11 +27,29 @@ License: Apache-2.0
 Role: Referenced open specification for SKILL.md format and evaluation concepts.
 
 ===============================================================================
-ACTIVE THIRD-PARTY SKILL COMPONENT NOTICES (PHASE 2 BASELINE)
+ACTIVE THIRD-PARTY SKILL COMPONENT NOTICES (PHASE 3B — 2 ADAPTED SKILLS)
 ===============================================================================
 
-As of Phase 2 (Standards, Attribution & Schemas), zero third-party skills are
-bundled or redistributed in this repository. Before any reused or adapted
-upstream skill is added in Phase 3+, its upstream copyright holder, pinned
-commit SHA, SPDX license, modification summary, and upstream NOTICE excerpts
-must be appended to this file and THIRD_PARTY_LICENSES.md in the same change.
+1. skills/core/project-ideation (ADAPT — MIT)
+   - Upstream 1: https://github.com/addyosmani/agent-skills
+     Path: skills/idea-refine/SKILL.md
+     Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74
+     Copyright (c) 2025 Addy Osmani (MIT)
+   - Upstream 2: https://github.com/obra/superpowers
+     Path: skills/brainstorming/SKILL.md
+     Commit: 22f0b463e7a5e579904dd6211a520321035526f7
+     Copyright (c) 2025 Jesse Vincent (MIT)
+   - Component Texts: skills/core/project-ideation/LICENSE.txt and NOTICE.txt
+   - Modifications: Adapted for Google Antigravity and Harness V2; stripped
+     Claude/Superpowers tool names, telemetry, and auto-commits; added
+     Lightweight/Comprehensive modes, feasibility, POC, risk, and decision logs.
+
+2. skills/core/code-review (ADAPT — MIT)
+   - Upstream: https://github.com/addyosmani/agent-skills
+     Path: skills/code-review-and-quality/SKILL.md
+     Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74
+     Copyright (c) 2025 Addy Osmani (MIT)
+   - Component Texts: skills/core/code-review/LICENSE.txt and NOTICE.txt
+   - Modifications: Adapted for Google Antigravity and Harness V2; enforced
+     strict read-only review boundary (removed in-place mutation testing),
+     offloaded checklist to references/, and added Harness non-bypass rules.
