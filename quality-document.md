@@ -26,3 +26,4 @@
 | `phase-6-integration-validation` | `phase-6-integration-validation-iter-2` | `5.00 / 5.00` | `5` / `5 (SPECIFIC)` | [evaluation-report-phase-6-integration-validation-iter-2.md](evaluations/evaluation-report-phase-6-integration-validation-iter-2.md) |
 | `phase-7-behavioral-evaluation` | `phase-7-behavioral-evaluation-iter-2` | `5.00 / 5.00` | `5` / `5 (SPECIFIC)` | [evaluation-report-phase-7-behavioral-evaluation-iter-2.md](evaluations/evaluation-report-phase-7-behavioral-evaluation-iter-2.md) |
 | `phase-8-minimal-installer` | `phase-8-minimal-installer-iter-1` | `4.89 / 5.00` | `4` / `5 (SPECIFIC)` | [evaluation-report-phase-8-minimal-installer-iter-1.md](evaluations/evaluation-report-phase-8-minimal-installer-iter-1.md) |
+| `phase-9-pilot-readiness` | `phase-9-pilot-readiness-iter-1` | `5.00 / 5.00` | `5` / `5 (SPECIFIC)` | [evaluation-report-phase-9-pilot-readiness-iter-1.md](evaluations/evaluation-report-phase-9-pilot-readiness-iter-1.md) |

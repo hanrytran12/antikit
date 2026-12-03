@@ -31,12 +31,14 @@ export function validateTarget(toolkitRoot, targetDir, { strictHashes = false } 
     if (!st?.isDirectory()) continue;
     const subEntries = fs.readdirSync(entryAbs, { withFileTypes: true });
     for (const sub of subEntries) {
-      if (sub.name === "references") continue;
       const subAbs = path.join(entryAbs, sub.name);
       const subStat = lstatOrNull(subAbs);
       if (subStat?.isSymbolicLink()) {
         errors.push(`Symlink or junction detected inside .agents/skills/${entry.name}/${sub.name}`);
-      } else if (subStat?.isDirectory() && fs.existsSync(path.join(subAbs, "SKILL.md"))) {
+        continue;
+      }
+      if (sub.name === "references") continue;
+      if (subStat?.isDirectory() && fs.existsSync(path.join(subAbs, "SKILL.md"))) {
         errors.push(`Nested 2-level skill directory rejected (Antigravity scans 1 level): .agents/skills/${entry.name}/${sub.name}`);
       }
     }

@@ -11,7 +11,7 @@
 `package.json` configures `"bin": { "antikit": "./bin/antikit.mjs" }`, `"private": true` (publishing guardrail per Decision B9), and an explicit `"files"` allowlist excluding Harness scaffolding (`!skills/harness-creator/**`):
 
 - **Verified via `npm pack --dry-run --json`** (zero network, zero publishing):
-  - Includes `bin/antikit.mjs`, `src/{installer,validator}/*.mjs`, `registry/skills.json`, all `7` `bundles/*.json`, both `profiles/*.json`, all `4` `schemas/*.json`, all `27` V1 `skills/<bundle>/<skill>/` directories (including all `12` `LICENSE.txt` and `12` `NOTICE.txt` files), `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.md`, and `package.json` (`113` total entries before Phase 9 root `README.md`, which npm includes automatically once present).
+  - Includes `bin/antikit.mjs`, `src/{installer,validator}/*.mjs`, `registry/skills.json`, all `7` `bundles/*.json`, both `profiles/*.json`, all `4` `schemas/*.json`, all `27` V1 `skills/<bundle>/<skill>/` directories (including all `12` `LICENSE.txt` and `12` `NOTICE.txt` files), `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.md`, `README.md`, and `package.json` (`114` total entries).
   - Excludes `skills/harness-creator/**`, `.harness/**`, `evaluations/**`, `tests/**`, `research/**`, `plans/**`, and `node_modules/**`.
   - Contains `0` bundled dependencies (`bundled: []`).
 
@@ -19,7 +19,7 @@
 Inspecting `package-lock.json` reveals two contributor-only risks (zero impact on standalone consumer installs):
 
 1. **Git SSH Lockfile Resolution**: `package-lock.json` L13 resolves `node_modules/antigravity-harness` via `git+ssh://git@github.com/hanrytran12/antigravity-harness.git#77224287513dc7fc668460f0ef2810a2e34c1f9d` (`dev: true`). Contributors cloning on machines without GitHub SSH keys may see `npm ci` fail unless Git rewrites `ssh://` to `https://` or they run `npm ci --omit=dev` (which skips `antigravity-harness` entirely while keeping `npm run check`, `npm run validate`, `npm test`, and `node bin/antikit.mjs` fully operational).
-2. **Mutable Upstream Branch Specifier & Missing Upstream License**: `package.json` L17 tracks `#feat/cli-scaffold-packaging`, and upstream `hanrytran12/antigravity-harness` currently lacks an explicit root `LICENSE` file (recorded in `research/LICENSE_AUDIT.md`). AntiKit therefore never vendors, patches, or redistributes `antigravity-harness`.
+2. **Mutable Upstream Branch Specifier & Missing Upstream License**: `package.json` L33 tracks `#feat/cli-scaffold-packaging`, and upstream `hanrytran12/antigravity-harness` currently lacks an explicit root `LICENSE` file (recorded in `research/LICENSE_AUDIT.md`). AntiKit therefore never vendors, patches, or redistributes `antigravity-harness`.
 
 ## 4. Recommended Local Consumer Invocation (Pre-Gate C)
 Consumers evaluate or install skills locally without publishing or external network execution:
@@ -33,4 +33,4 @@ For Antigravity Harness V2 repositories, pass `--profile harness` to enforce all
 
 ## 5. Pre-Release Checklist (Blocked Until Gate C Approval)
 - Keep `"private": true` and perform zero `git push`, Git tag releases, or `npm publish` operations until explicit human Gate C release approval.
-- Before any future public npm release, confirm whether `devDependencies["antigravity-harness"]` should pin an immutable commit SHA over HTTPS or a published npm version, and confirm final `npm pack --dry-run` contents include Phase 9 `README.md`.
+- Before any future public npm release, confirm whether `devDependencies["antigravity-harness"]` should pin an immutable commit SHA over HTTPS or a published npm version, and re-verify `npm pack --dry-run` (`114` entries including `README.md`).

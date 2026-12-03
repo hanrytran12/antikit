@@ -430,17 +430,17 @@
         "All Gate C acceptance criteria verified honestly (exact 27 distinct V1 skills / 30 capabilities, zero V2/V3 skills, zero Harness Core edits, zero remote pushes, explicit readiness classification CONDITIONAL_READY vs RELEASE_READY matching verified evidence)",
         "npm run validate, npm run check, npm test, bash init.sh, bash tools/audit-harness.sh ., bash tools/ci-verify.sh, and npx harness verify --json all exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-9-pilot-readiness-iter-1.md",
+      "evidence": "Phase 9 verified: (1) Authored root README.md (74L/8667B, LF) and operational/pilot guides docs/AUTHORING_GUIDE.md (42L/4023B, LF), docs/TROUBLESHOOTING.md (42L/4567B, LF), and docs/PILOT_SCENARIOS.md (47L/6278B, LF) covering quick-start, zero-dep CLI, complete 27-skill/30-capability/7-bundle V1 catalog, Standalone vs Harness V2 usage, authoring workflow, troubleshooting, Apache-2.0 + component-level licensing, and honest CONDITIONAL_READY classification (native Desktop App discovery NOT_RUN per docs/MANUAL_NATIVE_VALIDATION.md; DeepSeek eval BLOCKED/NOT_RUN per Decision B8). (2) Added tests/pilot-scenarios.test.mjs (180L/7539B, LF) running real planInstall, installSkills, and strict validateTarget across all 5 required project categories (P1 CRUD 20 skills/1537 tok, P2 Backend API 18 skills/1366 tok dedup security-review, P3 AI App 23 skills/1764 tok, P4 MV3 Extension 19 skills/1453 tok, P5 Maintenance 15 skills/1131 tok dedup security-review) plus optional Zalo Smart Scheduler planning/composition pilots (P6 full 7-bundle 27 skills/2087 tok & P6a MV3 slice 17 skills/1282 tok) while asserting zero Zalo assumptions across all skills/ files and npm pack --dry-run (114 entries incl. README.md, 0 harness-creator). (3) Resolved both Phase 8 non-blocking notes: updated docs/DISTRIBUTION.md (36L/4053B, LF: package.json L33 & 114-entry README tarball) and src/installer/validate-target.mjs (107L/4416B, LF: symlink/junction check ahead of references skip with automated regression test). Commands passed: npm run validate (27 skills, 7 bundles, 2 profiles, 28 scenarios, 0 issues); npm run check (266 files, 0 issues); npm test (48/48 pass incl. all 3 new verbatim tests: 'all 5 required project categories plus Zalo composition pilots install, deduplicate, and validate cleanly', 'reusable skills contain zero Zalo assumptions and Phase 9 docs preserve pure LF, <200L, and honest CONDITIONAL_READY', and 'validateTarget catches unmanaged symlinked or junctioned references directories (Phase 8 polish)'); bash init.sh (27/0/1-skip); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]).",
+      "testedAt": "2026-12-03T07:30:42.615Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T07:35:46.214Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261203072453-354f7317",
+      "snapshotHash": "sha256:1d7163cc866dcf07597f65718ff4493315328ae84468e3f6545be77e6a1fbdf1",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-9-pilot-readiness-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 5.00/5, min 5, Evidence Quality 5/SPECIFIC, 0 blocking, 0 non-blocking). Independently verified bound snapshot (sha256:1d7163cc..., 219 files, gitHead a3ca5fa1), scope-check (inScope: true, 13 files), npm run validate (27/7/2/28/0), npm run check (267/0), npm test (48/48 verbatim), npm pack --dry-run (114 entries incl. README.md, 0 bundled, 0 harness-creator), init.sh (27/0/1-skip), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, exact measured line/byte counts & pure LF across all 9 files, 28/28 MJS <200L/0-default/0-any/0-cycles, 14/14 README links & 0 broken backtick paths, all 5 category + Zalo pilot metrics & full V1 inventory parity (27 distinct + 3 consolidated = 30 caps), honest CONDITIONAL_READY / STATIC_VALIDATED / DOCS_VERIFIED / NOT_RUN gates, Phase 8 polish (package.json L33 & validateTarget symlinked references/), 4 isolated CLI/symlink probes, 0 Zalo coupling across 83 skills/* files, 0 V2/V3 skills, private:true preserved, 0 remote pushes, 0 Harness Core edits, and untouched historical evaluations/*."
     }
   ]
 }

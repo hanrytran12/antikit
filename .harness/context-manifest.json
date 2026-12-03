@@ -1,16 +1,11 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-03T07:24:09.326Z",
+  "generatedAt": "2026-12-03T07:38:13.336Z",
   "activeRun": null,
-  "activeFeatureId": "phase-9-pilot-readiness",
+  "activeFeatureId": null,
   "activePlanPath": null,
-  "acceptanceCriteria": [
-    "Root README.md (<200L, LF) plus concise guides (docs/AUTHORING_GUIDE.md, docs/TROUBLESHOOTING.md, docs/PILOT_SCENARIOS.md; each <200L, LF) provide quick-start, installation, complete 27-skill catalog, 7-bundle overview, standalone & Harness usage, authoring workflow, evaluation results pointers, troubleshooting, licensing/attribution, and known limitations",
-    "docs/PILOT_SCENARIOS.md and automated dry-run/install pilot tests (tests/pilot-scenarios.test.mjs) demonstrate realistic skill composition across all 5 required project categories (CRUD/business app, Backend API, AI-enabled app, Browser extension, Existing codebase maintenance) plus Zalo Smart Scheduler planning/composition pilot without building the Zalo app or putting Zalo selectors into reusable skills",
-    "All Gate C acceptance criteria verified honestly (exact 27 distinct V1 skills / 30 capabilities, zero V2/V3 skills, zero Harness Core edits, zero remote pushes, explicit readiness classification CONDITIONAL_READY vs RELEASE_READY matching verified evidence)",
-    "npm run validate, npm run check, npm test, bash init.sh, bash tools/audit-harness.sh ., bash tools/ci-verify.sh, and npx harness verify --json all exit 0"
-  ],
-  "nextEligibleFeatureId": "phase-9-pilot-readiness",
+  "acceptanceCriteria": [],
+  "nextEligibleFeatureId": null,
   "blockedFeatures": [],
   "essentialFiles": [
     "AGENTS.md",

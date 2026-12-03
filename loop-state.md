@@ -3,10 +3,10 @@
 > Tracks Maker-Checker loop iterations for `antikit`.
 
 ## Current Feature
-- ID: phase-8-minimal-installer
-- Name: Phase 8: Safe Zero-Dependency Minimal Installer & Distribution Independence
+- ID: phase-9-pilot-readiness
+- Name: Phase 9: V1 Pilot Readiness Documentation, Composition Pilots & Gate C Closeout
 - Status (pending/pending-review/pass/failed): pass
-- Active Role: generator
+- Active Role: evaluator
 
 ## Iteration History
 - **initial-setup-iter-1** (`run-20261202192021-12f58264`, 2026-12-02T19:26:35Z): PASS (`avg 4.89/5`). Artifacts: `evaluations/evaluation-report-initial-setup-iter-1.md`, `evaluations/evaluation-record-initial-setup-iter-1.json`.
@@ -29,6 +29,7 @@
 - **phase-7-behavioral-evaluation-iter-1** (`run-20261203063404-e48a755e`, 2026-12-03T06:54:38Z): FAIL (`avg 4.56/5`, `min 3`, `Evidence Quality 3` Auto-FAIL `< 4`, `1` blocking, `3` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-7-behavioral-evaluation-iter-1.md`, `evaluations/evaluation-record-phase-7-behavioral-evaluation-iter-1.json`.
 - **phase-7-behavioral-evaluation-iter-2** (`run-20261203063404-e48a755e`, 2026-12-03T07:02:31Z): PASS (`avg 5.00/5`, `min 5`, `Evidence Quality 5/SPECIFIC`, `0` blocking, `2` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-7-behavioral-evaluation-iter-2.md`, `evaluations/evaluation-record-phase-7-behavioral-evaluation-iter-2.json`.
 - **phase-8-minimal-installer-iter-1** (`run-20261203070559-a9752f80`, 2026-12-03T07:22:00Z): PASS (`avg 4.89/5`, `min 4`, `Evidence Quality 5/SPECIFIC`, `0` blocking, `2` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-8-minimal-installer-iter-1.md`, `evaluations/evaluation-record-phase-8-minimal-installer-iter-1.json`.
+- **phase-9-pilot-readiness-iter-1** (`run-20261203072453-354f7317`, 2026-12-03T07:35:46Z): PASS (`avg 5.00/5`, `min 5`, `Evidence Quality 5/SPECIFIC`, `0` blocking, `0` non-blocking notes). Artifacts: `evaluations/evaluation-report-phase-9-pilot-readiness-iter-1.md`, `evaluations/evaluation-record-phase-9-pilot-readiness-iter-1.json`.
 
 ## Next Action
-- Generator completes Step 9 closeout for `phase-8-minimal-installer` (update `progress.md`, `session-handoff.md`, `clean-state-checklist.md`, remove transient `evaluation-request.md`, run `harness events --archive` and `harness context --persist`, commit locally on `main`), then proceeds to `phase-9-pilot-readiness`.
+- Maker completes Step 9 closeout for `phase-9-pilot-readiness` (`progress.md`, `session-handoff.md`, `clean-state-checklist.md`, `quality-document.md`, remove transient `evaluation-request.md`, `npx harness events --archive --json`, `npx harness context --persist --json`, local commit on `main` without pushing) and **STOPS at Gate C (Final Release Approval)** with the 26-section Final Completion Report.
