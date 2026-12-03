@@ -8,19 +8,19 @@
     "code-review",
     "implementation-planning",
     "project-ideation",
+    "refactoring",
     "requirement-analysis",
     "system-design",
-    "technical-research"
-  ],
-  "plannedSkills": [
-    "refactoring",
-    "security-review",
     "systematic-debugging",
     "technical-documentation",
+    "technical-research",
     "testing-strategy",
     "verification"
   ],
+  "plannedSkills": [
+    "security-review"
+  ],
   "requiredBundles": [],
   "v1Release": true,
-  "notes": "Phase 4A populates 7 of 12 owned Core V1 skills in skills[]; remaining 5 Core V1 skills land in Phase 4B and shared canonical security-review reference links in Phase 5B."
+  "notes": "Phase 4B completes all 12 owned Core Engineering V1 skills in skills[]; shared canonical security-review reference links in Phase 5B from skills/security/security-review/."
 }

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-4b-core-execution-and-quality",
+  "runId": "run-20261203045938-fd4f11a2",
+  "iteration": 1,
+  "iterationId": "phase-4b-core-execution-and-quality-iter-1",
+  "evaluatedAt": "2026-12-03T05:12:06.618Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:a94331ddaabbb6674ee2b749ca6c2f057b86cf9b6a284e8a4b4c9160173c4825",
+  "gitHead": "1679cbf3d5d66bf729d46f349ab0bed85391edb2",
+  "reportPath": "evaluations/evaluation-report-phase-4b-core-execution-and-quality-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 5,
+    "stateManagement": 5,
+    "verificationMechanisms": 4,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 4
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:a94331ddaabbb6674ee2b749ca6c2f057b86cf9b6a284e8a4b4c9160173c4825, fileCount 123, gitHead 1679cbf3d5d66bf729d46f349ab0bed85391edb2"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-4b-core-execution-and-quality, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 30 checked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (13 skills, 2 bundles, 2 profiles, 3 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (151 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "25/25 tests passed in 4251.5ms (2 core-skills + 4 phase-2-schemas + 3 phase-3-fixtures + 5 repo-baseline + 3 representative-skills + 3 research-inventory + 5 validator)"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (optional lint script skipped)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (Audit Result: PASSED, all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "src/validator/schema-rules.mjs & src/validator/frontmatter.mjs: Validate absorbedCapabilities[] entries (kebab capabilityId, loadCondition, and on-disk referencePath existence) before Phase 5C adds 4 absorbed capabilities to browser-extension-development.",
+      "tests/core-skills.test.mjs: Optionally add explicit assertions verifying bundles/core.json plannedSkills equals ['security-review'] and testing-strategy.absorbedCapabilities includes regression-testing -> references/regression-and-flakiness.md.",
+      "evaluation-request.md: Include verbatim bound snapshotHash and fileCount alongside Base Git Head in future submission headers."
+    ]
+  }
+}

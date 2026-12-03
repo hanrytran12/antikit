@@ -248,17 +248,17 @@
         "registry/skills.json (13 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) and bundles/core.json (all 12 owned Core V1 skills implemented, security-review remaining in plannedSkills until Phase 5B) pass npm run validate",
         "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
       ],
-      "status": "pending",
-      "evidencePath": null,
-      "evidence": null,
-      "testedAt": null,
-      "verifiedBy": null,
-      "verifiedAt": null,
-      "loopIterations": 0,
-      "lastRunId": null,
-      "snapshotHash": null,
-      "evaluationRecordPath": null,
-      "evaluatorNotes": null
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-4b-core-execution-and-quality-iter-1.md",
+      "evidence": "Phase 4B verified: (1) Implemented remaining 5 Core Engineering V1 skills matching docs/SKILL_STANDARD.md: skills/core/systematic-debugging/ (ADAPT MIT superpowers@22f0b463e7a5e579904dd6211a520321035526f7; 288 desc chars, 57L, 5449B, 1 ref 2259B; LICENSE.txt+NOTICE.txt), skills/core/refactoring/ (ADAPT MIT addyosmani@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74; 267 desc chars, 57L, 5445B, 1 ref 2477B; LICENSE.txt+NOTICE.txt), skills/core/testing-strategy/ (AUTHOR Apache-2.0 rev official-docs-2026-12-03, absorbed regression-testing; 320 desc chars, 59L, 6224B, 1 ref 3083B), skills/core/verification/ (EVALUATION, ADAPT MIT superpowers@22f0b463...; 306 desc chars, 51L, 5128B, 1 ref 1952B; LICENSE.txt+NOTICE.txt), skills/core/technical-documentation/ (ADAPT MIT addyosmani@e997ac5b...; 289 desc chars, 49L, 4826B, 1 ref 2458B; LICENSE.txt+NOTICE.txt). (2) Updated registry/skills.json (13 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN), bundles/core.json (all 12 owned Core V1 skills in skills[], security-review in plannedSkills), root NOTICE, THIRD_PARTY_LICENSES.md (<200L), tests/core-skills.test.mjs, and tests/repo-baseline.test.mjs (.txt CRLF and evals >=200L negative checks). (3) Commands passed: npm run validate (13 skills, 2 bundles, 2 profiles, 3 scenarios, 0 issues); npm run check (150 files, 0 issues); npm test (25/25 pass incl. 'all 12 owned Core Engineering V1 skills satisfy Skill Standard budgets, exact metrics, and Decision B3 provenance', 'Phase 4A and 4B Core skills maintain crisp activation boundaries and Harness non-interference', 'verifyRepository fails on CRLF (incl. LICENSE & .txt), invalid JSON once, and >= 200-line scripts/src/research/evals files'); bash init.sh (Passed: 27 | Failed: 0 | Skipped: 1); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]); npx harness verify --json (valid:true).",
+      "testedAt": "2026-12-03T05:06:14.755Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T05:12:06.618Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261203045938-fd4f11a2",
+      "snapshotHash": "sha256:a94331ddaabbb6674ee2b749ca6c2f057b86cf9b6a284e8a4b4c9160173c4825",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-4b-core-execution-and-quality-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.78/5, min 4, Evidence Quality 4/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 123, gitHead 1679cbf3), scope-check (inScope: true, 30 files), npm run validate (13 skills/2 bundles/2 profiles/3 scenarios, 0 issues), npm run check (151/0), npm test (25/25), init.sh (27/0/1-skip), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, 13/13 Gate A inventory & Draft 2020-12 schema parity, Skill Standard budgets/boundaries/0 banned patterns across all 5 new Core skills, verbatim MIT LICENSE.txt & Decision B3 NOTICE.txt/NOTICE/THIRD_PARTY_LICENSES.md parity, Apache-2.0 testing-strategy + absorbed regression-testing, isolated 13-skill Fixture H + 12 mutation probes + live 4-case Git drift probe, untouched evaluations/*, and zero V2/V3/Harness Core edits. Non-blocking notes: validate absorbedCapabilities[] referencePath in src/validator/ before Phase 5C, optionally assert plannedSkills & absorbedCapabilities in tests/core-skills.test.mjs, include verbatim snapshotHash/fileCount in evaluation-request.md."
     },
     {
       "id": "phase-5a-ai-engineering",

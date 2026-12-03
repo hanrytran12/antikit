@@ -118,3 +118,14 @@
 - Passed independent Maker-Checker review (`phase-4a-core-planning-and-research-iter-1`, **PASS**, avg `4.78/5.00`, `0` blocking, `25/25` tests, bound `sha256:0b34bd70852738e2e86b59493b9ff7a1d60ab5fc6718d294db013b76ca2dd9aa`).
 
 **Next**: Execute `phase-4b-core-execution-and-quality` (`systematic-debugging`, `refactoring`, `testing-strategy`, `verification`, `technical-documentation`).
+
+## Session 10 - Phase 4B Core Execution & Quality Skills (2026-12-03)
+
+**Date**: 2026-12-03
+**Goal**: Complete `phase-4b-core-execution-and-quality` (remaining 5 Core Engineering V1 skills)
+**What was done**:
+- Implemented `systematic-debugging`, `refactoring`, `testing-strategy` (with absorbed `regression-testing` ref), `verification` (advisory-only vs. Harness gate), and `technical-documentation` (separate from `architecture-decision`), completing all 12 owned Core Engineering V1 skills (`13` total registered skills).
+- Updated `registry/skills.json`, `bundles/core.json`, root `NOTICE` (76L), `THIRD_PARTY_LICENSES.md` (47L), `tests/core-skills.test.mjs`, and `tests/repo-baseline.test.mjs`.
+- Passed independent Maker-Checker review (`phase-4b-core-execution-and-quality-iter-1`, **PASS**, avg `4.78/5.00`, `0` blocking, `25/25` tests, bound `sha256:a94331ddaabbb6674ee2b749ca6c2f057b86cf9b6a284e8a4b4c9160173c4825`).
+
+**Next**: Execute `phase-5a-ai-engineering` (`llm-integration`, `prompt-engineering`, `context-engineering`, `structured-output`, `llm-evaluation` + `bundles/ai-engineering.json`).

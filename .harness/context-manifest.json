@@ -1,23 +1,17 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-03T04:59:29.408Z",
+  "generatedAt": "2026-12-03T05:16:48.667Z",
   "activeRun": null,
-  "activeFeatureId": "phase-4b-core-execution-and-quality",
+  "activeFeatureId": "phase-5a-ai-engineering",
   "activePlanPath": null,
   "acceptanceCriteria": [
-    "skills/core/{systematic-debugging,refactoring,testing-strategy,verification,technical-documentation}/ exist, satisfy docs/SKILL_STANDARD.md with explicit negative triggers, progressive on-demand references, and crisp activation boundaries (verification advisory-only vs Harness quality enforcement; technical-documentation vs architecture-decision; testing-strategy vs unit/integration-testing)",
-    "ADAPT skills (systematic-debugging, refactoring, verification, technical-documentation) include verbatim MIT LICENSE.txt and NOTICE.txt per Decision B3; AUTHOR skill (testing-strategy) uses Apache-2.0; root NOTICE and THIRD_PARTY_LICENSES.md are updated cleanly (<200L)",
-    "registry/skills.json (13 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) and bundles/core.json (all 12 owned Core V1 skills implemented, security-review remaining in plannedSkills until Phase 5B) pass npm run validate",
+    "skills/ai-engineering/{llm-integration,prompt-engineering,context-engineering,structured-output,llm-evaluation}/ exist, satisfy docs/SKILL_STANDARD.md, remain strictly model-agnostic, distinguish deterministic workflows from agentic systems, and preserve crisp activation boundaries (llm-integration vs structured-output; prompt-engineering vs context-engineering)",
+    "context-engineering (ADAPT MIT addyosmani/agent-skills) includes verbatim LICENSE.txt and NOTICE.txt per Decision B3; the 4 research-driven AUTHOR skills cite official standards/docs under Apache-2.0; NOTICE and THIRD_PARTY_LICENSES.md stay synchronized (<200L)",
+    "bundles/ai-engineering.json and registry/skills.json (18 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) pass npm run validate",
     "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
   ],
-  "nextEligibleFeatureId": "phase-4b-core-execution-and-quality",
+  "nextEligibleFeatureId": "phase-5a-ai-engineering",
   "blockedFeatures": [
-    {
-      "featureId": "phase-5a-ai-engineering",
-      "unresolvedDependencies": [
-        "phase-4b-core-execution-and-quality"
-      ]
-    },
     {
       "featureId": "phase-5b-backend-frontend-testing-security",
       "unresolvedDependencies": [

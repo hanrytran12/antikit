@@ -1,18 +1,22 @@
 # Third-Party Licenses and Provenance Ledger
 
-> Status: `VERIFIED` (Phase 4A — Gate A Decisions A1/A2 & Gate B Decisions B3/B6 Applied)
+> Status: `VERIFIED` (Phase 4B — Gate A Decisions A1/A2 & Gate B Decisions B3/B6 Applied)
 > Policy: Original AntiKit artifacts (`AUTHOR` skills, docs, schemas, validator) are licensed under `Apache-2.0` ([LICENSE](LICENSE)). AntiKit **never** automatically relicenses third-party material. Every reused or adapted upstream component preserves its original `LICENSE.txt` and `NOTICE.txt` inside its skill directory and in [NOTICE](NOTICE) / [docs/LICENSING.md](docs/LICENSING.md).
 
-## 1. Currently Bundled Third-Party Skills (Phase 4A — 5 Adapted Skills)
+## 1. Currently Bundled Third-Party Skills (Phase 4B — 9 Adapted Skills)
 | Canonical Skill Path | Strategy | Upstream SPDX | Upstream Source(s) & Pinned 40-Char SHA(s) | Copyright & Preserved Files |
 |----------------------|----------|---------------|--------------------------------------------|-----------------------------|
 | `skills/core/architecture-decision` | `ADAPT` | `MIT` | `addyosmani/agent-skills` (`skills/documentation-and-adrs/SKILL.md`, `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74`) | Addy Osmani (2025); `LICENSE.txt`, `NOTICE.txt` |
 | `skills/core/code-review` | `ADAPT` | `MIT` | `addyosmani/agent-skills` (`skills/code-review-and-quality/SKILL.md`, `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74`) | Addy Osmani (2025); `LICENSE.txt`, `NOTICE.txt` |
 | `skills/core/implementation-planning` | `ADAPT` | `MIT` | `addyosmani/agent-skills` (`skills/planning-and-task-breakdown/SKILL.md`, `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74`) + `obra/superpowers` (`skills/writing-plans/SKILL.md`, `22f0b463e7a5e579904dd6211a520321035526f7`) | Addy Osmani (2025), Jesse Vincent (2025); `LICENSE.txt`, `NOTICE.txt` |
 | `skills/core/project-ideation` | `ADAPT` | `MIT` | `addyosmani/agent-skills` (`skills/idea-refine/SKILL.md`, `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74`) + `obra/superpowers` (`skills/brainstorming/SKILL.md`, `22f0b463e7a5e579904dd6211a520321035526f7`) | Addy Osmani (2025), Jesse Vincent (2025); `LICENSE.txt`, `NOTICE.txt` |
+| `skills/core/refactoring` | `ADAPT` | `MIT` | `addyosmani/agent-skills` (`skills/code-simplification/SKILL.md`, `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74`) | Addy Osmani (2025); `LICENSE.txt`, `NOTICE.txt` |
 | `skills/core/requirement-analysis` | `ADAPT` | `MIT` | `addyosmani/agent-skills` (`skills/spec-driven-development/SKILL.md`, `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74`) | Addy Osmani (2025); `LICENSE.txt`, `NOTICE.txt` |
+| `skills/core/systematic-debugging` | `ADAPT` | `MIT` | `obra/superpowers` (`skills/systematic-debugging/SKILL.md`, `22f0b463e7a5e579904dd6211a520321035526f7`) | Jesse Vincent (2025); `LICENSE.txt`, `NOTICE.txt` |
+| `skills/core/technical-documentation` | `ADAPT` | `MIT` | `addyosmani/agent-skills` (`skills/documentation-and-adrs/SKILL.md`, `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74`) | Addy Osmani (2025); `LICENSE.txt`, `NOTICE.txt` |
+| `skills/core/verification` | `ADAPT` | `MIT` | `obra/superpowers` (`skills/verification-before-completion/SKILL.md`, `22f0b463e7a5e579904dd6211a520321035526f7`) | Jesse Vincent (2025); `LICENSE.txt`, `NOTICE.txt` |
 
-- **Original `Apache-2.0` (`AUTHOR`) Skills Bundled (`3`)**: `skills/backend/fastapi`, `skills/core/system-design`, `skills/core/technical-research` (plus Harness-scaffolded `skills/harness-creator/SKILL.md`).
+- **Original `Apache-2.0` (`AUTHOR`) Skills Bundled (`4`)**: `skills/backend/fastapi`, `skills/core/system-design`, `skills/core/technical-research`, `skills/core/testing-strategy` (plus Harness-scaffolded `skills/harness-creator/SKILL.md`).
 - **Development-Time Runtime Dependency (Not Redistributed)**:
   - `antigravity-harness` (`github:hanrytran12/antigravity-harness#feat/cli-scaffold-packaging`, commit `77224287513d`, `main` `e6a67fcab108`): External devDependency governance runtime only. Repository currently has no `LICENSE` file; AntiKit never copies, forks, or redistributes Harness Core source code.
 

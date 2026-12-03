@@ -7,7 +7,9 @@
       "id": "architecture-decision",
       "version": "0.1.0",
       "ownerBundle": "core",
-      "bundles": ["core"],
+      "bundles": [
+        "core"
+      ],
       "canonicalPath": "skills/core/architecture-decision/SKILL.md",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
@@ -66,7 +68,9 @@
       "id": "code-review",
       "version": "0.1.0",
       "ownerBundle": "core",
-      "bundles": ["core"],
+      "bundles": [
+        "core"
+      ],
       "canonicalPath": "skills/core/code-review/SKILL.md",
       "layer": "L1_ENGINEERING",
       "skillType": "EVALUATION",
@@ -125,7 +129,9 @@
       "id": "fastapi",
       "version": "0.1.0",
       "ownerBundle": "backend",
-      "bundles": ["backend"],
+      "bundles": [
+        "backend"
+      ],
       "canonicalPath": "skills/backend/fastapi/SKILL.md",
       "layer": "L3_TECHNOLOGY",
       "skillType": "KNOWLEDGE",
@@ -182,7 +188,9 @@
       "id": "implementation-planning",
       "version": "0.1.0",
       "ownerBundle": "core",
-      "bundles": ["core"],
+      "bundles": [
+        "core"
+      ],
       "canonicalPath": "skills/core/implementation-planning/SKILL.md",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
@@ -243,7 +251,9 @@
       "id": "project-ideation",
       "version": "0.1.0",
       "ownerBundle": "core",
-      "bundles": ["core"],
+      "bundles": [
+        "core"
+      ],
       "canonicalPath": "skills/core/project-ideation/SKILL.md",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
@@ -301,10 +311,73 @@
       "status": "STATIC_VALIDATED"
     },
     {
+      "id": "refactoring",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/refactoring/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "PROCESS",
+      "strategy": "ADAPT",
+      "priority": "V1_P1",
+      "origin": {
+        "originType": "UPSTREAM_ADAPTED",
+        "repositories": [
+          "https://github.com/addyosmani/agent-skills"
+        ],
+        "sourcePaths": [
+          "skills/code-simplification/SKILL.md"
+        ],
+        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "modificationsSummary": [
+          "Condensed upstream 331-line simplification guide into a concise Antigravity PROCESS skill preserving Chesterton Fence and incremental verification",
+          "Stripped CLAUDE.md refs and per-step auto-commit directives",
+          "Offloaded structural moves and TS/Python/React idioms to references/simplification-patterns.md"
+        ]
+      },
+      "license": {
+        "spdx": "MIT",
+        "preserveUpstreamLicense": true,
+        "attributionRequired": true,
+        "licenseFilePath": "skills/core/refactoring/LICENSE.txt",
+        "noticeFilePath": "skills/core/refactoring/NOTICE.txt"
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 267,
+        "skillLines": 57,
+        "skillBytes": 5445,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2477
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "code-review",
+        "systematic-debugging",
+        "unit-testing"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
       "id": "requirement-analysis",
       "version": "0.1.0",
       "ownerBundle": "core",
-      "bundles": ["core"],
+      "bundles": [
+        "core"
+      ],
       "canonicalPath": "skills/core/requirement-analysis/SKILL.md",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
@@ -363,7 +436,9 @@
       "id": "system-design",
       "version": "0.1.0",
       "ownerBundle": "core",
-      "bundles": ["core"],
+      "bundles": [
+        "core"
+      ],
       "canonicalPath": "skills/core/system-design/SKILL.md",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
@@ -417,10 +492,133 @@
       "status": "STATIC_VALIDATED"
     },
     {
+      "id": "systematic-debugging",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/systematic-debugging/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "PROCESS",
+      "strategy": "ADAPT",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "UPSTREAM_ADAPTED",
+        "repositories": [
+          "https://github.com/obra/superpowers"
+        ],
+        "sourcePaths": [
+          "skills/systematic-debugging/SKILL.md"
+        ],
+        "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "modificationsSummary": [
+          "Restructured 283-line four-phase debugging workflow and 3-strike architecture escalation gate for Google Antigravity",
+          "Stripped superpowers:* skill prefixes and aligned with AntiKit sibling skills",
+          "Offloaded backward tracing, defense-in-depth, and condition-based waiting to references/debugging-techniques.md"
+        ]
+      },
+      "license": {
+        "spdx": "MIT",
+        "preserveUpstreamLicense": true,
+        "attributionRequired": true,
+        "licenseFilePath": "skills/core/systematic-debugging/LICENSE.txt",
+        "noticeFilePath": "skills/core/systematic-debugging/NOTICE.txt"
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 288,
+        "skillLines": 57,
+        "skillBytes": 5449,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2259
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "unit-testing",
+        "integration-testing",
+        "verification"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "technical-documentation",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/technical-documentation/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "PROCESS",
+      "strategy": "ADAPT",
+      "priority": "V1_P1",
+      "origin": {
+        "originType": "UPSTREAM_ADAPTED",
+        "repositories": [
+          "https://github.com/addyosmani/agent-skills"
+        ],
+        "sourcePaths": [
+          "skills/documentation-and-adrs/SKILL.md"
+        ],
+        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "modificationsSummary": [
+          "Scoped strictly to READMEs, public API docs, runbooks, changelogs, prose review, and Git-backed drift detection; deferred ADRs to architecture-decision per Gate A Decision A3",
+          "Stripped CLAUDE.md references and offloaded templates/drift script to references/doc-templates-and-drift.md",
+          "Added Antigravity negative triggers and Harness V2 non-interference boundaries"
+        ]
+      },
+      "license": {
+        "spdx": "MIT",
+        "preserveUpstreamLicense": true,
+        "attributionRequired": true,
+        "licenseFilePath": "skills/core/technical-documentation/LICENSE.txt",
+        "noticeFilePath": "skills/core/technical-documentation/NOTICE.txt"
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 289,
+        "skillLines": 49,
+        "skillBytes": 4826,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2458
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "architecture-decision",
+        "requirement-analysis"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
       "id": "technical-research",
       "version": "0.1.0",
       "ownerBundle": "core",
-      "bundles": ["core"],
+      "bundles": [
+        "core"
+      ],
       "canonicalPath": "skills/core/technical-research/SKILL.md",
       "layer": "L1_ENGINEERING",
       "skillType": "PROCESS",
@@ -468,6 +666,133 @@
         "project-ideation",
         "architecture-decision",
         "system-design"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "testing-strategy",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/testing-strategy/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "PROCESS",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "absorbedCapabilities": [
+        {
+          "capabilityId": "regression-testing",
+          "referencePath": "references/regression-and-flakiness.md",
+          "loadCondition": "Read references/regression-and-flakiness.md only when designing a regression-testing policy, diagnosing flaky suites, or planning multi-tier CI pipelines."
+        }
+      ],
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://martinfowler.com/articles/practical-test-pyramid.html",
+          "https://testing.googleblog.com/"
+        ],
+        "sourcePaths": [
+          "Practical Test Pyramid layer allocation principles",
+          "Google Testing Blog determinism and anti-flakiness guidance"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 320,
+        "skillLines": 59,
+        "skillBytes": 6224,
+        "referenceCount": 1,
+        "totalReferenceBytes": 3083
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "unit-testing",
+        "integration-testing",
+        "verification"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "verification",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": [
+        "core"
+      ],
+      "canonicalPath": "skills/core/verification/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "EVALUATION",
+      "strategy": "ADAPT",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "UPSTREAM_ADAPTED",
+        "repositories": [
+          "https://github.com/obra/superpowers"
+        ],
+        "sourcePaths": [
+          "skills/verification-before-completion/SKILL.md"
+        ],
+        "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "modificationsSummary": [
+          "Reframed verification-before-completion as an advisory Google Antigravity EVALUATION skill preserving the 5-step Gate Function",
+          "Added explicit Standalone vs. Antigravity Harness V2 authority separation preventing Evaluator impersonation or harness gate bypass",
+          "Stripped implicit commit/PR triggers and offloaded multi-check templates to references/verification-matrix.md"
+        ]
+      },
+      "license": {
+        "spdx": "MIT",
+        "preserveUpstreamLicense": true,
+        "attributionRequired": true,
+        "licenseFilePath": "skills/core/verification/LICENSE.txt",
+        "noticeFilePath": "skills/core/verification/NOTICE.txt"
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 306,
+        "skillLines": 51,
+        "skillBytes": 5128,
+        "referenceCount": 1,
+        "totalReferenceBytes": 1952
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "code-review",
+        "systematic-debugging",
+        "testing-strategy"
       ],
       "status": "STATIC_VALIDATED"
     }

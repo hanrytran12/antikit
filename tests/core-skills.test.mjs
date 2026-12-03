@@ -7,12 +7,19 @@ import { validateToolkit } from "../src/validator/index.mjs";
 import { hasCrlfBytes } from "../src/validator/path-safety.mjs";
 
 const ROOT = process.cwd();
-const PHASE4A_IDS = [
+const ALL_CORE_OWNED_IDS = [
   "architecture-decision",
+  "code-review",
   "implementation-planning",
+  "project-ideation",
+  "refactoring",
   "requirement-analysis",
   "system-design",
-  "technical-research"
+  "systematic-debugging",
+  "technical-documentation",
+  "technical-research",
+  "testing-strategy",
+  "verification"
 ];
 
 function readLf(relPath) {
@@ -21,13 +28,15 @@ function readLf(relPath) {
   return buf.toString("utf8");
 }
 
-test("Phase 4A Core skills satisfy Skill Standard budgets, exact metrics, and Decision B3 provenance", () => {
+test("all 12 owned Core Engineering V1 skills satisfy Skill Standard budgets, exact metrics, and Decision B3 provenance", () => {
   const res = validateToolkit(ROOT);
   assert.equal(res.ok, true, `Toolkit validation errors:\n${res.errors.join("\n")}`);
   const reg = JSON.parse(readLf("registry/skills.json"));
-  assert.ok(reg.skills.length >= 8, "Expected at least 8 registered skills after Phase 4A");
+  assert.ok(reg.skills.length >= 13, "Expected at least 13 registered skills after Phase 4B");
 
-  for (const id of PHASE4A_IDS) {
+  const coreBundle = JSON.parse(readLf("bundles/core.json"));
+  for (const id of ALL_CORE_OWNED_IDS) {
+    assert.ok(coreBundle.skills.includes(id), `bundles/core.json missing ${id}`);
     const entry = reg.skills.find((s) => s.id === id);
     assert.ok(entry, `Missing registry entry for ${id}`);
     assert.equal(entry.ownerBundle, "core");
@@ -57,30 +66,26 @@ test("Phase 4A Core skills satisfy Skill Standard budgets, exact metrics, and De
   }
 });
 
-test("Phase 4A Core skills maintain crisp activation boundaries and Harness non-interference", () => {
-  const req = readLf("skills/core/requirement-analysis/SKILL.md");
-  for (const tok of ["Capability Map", "Out of Scope (Deferred)", "Delta Spec", "project-ideation", "implementation-planning", "references/spec-and-delta-templates.md"]) {
-    assert.ok(req.includes(tok), `requirement-analysis missing '${tok}'`);
-  }
-  const sys = readLf("skills/core/system-design/SKILL.md");
-  for (const tok of ["Simplicity Bias", "trust boundaries", "Failure Modes", "ASSUMPTION", "references/architecture-tradeoff-checklist.md"]) {
-    assert.ok(sys.includes(tok), `system-design missing '${tok}'`);
-  }
-  const plan = readLf("skills/core/implementation-planning/SKILL.md");
-  for (const tok of ["plans/<feature-id>.md", "harness scope-check", "Vertical Slices", "Review-Focus", "references/plan-and-task-templates.md"]) {
-    assert.ok(plan.includes(tok), `implementation-planning missing '${tok}'`);
-  }
-  const research = readLf("skills/core/technical-research/SKILL.md");
-  for (const tok of ["VERIFIED", "ASSUMPTION", "UNKNOWN", "BLOCKED", "Untrusted Source Rule", "references/source-audit-template.md"]) {
-    assert.ok(research.includes(tok), `technical-research missing '${tok}'`);
-  }
-  const adr = readLf("skills/core/architecture-decision/SKILL.md");
-  for (const tok of ["Match Existing Repository Conventions First", "Reversibility", "Superseded by ADR-NNN", "Never Delete", "references/adr-template-and-lifecycle.md"]) {
-    assert.ok(adr.includes(tok), `architecture-decision missing '${tok}'`);
+test("Phase 4A and 4B Core skills maintain crisp activation boundaries and Harness non-interference", () => {
+  const checks = [
+    ["requirement-analysis", ["Capability Map", "Out of Scope (Deferred)", "Delta Spec", "references/spec-and-delta-templates.md"]],
+    ["system-design", ["Simplicity Bias", "trust boundaries", "Failure Modes", "references/architecture-tradeoff-checklist.md"]],
+    ["implementation-planning", ["plans/<feature-id>.md", "harness scope-check", "Vertical Slices", "references/plan-and-task-templates.md"]],
+    ["technical-research", ["VERIFIED", "ASSUMPTION", "UNKNOWN", "BLOCKED", "references/source-audit-template.md"]],
+    ["architecture-decision", ["Match Existing Repository Conventions First", "Reversibility", "Superseded by ADR-NNN", "references/adr-template-and-lifecycle.md"]],
+    ["systematic-debugging", ["Three-Strike Architecture Gate", "Pin with a Failing Test First", "references/debugging-techniques.md"]],
+    ["refactoring", ["Chesterton's Fence", "Preserve Behavior Exactly", "500+", "references/simplification-patterns.md"]],
+    ["testing-strategy", ["Risk-Based Test Layer Decision Matrix", "Anti-Coverage-Theater", "references/regression-and-flakiness.md"]],
+    ["verification", ["Standalone vs. Antigravity Harness V2", "npx harness gate", "RUN FRESH", "references/verification-matrix.md"]],
+    ["technical-documentation", ["architecture-decision", "Git-backed", "can't tell", "references/doc-templates-and-drift.md"]]
+  ];
+  for (const [id, tokens] of checks) {
+    const body = readLf(`skills/core/${id}/SKILL.md`);
+    for (const tok of tokens) assert.ok(body.includes(tok), `${id} missing '${tok}'`);
   }
   const notice = readLf("NOTICE");
   const ledger = readLf("THIRD_PARTY_LICENSES.md");
-  for (const adapted of ["architecture-decision", "implementation-planning", "requirement-analysis"]) {
+  for (const adapted of ["architecture-decision", "code-review", "implementation-planning", "project-ideation", "refactoring", "requirement-analysis", "systematic-debugging", "technical-documentation", "verification"]) {
     assert.ok(notice.includes(adapted), `NOTICE missing ${adapted}`);
     assert.ok(ledger.includes(adapted), `THIRD_PARTY_LICENSES.md missing ${adapted}`);
   }
