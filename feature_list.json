@@ -207,6 +207,240 @@
       "snapshotHash": "sha256:26f89fb65af09f277b16ca3f050a10853e13533c92e0673f1293e92f728d727d",
       "evaluationRecordPath": "evaluations/evaluation-record-phase-3c-pilot-and-runtime-validation-iter-1.json",
       "evaluatorNotes": "PASS (Iter 1, avg 4.67/5, min 4, Evidence Quality 4/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 85, gitHead d9b2cb9c), scope-check (inScope: true), npm run validate (3 skills/2 bundles/2 profiles/3 scenarios, 0 issues), npm run check (109/0), npm test (23/23), init.sh (27/0), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, isolated Fixture S/H execution (zero tmpdir leftovers, exact 818 desc chars / 24,070B skills / 18,137B refs, Decision B3 preservation, 18-file SHA-256 invariance, audit-harness PASSED), verbatim host telemetry & scenario prompt parity, honest STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN/BLOCKED framing, Phase 3B polish (sorted registry, frontmatter description guard, fastapi Request import + 9507B refs), 6 isolated probes (incl. Fixture H init.sh pass), untouched evaluations/*, zero bulk skills/installer/Harness Core edits. Non-blocking notes: align RT-01..RT-10 1:1 with RUNTIME_VALIDATION_PLAN Checks 1-10 & fix typo in pilot report L38, spawn bash init.sh in Fixture H, handle leading comment before first key in nested YAML map (frontmatter.mjs L48) + optional registry id-sort / evals line-limit checks, repeat full gitHead/snapshotHash in evaluation-request.md & quote verbatim test names."
+    },
+    {
+      "id": "phase-4a-core-planning-and-research",
+      "name": "Phase 4A: Core Planning, Design, Research & ADR Skills (5 Skills) + Validator Polish",
+      "description": "Implement 5 Core Engineering V1 skills (requirement-analysis, system-design, implementation-planning, technical-research, architecture-decision) following approved research strategies and Decision B3 legal preservation, update registry/skills.json, bundles/core.json, NOTICE, and THIRD_PARTY_LICENSES.md, and resolve outstanding Phase 3B/3C non-blocking validator and test line-limit items.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-3c-pilot-and-runtime-validation"
+      ],
+      "acceptanceCriteria": [
+        "skills/core/{requirement-analysis,system-design,implementation-planning,technical-research,architecture-decision}/ exist, satisfy docs/SKILL_STANDARD.md (<=350 desc chars, <=250L target, <500L/20KB cap, explicit negative triggers & ref load conditions, zero banned patterns), preserve clean activation boundaries (project-ideation vs requirement-analysis vs system-design vs architecture-decision vs implementation-planning vs technical-research), and avoid Harness lifecycle replacement",
+        "ADAPT skills (requirement-analysis, implementation-planning, architecture-decision) preserve verbatim upstream MIT LICENSE.txt and detailed NOTICE.txt per Decision B3, AUTHOR skills (system-design, technical-research) use Apache-2.0 with official-docs revisions, and root NOTICE + THIRD_PARTY_LICENSES.md stay synchronized and <200 lines",
+        "Outstanding Phase 3B/3C non-blocking polish resolved cleanly (split tests/validator.test.mjs before 200L ceiling, enforce deterministic registry skills[] id sort, fix frontmatter.mjs leading nested comment lookahead, add .txt LF and evals line-limit checks in scripts/verify-repo.mjs, fix pilot report typo)",
+        "registry/skills.json (8 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) and bundles/core.json pass npm run validate, npm run check, npm test, and all mandatory Harness gates with zero errors"
+      ],
+      "status": "pass",
+      "evidencePath": "evaluations/evaluation-report-phase-4a-core-planning-and-research-iter-1.md",
+      "evidence": "Phase 4A verified: (1) Implemented 5 Core Engineering V1 skills matching docs/SKILL_STANDARD.md: skills/core/requirement-analysis/ (ADAPT MIT addyosmani@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74; 292 desc chars, 62L, 6106B, 1 ref 3269B; LICENSE.txt+NOTICE.txt), skills/core/system-design/ (AUTHOR Apache-2.0 rev official-docs-2026-12-03; 300 desc chars, 62L, 6766B, 1 ref 3688B), skills/core/implementation-planning/ (ADAPT MIT addyosmani@e997ac5b... + superpowers@22f0b463...; 294 desc chars, 57L, 5681B, 1 ref 2881B; LICENSE.txt+NOTICE.txt), skills/core/technical-research/ (AUTHOR Apache-2.0 rev official-docs-2026-12-03; 311 desc chars, 62L, 6075B, 1 ref 2321B), skills/core/architecture-decision/ (ADAPT MIT addyosmani@e997ac5b...; 305 desc chars, 55L, 5450B, 1 ref 2469B; LICENSE.txt+NOTICE.txt). (2) Updated registry/skills.json (8 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN), bundles/core.json, root NOTICE, THIRD_PARTY_LICENSES.md (<200L). (3) Resolved Phase 3B/3C polish: split tests/validator.test.mjs via tests/helpers/validator-fixture.mjs, enforced deterministic id sort in src/validator/schema-rules.mjs, fixed leading nested comment lookahead in src/validator/frontmatter.mjs, added .txt LF and evals line-limit checks in scripts/verify-repo.mjs, fixed typo in evals/reports/phase-3-behavioral-pilot-2026-12-03.md. (4) Commands passed: npm run validate (8 skills, 2 bundles, 2 profiles, 3 scenarios, 0 issues); npm run check (129 files, 0 issues); npm test (25/25 pass incl. 'Phase 4A Core skills satisfy Skill Standard budgets, exact metrics, and Decision B3 provenance', 'Phase 4A Core skills maintain crisp activation boundaries and Harness non-interference', 'registry, bundle, and profile rules fail closed on cycles, sorting, SPDX, Decision B3, placeholders, and lifecycle'); bash init.sh (27/27); bash tools/audit-harness.sh . (35/35); bash tools/ci-verify.sh --static . (12/12); bash tools/ci-verify.sh --state . (2/2); npx harness scope-check --json (inScope:true, violations:[]); npx harness verify --json (valid:true).",
+      "testedAt": "2026-12-03T04:49:59.501Z",
+      "verifiedBy": "evaluator",
+      "verifiedAt": "2026-12-03T04:56:30.886Z",
+      "loopIterations": 1,
+      "lastRunId": "run-20261203044127-047839ba",
+      "snapshotHash": "sha256:0b34bd70852738e2e86b59493b9ff7a1d60ab5fc6718d294db013b76ca2dd9aa",
+      "evaluationRecordPath": "evaluations/evaluation-record-phase-4a-core-planning-and-research-iter-1.json",
+      "evaluatorNotes": "PASS (Iter 1, avg 4.78/5, min 4, Evidence Quality 4/SPECIFIC, 0 blocking). Independently verified bound snapshot (fileCount 104, gitHead a4593061), scope-check (inScope: true, 35 files), npm run validate (8 skills/2 bundles/2 profiles/3 scenarios, 0 issues), npm run check (130/0), npm test (25/25), init.sh (27/0/1-skip), audit-harness (35/0), ci-verify (12/0 & 2/0), harness verify, 100% Gate A inventory & Draft 2020-12 schema parity, Skill Standard budgets/boundaries/0 banned patterns across all 5 new Core skills, verbatim MIT LICENSE.txt & Decision B3 NOTICE.txt/NOTICE/THIRD_PARTY_LICENSES.md parity, all 5 Phase 3B/3C polish fixes, 4 isolated adversarial probe suites (incl. 8/8 flattened .agents/skills/ discovery), untouched evaluations/*, and zero V2/V3/installer/Harness Core edits. Non-blocking notes: add .txt CRLF and evals 200L negative assertions to tests/repo-baseline.test.mjs, optionally handle col-0 nested comment in frontmatter.mjs L48, include bound snapshotHash/fileCount verbatim in future evaluation-request.md."
+    },
+    {
+      "id": "phase-4b-core-execution-and-quality",
+      "name": "Phase 4B: Core Debugging, Refactoring, Testing, Verification & Docs Skills (5 Skills)",
+      "description": "Implement the remaining 5 Core Engineering V1 skills (systematic-debugging, refactoring, testing-strategy, verification, technical-documentation) following approved strategies and Decision B3 licensing, updating registry/skills.json, bundles/core.json, NOTICE, THIRD_PARTY_LICENSES.md, and core skill tests.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-4a-core-planning-and-research"
+      ],
+      "acceptanceCriteria": [
+        "skills/core/{systematic-debugging,refactoring,testing-strategy,verification,technical-documentation}/ exist, satisfy docs/SKILL_STANDARD.md with explicit negative triggers, progressive on-demand references, and crisp activation boundaries (verification advisory-only vs Harness quality enforcement; technical-documentation vs architecture-decision; testing-strategy vs unit/integration-testing)",
+        "ADAPT skills (systematic-debugging, refactoring, verification, technical-documentation) include verbatim MIT LICENSE.txt and NOTICE.txt per Decision B3; AUTHOR skill (testing-strategy) uses Apache-2.0; root NOTICE and THIRD_PARTY_LICENSES.md are updated cleanly (<200L)",
+        "registry/skills.json (13 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) and bundles/core.json (all 12 owned Core V1 skills implemented, security-review remaining in plannedSkills until Phase 5B) pass npm run validate",
+        "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
+    },
+    {
+      "id": "phase-5a-ai-engineering",
+      "name": "Phase 5A: AI Engineering Bundle & 5 Model-Agnostic V1 Skills",
+      "description": "Implement all 5 AI Engineering V1 skills (llm-integration, prompt-engineering, context-engineering, structured-output, llm-evaluation) and bundles/ai-engineering.json, keeping every skill model-agnostic and distinguishing deterministic workflows from agentic systems.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-4b-core-execution-and-quality"
+      ],
+      "acceptanceCriteria": [
+        "skills/ai-engineering/{llm-integration,prompt-engineering,context-engineering,structured-output,llm-evaluation}/ exist, satisfy docs/SKILL_STANDARD.md, remain strictly model-agnostic, distinguish deterministic workflows from agentic systems, and preserve crisp activation boundaries (llm-integration vs structured-output; prompt-engineering vs context-engineering)",
+        "context-engineering (ADAPT MIT addyosmani/agent-skills) includes verbatim LICENSE.txt and NOTICE.txt per Decision B3; the 4 research-driven AUTHOR skills cite official standards/docs under Apache-2.0; NOTICE and THIRD_PARTY_LICENSES.md stay synchronized (<200L)",
+        "bundles/ai-engineering.json and registry/skills.json (18 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) pass npm run validate",
+        "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
+    },
+    {
+      "id": "phase-5b-backend-frontend-testing-security",
+      "name": "Phase 5B: Backend, Frontend, Testing & Security V1 Skills (7 Skills)",
+      "description": "Implement 7 domain/technology V1 skills (rest-api-design, authentication-authorization, typescript, react, unit-testing, integration-testing, security-review), add bundles/{frontend,testing,security}.json, link canonical security-review into bundles/core.json without duplicating directories, and uphold the Vercel conservative license hold.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-5a-ai-engineering"
+      ],
+      "acceptanceCriteria": [
+        "skills/backend/{rest-api-design,authentication-authorization}/, skills/frontend/{typescript,react}/, skills/testing/{unit-testing,integration-testing}/, and canonical skills/security/security-review/ exist and satisfy docs/SKILL_STANDARD.md with verified official doc grounding (react authored cleanly from react.dev upholding Decision A2 Vercel hold; zero duplicate security-review directory)",
+        "ADAPT skills (rest-api-design MIT; security-review MIT / Apache-2.0 from awesome-copilot + openai/skills) include verbatim LICENSE.txt and NOTICE.txt per Decision B3; AUTHOR skills use Apache-2.0; NOTICE and THIRD_PARTY_LICENSES.md stay accurate (<200L)",
+        "bundles/{backend,frontend,testing,security,core}.json (core referencing canonical security-review without duplication) and registry/skills.json (25 sorted skills, exact contextBudget) pass npm run validate",
+        "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
+    },
+    {
+      "id": "phase-5c-browser-extension",
+      "name": "Phase 5C: Browser Extension MV3 Bundle & 2 Distinct V1 Skills (5 Capabilities)",
+      "description": "Implement browser-extension-development (with dedicated explicit-trigger references for content-script, dom-observation, browser-messaging, and service-worker lifecycle) and browser-extension-security plus bundles/browser-extension.json, completing all 27 distinct V1 skills covering 30 V1 capabilities with zero Zalo-specific hardcoding.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-5b-backend-frontend-testing-security"
+      ],
+      "acceptanceCriteria": [
+        "skills/browser-extension/{browser-extension-development,browser-extension-security}/ exist, satisfy docs/SKILL_STANDARD.md, cover Manifest V3 architecture, content scripts, MutationObserver/DOM lifecycle, message passing, service workers, permissions, storage, privacy, CSP, untrusted page content, errors, and testing with zero Zalo-specific assumptions",
+        "browser-extension-development records absorbedCapabilities[] in registry/skills.json and provides dedicated conditional on-demand references for content-script, dom-observation, and browser-messaging",
+        "registry/skills.json contains exactly 27 distinct V1 skills covering 30 V1 capabilities across 7 V1 bundles with zero V2/V3 skills, zero placeholders, and exact measured contextBudget metrics",
+        "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
+    },
+    {
+      "id": "phase-6-integration-validation",
+      "name": "Phase 6: Full V1 Antigravity & Harness Integration Validation",
+      "description": "Validate all 27 distinct V1 skills and 7 V1 bundles in isolated standalone and Harness-governed fixtures (including security-review deduplication, init.sh + audit-harness.sh non-interference, full context footprint metrics, cross-skill activation boundary checks) and author a concise reproducible manual native Antigravity Desktop App guide.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-5c-browser-extension"
+      ],
+      "acceptanceCriteria": [
+        "Isolated Fixture S (standalone, zero Harness runtime) and Fixture H (Harness-governed, running both bash init.sh and bash tools/audit-harness.sh . with SHA-256 protected-file invariance) validate all 27 V1 skills, 7 V1 bundles, canonical security-review deduplication, 1-level vs 2-level nested layout, forward-slash refs, Decision B3 legal preservation, and exact full-V1 context metrics",
+        "docs/MANUAL_NATIVE_VALIDATION.md (<200L, LF) provides turnkey reproducible steps for human interactive verification of native .agents/skills/ discovery and activation in Antigravity Desktop App using an isolated scratch workspace",
+        "evals/reports/phase-6-integration-validation-2026-12-03.md (<200L, LF) documents complete V1 filesystem/Harness fixture results, aligns Checks 1-10 cleanly with docs/RUNTIME_VALIDATION_PLAN.md, and preserves honest compatibility.antigravity='DOCS_VERIFIED' where native App checks remain NOT_RUN",
+        "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
+    },
+    {
+      "id": "phase-7-behavioral-evaluation",
+      "name": "Phase 7: Full V1 Evaluation Scenarios, Controlled Behavioral Evals & Improvement Loop",
+      "description": "Author evaluation scenarios for all remaining 24 V1 skills plus cross-skill scenarios, run expanded controlled fresh-context baseline-vs-with-skill A/B evaluations using available models per Decision B8, execute an evidence-driven improvement loop on observed weaknesses, and document honest multi-level evaluation results.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-6-integration-validation"
+      ],
+      "acceptanceCriteria": [
+        "evals/scenarios/ contains valid schema-compliant scenarios for all 27 V1 skills plus multi-step cross-skill scenarios (evals/scenarios/cross-skill-workflows.json), validated by src/validator/ and automated tests",
+        "Expanded controlled fresh-context baseline-vs-with-skill evaluations (including repeated high-risk scenarios and cross-skill compositions) execute per Decision B8 with exact model identity recorded, cleanly separating static validation, prompt-supplied eval, NOT_RUN native discovery, and BLOCKED/NOT_RUN DeepSeek status",
+        "At least one authentic evaluation-driven skill improvement cycle is executed (weakness identified -> targeted skill fix -> re-evaluated -> prior evidence preserved) and documented in evals/reports/phase-7-behavioral-evaluation-2026-12-03.md (<200L, LF) without promoting untested skills to EVALUATED or fabricating DeepSeek/native results",
+        "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
+    },
+    {
+      "id": "phase-8-minimal-installer",
+      "name": "Phase 8: Safe Zero-Dependency Minimal Installer & Distribution Independence",
+      "description": "Implement minimal zero-dependency installer modules under src/installer/ and CLI entrypoint bin/antikit.mjs supporting list, plan/dry-run, install (standalone & harness profiles, bundles/skills, conflict handling, idempotency, atomic rollback), and target validation, verify distribution independence from devDependency antigravity-harness, and pass comprehensive security/adversarial tests.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-7-behavioral-evaluation"
+      ],
+      "acceptanceCriteria": [
+        "src/installer/ modules (each <200L, pure ESM, named exports, LF, zero external deps) and bin/antikit.mjs support list, plan/dry-run, install (--target, --profile standalone|harness, --bundles, --skills, --conflict), and validate using flattened .agents/skills/<skill-id>/ and SHA-256 .agents/.antikit-manifest.json",
+        "Installer strictly enforces path traversal rejection, destination containment, symlink/Windows junction rejection, manifest integrity, user-modified file preservation, protected Harness path & activeReviewGuard checks, standalone LICENSE.txt/NOTICE.txt preservation, idempotency, atomic rollback on partial failure, and zero script/network execution",
+        "tests/installer.test.mjs & tests/installer-security.test.mjs (<200L each) verify fresh install, repeated idempotent install, deduplicated core+security install, user-edit conflict skip/sidecar, malformed manifest, path traversal, junction escape, protected Harness target, activeReviewGuard refusal, partial-failure rollback, and standalone target without Harness",
+        "package.json distribution independence (bin, files, runtime vs devDependency separation, lockfile/fresh-checkout audit documented in docs/DISTRIBUTION.md) and all mandatory Harness gates exit 0 without modifying Harness Core or publishing"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
+    },
+    {
+      "id": "phase-9-pilot-readiness",
+      "name": "Phase 9: V1 Pilot Readiness Documentation, Composition Pilots & Gate C Closeout",
+      "description": "Author production root README.md, skill authoring & troubleshooting guides, realistic pilot scenario compositions across 5 project categories plus optional Zalo Smart Scheduler planning/composition pilot (without implementing the Zalo app or leaking Zalo assumptions into skills), verify all Gate C criteria, and prepare honest readiness classification.",
+      "priority": "P0",
+      "dependencies": [
+        "phase-8-minimal-installer"
+      ],
+      "acceptanceCriteria": [
+        "Root README.md (<200L, LF) plus concise guides (docs/AUTHORING_GUIDE.md, docs/TROUBLESHOOTING.md, docs/PILOT_SCENARIOS.md; each <200L, LF) provide quick-start, installation, complete 27-skill catalog, 7-bundle overview, standalone & Harness usage, authoring workflow, evaluation results pointers, troubleshooting, licensing/attribution, and known limitations",
+        "docs/PILOT_SCENARIOS.md and automated dry-run/install pilot tests (tests/pilot-scenarios.test.mjs) demonstrate realistic skill composition across all 5 required project categories (CRUD/business app, Backend API, AI-enabled app, Browser extension, Existing codebase maintenance) plus Zalo Smart Scheduler planning/composition pilot without building the Zalo app or putting Zalo selectors into reusable skills",
+        "All Gate C acceptance criteria verified honestly (exact 27 distinct V1 skills / 30 capabilities, zero V2/V3 skills, zero Harness Core edits, zero remote pushes, explicit readiness classification CONDITIONAL_READY vs RELEASE_READY matching verified evidence)",
+        "npm run validate, npm run check, npm test, bash init.sh, bash tools/audit-harness.sh ., bash tools/ci-verify.sh, and npx harness verify --json all exit 0"
+      ],
+      "status": "pending",
+      "evidencePath": null,
+      "evidence": null,
+      "testedAt": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "loopIterations": 0,
+      "lastRunId": null,
+      "snapshotHash": null,
+      "evaluationRecordPath": null,
+      "evaluatorNotes": null
     }
   ]
 }

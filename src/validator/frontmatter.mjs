@@ -45,7 +45,7 @@ export function parseSkillFrontmatter(text) {
         block.push(lines[i].replace(/^\s{2}/, ""));
       }
       val = (val.startsWith(">") ? block.join(" ") : block.join("\n")).trim();
-    } else if (val === "" && i + 1 < lines.length && /^\s+[A-Za-z0-9_-]+:\s*/.test(lines[i + 1])) {
+    } else if (val === "" && i + 1 < lines.length && (/^\s+[A-Za-z0-9_-]+:\s*/.test(lines[i + 1]) || /^\s+#/.test(lines[i + 1]))) {
       const nested = {};
       while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || !lines[i + 1].trim() || lines[i + 1].trim().startsWith("#"))) {
         i += 1;

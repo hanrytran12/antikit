@@ -10,6 +10,8 @@ import { hasCrlfBytes, readSafeUtf8File, resolveContainedFile } from "../src/val
 
 const ROOT = process.cwd();
 const REG = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/skills.json"), "utf8"));
+const PHASE3_IDS = new Set(["code-review", "fastapi", "project-ideation"]);
+const PHASE3_SKILLS = REG.skills.filter((s) => PHASE3_IDS.has(s.id));
 
 function sha256File(absPath) {
   return crypto.createHash("sha256").update(fs.readFileSync(absPath)).digest("hex");
@@ -29,7 +31,7 @@ function copyTreeNoSymlinks(srcDir, dstDir) {
 function installFlattenedSkills(targetRoot) {
   const skillsDest = path.join(targetRoot, ".agents", "skills");
   fs.mkdirSync(skillsDest, { recursive: true });
-  for (const s of REG.skills) {
+  for (const s of PHASE3_SKILLS) {
     const srcDir = path.join(ROOT, "skills", s.ownerBundle, s.id);
     const dstDir = path.join(skillsDest, s.id);
     copyTreeNoSymlinks(srcDir, dstDir);
@@ -67,7 +69,7 @@ test("Fixture S (Standalone): flattened .agents/skills layout, 1-level scan, ref
     let totalDescChars = 0;
     let totalSkillBytes = 0;
     let totalRefBytes = 0;
-    for (const s of REG.skills) {
+    for (const s of PHASE3_SKILLS) {
       const skillRel = `.agents/skills/${s.id}/SKILL.md`;
       const sf = readSafeUtf8File(fixtureS, skillRel);
       assert.equal(hasCrlfBytes(sf.buffer), false);

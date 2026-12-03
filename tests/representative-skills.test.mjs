@@ -15,15 +15,15 @@ function readLfText(relPath) {
   return buf.toString("utf8");
 }
 
-test("only the 3 approved Phase 3B representative skills exist and pass strict Skill Standard budgets", () => {
+test("the 3 Phase 3 representative skills are present and pass strict Skill Standard budgets", () => {
   const res = validateToolkit(ROOT);
   assert.equal(res.ok, true, `Toolkit validation failed:\n${res.errors.join("\n")}`);
 
   const reg = JSON.parse(readLfText("registry/skills.json"));
-  const ids = reg.skills.map((s) => s.id).sort();
-  assert.deepEqual(ids, EXPECTED_IDS);
+  const repSkills = reg.skills.filter((s) => EXPECTED_IDS.includes(s.id));
+  assert.deepEqual(repSkills.map((s) => s.id).sort(), EXPECTED_IDS);
 
-  for (const s of reg.skills) {
+  for (const s of repSkills) {
     assert.equal(s.status, "STATIC_VALIDATED", `${s.id} must remain STATIC_VALIDATED`);
     assert.equal(s.compatibility.antigravity, "DOCS_VERIFIED", `${s.id} must remain DOCS_VERIFIED`);
     assert.equal(s.evaluation.staticStatus, "PASS");
@@ -88,8 +88,6 @@ test("each representative skill satisfies required domain depth, conditional ref
 
   const coreBundle = JSON.parse(readLfText("bundles/core.json"));
   const backendBundle = JSON.parse(readLfText("bundles/backend.json"));
-  assert.deepEqual([...coreBundle.skills].sort(), ["code-review", "project-ideation"]);
-  assert.deepEqual(backendBundle.skills, ["fastapi"]);
-  assert.equal(fs.existsSync(path.join(ROOT, "src/installer")), false, "Installer must not exist in Phase 3B");
-  assert.equal(fs.existsSync(path.join(ROOT, "bin")), false, "CLI bin/ must not exist in Phase 3B");
+  assert.ok(coreBundle.skills.includes("code-review") && coreBundle.skills.includes("project-ideation"));
+  assert.ok(backendBundle.skills.includes("fastapi"));
 });

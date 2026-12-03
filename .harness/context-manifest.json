@@ -1,12 +1,60 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-03T03:34:20.305Z",
+  "generatedAt": "2026-12-03T04:59:29.408Z",
   "activeRun": null,
-  "activeFeatureId": null,
+  "activeFeatureId": "phase-4b-core-execution-and-quality",
   "activePlanPath": null,
-  "acceptanceCriteria": [],
-  "nextEligibleFeatureId": null,
-  "blockedFeatures": [],
+  "acceptanceCriteria": [
+    "skills/core/{systematic-debugging,refactoring,testing-strategy,verification,technical-documentation}/ exist, satisfy docs/SKILL_STANDARD.md with explicit negative triggers, progressive on-demand references, and crisp activation boundaries (verification advisory-only vs Harness quality enforcement; technical-documentation vs architecture-decision; testing-strategy vs unit/integration-testing)",
+    "ADAPT skills (systematic-debugging, refactoring, verification, technical-documentation) include verbatim MIT LICENSE.txt and NOTICE.txt per Decision B3; AUTHOR skill (testing-strategy) uses Apache-2.0; root NOTICE and THIRD_PARTY_LICENSES.md are updated cleanly (<200L)",
+    "registry/skills.json (13 sorted skills, exact contextBudget, STATIC_VALIDATED/DOCS_VERIFIED/NOT_RUN) and bundles/core.json (all 12 owned Core V1 skills implemented, security-review remaining in plannedSkills until Phase 5B) pass npm run validate",
+    "npm run validate, npm run check, npm test, and all mandatory Harness gates exit 0"
+  ],
+  "nextEligibleFeatureId": "phase-4b-core-execution-and-quality",
+  "blockedFeatures": [
+    {
+      "featureId": "phase-5a-ai-engineering",
+      "unresolvedDependencies": [
+        "phase-4b-core-execution-and-quality"
+      ]
+    },
+    {
+      "featureId": "phase-5b-backend-frontend-testing-security",
+      "unresolvedDependencies": [
+        "phase-5a-ai-engineering"
+      ]
+    },
+    {
+      "featureId": "phase-5c-browser-extension",
+      "unresolvedDependencies": [
+        "phase-5b-backend-frontend-testing-security"
+      ]
+    },
+    {
+      "featureId": "phase-6-integration-validation",
+      "unresolvedDependencies": [
+        "phase-5c-browser-extension"
+      ]
+    },
+    {
+      "featureId": "phase-7-behavioral-evaluation",
+      "unresolvedDependencies": [
+        "phase-6-integration-validation"
+      ]
+    },
+    {
+      "featureId": "phase-8-minimal-installer",
+      "unresolvedDependencies": [
+        "phase-7-behavioral-evaluation"
+      ]
+    },
+    {
+      "featureId": "phase-9-pilot-readiness",
+      "unresolvedDependencies": [
+        "phase-8-minimal-installer"
+      ]
+    }
+  ],
   "essentialFiles": [
     "AGENTS.md",
     "ANTIGRAVITY.md",

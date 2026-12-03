@@ -89,11 +89,16 @@ export function validateRegistryData(reg) {
 
   const skillById = new Map();
   const paths = new Set();
+  const seenIds = [];
   for (const s of reg.skills) {
     if (!s || typeof s !== "object" || !KEBAB_RE.test(String(s.id ?? "")) || s.id.length > 64) {
       errors.push(`Invalid skill id: ${String(s?.id)}`);
       continue;
     }
+    if (seenIds.length > 0 && seenIds[seenIds.length - 1].localeCompare(s.id) > 0) {
+      errors.push(`Registry skills[] must be deterministically sorted by id ('${s.id}' after '${seenIds[seenIds.length - 1]}')`);
+    }
+    seenIds.push(s.id);
     if (skillById.has(s.id)) errors.push(`Duplicate skill id: ${s.id}`);
     else skillById.set(s.id, s);
     if (!SEMVER_RE.test(String(s.version ?? ""))) errors.push(`${s.id}: version must be SemVer`);

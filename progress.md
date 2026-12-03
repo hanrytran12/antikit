@@ -106,3 +106,15 @@
 - Applied Phase 3B non-blocking polish (`registry/skills.json` deterministic `id` sort, `src/validator/frontmatter.mjs` non-string `description` guard, `skills/backend/fastapi/references/async-lifespan-and-db.md` `Request` import + `totalReferenceBytes: 9507`) and passed independent Maker-Checker review (`phase-3c-pilot-and-runtime-validation-iter-1`, **PASS**, avg `4.67/5.00`, min `4`, Evidence `4/5 SPECIFIC`, `0` blocking, bound snapshot `sha256:26f89fb65af09f277b16ca3f050a10853e13533c92e0673f1293e92f728d727d`, report `evaluations/evaluation-report-phase-3c-pilot-and-runtime-validation-iter-1.md`).
 
 **Next**: **STOP AT CONSOLIDATED GATE B (Foundation Approval).** Deliver the 21-section Phase 3 Completion Report and await explicit human foundation sign-off before registering or starting Phases 4–9 toward Gate C.
+
+## Session 9 - Phase 4A Core Planning, Design, Research & ADR Skills (2026-12-03)
+
+**Date**: 2026-12-03
+**Goal**: Complete `phase-4a-core-planning-and-research` following Consolidated Gate B Approval (autonomous Phases 4–9 toward Gate C)
+**What was done**:
+- Registered Phases 4–9 (9 features: `phase-4a` through `phase-9`) in `feature_list.json`.
+- Implemented 5 Core Engineering V1 skills (`requirement-analysis`, `system-design`, `implementation-planning`, `technical-research`, `architecture-decision`) with progressive references, Decision B3 `LICENSE.txt`/`NOTICE.txt` on the 3 `ADAPT` skills, `Apache-2.0` official-docs provenance on the 2 `AUTHOR` skills, updated `registry/skills.json` (8 sorted skills), `bundles/core.json`, `NOTICE`, and `THIRD_PARTY_LICENSES.md`.
+- Resolved Phase 3B/3C polish (`tests/validator.test.mjs` split via `tests/helpers/validator-fixture.mjs`, deterministic registry `id` sort, `frontmatter.mjs` nested comment lookahead, `.txt` LF & `evals/` `<200L` checks in `scripts/verify-repo.mjs`, pilot typo fix).
+- Passed independent Maker-Checker review (`phase-4a-core-planning-and-research-iter-1`, **PASS**, avg `4.78/5.00`, `0` blocking, `25/25` tests, bound `sha256:0b34bd70852738e2e86b59493b9ff7a1d60ab5fc6718d294db013b76ca2dd9aa`).
+
+**Next**: Execute `phase-4b-core-execution-and-quality` (`systematic-debugging`, `refactoring`, `testing-strategy`, `verification`, `technical-documentation`).

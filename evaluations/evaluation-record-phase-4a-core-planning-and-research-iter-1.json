@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "2.0.0",
+  "featureId": "phase-4a-core-planning-and-research",
+  "runId": "run-20261203044127-047839ba",
+  "iteration": 1,
+  "iterationId": "phase-4a-core-planning-and-research-iter-1",
+  "evaluatedAt": "2026-12-03T04:56:30.886Z",
+  "evaluatedBy": "evaluator",
+  "verdict": "PASS",
+  "snapshotHash": "sha256:0b34bd70852738e2e86b59493b9ff7a1d60ab5fc6718d294db013b76ca2dd9aa",
+  "gitHead": "a459306187e7264f7fe2f58f8090fc3e1750dac8",
+  "reportPath": "evaluations/evaluation-report-phase-4a-core-planning-and-research-iter-1.md",
+  "evidenceQuality": "SPECIFIC",
+  "rubricScores": {
+    "buildCompile": 5,
+    "harnessCompleteness": 5,
+    "documentationQuality": 5,
+    "stateManagement": 5,
+    "verificationMechanisms": 4,
+    "scopeControl": 5,
+    "sessionLifecycle": 5,
+    "makerCheckerLoop": 5,
+    "evidenceQuality": 4
+  },
+  "commands": [
+    {
+      "command": "npx harness snapshot --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Matched bound snapshotHash sha256:0b34bd70852738e2e86b59493b9ff7a1d60ab5fc6718d294db013b76ca2dd9aa, fileCount 104, gitHead a459306187e7264f7fe2f58f8090fc3e1750dac8"
+    },
+    {
+      "command": "npx harness verify --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "valid: true, issues: [], activeFeatureId: phase-4a-core-planning-and-research, activePhase: awaiting_review"
+    },
+    {
+      "command": "npx harness scope-check --json",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "inScope: true, violations: [] across 35 checked files"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "AntiKit validation passed (8 skills, 2 bundles, 2 profiles, 3 scenarios, 0 issues)"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Repository static check passed (130 files inspected, 0 issues)"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "25/25 tests passed in 2005.9ms (2 core-skills + 4 phase-2-schemas + 3 phase-3-fixtures + 5 repo-baseline + 3 representative-skills + 3 research-inventory + 5 validator)"
+    },
+    {
+      "command": "bash init.sh",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 27 | Failed: 0 | Skipped: 1 | N/A: 0 (optional lint script skipped)"
+    },
+    {
+      "command": "bash tools/audit-harness.sh .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 35 | Failed: 0 (Audit Result: PASSED, all 6 subsystems verified)"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --static .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 12 | Failed: 0"
+    },
+    {
+      "command": "bash tools/ci-verify.sh --state .",
+      "exitCode": 0,
+      "status": "PASS",
+      "mandatory": true,
+      "summary": "Passed: 2 | Failed: 0"
+    }
+  ],
+  "automaticFailReasons": [],
+  "issues": {
+    "blocking": [],
+    "nonBlocking": [
+      "tests/repo-baseline.test.mjs (lines 34-55): Add explicit negative assertions for .txt CRLF and >=200-line evals/ markdown files to lock in the new scripts/verify-repo.mjs checks (independently verified working via Evaluator Probe A).",
+      "src/validator/frontmatter.mjs (line 48): Lookahead (^\\s+#) handles indented nested comments cleanly, while a column-0 '#' comment immediately between a parent key (metadata:) and an indented child fails closed as 'Malformed frontmatter line' (Probe B4); optionally handle column-0 comments if desired.",
+      "evaluation-request.md (lines 3-7) & feature_list.json (line 227): Include bound snapshotHash and fileCount verbatim in future evaluation-request.md headers (currently in feature_list.json and handoff packet) and report bash init.sh uniformly as Passed: 27 | Failed: 0 | Skipped: 1."
+    ]
+  }
+}

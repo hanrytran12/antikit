@@ -1,55 +1,56 @@
 AntiKit — Agent Skill Toolkit for Google Antigravity
 Copyright 2026 AntiKit Contributors
 
-Original AntiKit artifacts (documentation, schemas, validation tooling,
-evaluation scenarios, and independently authored skills such as
-skills/backend/fastapi) are licensed under the Apache License, Version 2.0
-(see root LICENSE).
+Original AntiKit artifacts (docs, schemas, validator/installer code, evaluation
+scenarios, and independently authored AUTHOR skills) are licensed under the
+Apache License, Version 2.0 (see root LICENSE).
 
 ===============================================================================
 COMPONENT-LEVEL LICENSING POLICY
 ===============================================================================
 
-AntiKit does NOT automatically relicense third-party or upstream components.
-Every reused or adapted skill retains its original upstream license, copyright
-notice, attribution, and modification notice in THIRD_PARTY_LICENSES.md,
-registry/skills.json, and per-component LICENSE.txt and NOTICE.txt files
-(Decision B3).
+AntiKit NEVER automatically relicenses third-party material. Every reused or
+adapted upstream skill retains its original license text (LICENSE.txt) and
+attribution/modification notices (NOTICE.txt) inside its canonical skill
+directory and in THIRD_PARTY_LICENSES.md (Decision B3).
 
 ===============================================================================
-SPECIFICATION & STANDARD ATTRIBUTION
+SPECIFICATION ATTRIBUTION
 ===============================================================================
 
 Agent Skills Specification (https://agentskills.io/)
-Repository: https://github.com/agentskills/agentskills
+Repository: https://github.com/agentskills/agentskills (Apache-2.0)
 Commit: 83021e2be457a9b6679148719c1f6074f0ad975e
-License: Apache-2.0
-Role: Referenced open specification for SKILL.md format and evaluation concepts.
 
 ===============================================================================
-ACTIVE THIRD-PARTY SKILL COMPONENT NOTICES (PHASE 3B — 2 ADAPTED SKILLS)
+ACTIVE THIRD-PARTY SKILL COMPONENT NOTICES (PHASE 4A — 5 ADAPTED SKILLS)
 ===============================================================================
 
-1. skills/core/project-ideation (ADAPT — MIT)
-   - Upstream 1: https://github.com/addyosmani/agent-skills
-     Path: skills/idea-refine/SKILL.md
-     Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74
-     Copyright (c) 2025 Addy Osmani (MIT)
-   - Upstream 2: https://github.com/obra/superpowers
-     Path: skills/brainstorming/SKILL.md
-     Commit: 22f0b463e7a5e579904dd6211a520321035526f7
-     Copyright (c) 2025 Jesse Vincent (MIT)
-   - Component Texts: skills/core/project-ideation/LICENSE.txt and NOTICE.txt
-   - Modifications: Adapted for Google Antigravity and Harness V2; stripped
-     Claude/Superpowers tool names, telemetry, and auto-commits; added
-     Lightweight/Comprehensive modes, feasibility, POC, risk, and decision logs.
+1. skills/core/architecture-decision (ADAPT — MIT)
+   Upstream: addyosmani/agent-skills (skills/documentation-and-adrs/SKILL.md)
+   Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
+   Texts: skills/core/architecture-decision/{LICENSE.txt,NOTICE.txt}
 
 2. skills/core/code-review (ADAPT — MIT)
-   - Upstream: https://github.com/addyosmani/agent-skills
-     Path: skills/code-review-and-quality/SKILL.md
-     Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74
-     Copyright (c) 2025 Addy Osmani (MIT)
-   - Component Texts: skills/core/code-review/LICENSE.txt and NOTICE.txt
-   - Modifications: Adapted for Google Antigravity and Harness V2; enforced
-     strict read-only review boundary (removed in-place mutation testing),
-     offloaded checklist to references/, and added Harness non-bypass rules.
+   Upstream: addyosmani/agent-skills (skills/code-review-and-quality/SKILL.md)
+   Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
+   Texts: skills/core/code-review/{LICENSE.txt,NOTICE.txt}
+
+3. skills/core/implementation-planning (ADAPT — MIT)
+   Upstream 1: addyosmani/agent-skills (skills/planning-and-task-breakdown/SKILL.md)
+     Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
+   Upstream 2: obra/superpowers (skills/writing-plans/SKILL.md)
+     Commit: 22f0b463e7a5e579904dd6211a520321035526f7 | Copyright (c) 2025 Jesse Vincent
+   Texts: skills/core/implementation-planning/{LICENSE.txt,NOTICE.txt}
+
+4. skills/core/project-ideation (ADAPT — MIT)
+   Upstream 1: addyosmani/agent-skills (skills/idea-refine/SKILL.md)
+     Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
+   Upstream 2: obra/superpowers (skills/brainstorming/SKILL.md)
+     Commit: 22f0b463e7a5e579904dd6211a520321035526f7 | Copyright (c) 2025 Jesse Vincent
+   Texts: skills/core/project-ideation/{LICENSE.txt,NOTICE.txt}
+
+5. skills/core/requirement-analysis (ADAPT — MIT)
+   Upstream: addyosmani/agent-skills (skills/spec-driven-development/SKILL.md)
+   Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 | Copyright (c) 2025 Addy Osmani
+   Texts: skills/core/requirement-analysis/{LICENSE.txt,NOTICE.txt}

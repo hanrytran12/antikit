@@ -4,23 +4,23 @@
   "name": "Core Engineering",
   "description": "Foundational engineering workflow, ideation, architecture, planning, debugging, and review skills for Antigravity workspaces.",
   "skills": [
+    "architecture-decision",
     "code-review",
-    "project-ideation"
-  ],
-  "plannedSkills": [
+    "implementation-planning",
+    "project-ideation",
     "requirement-analysis",
     "system-design",
-    "implementation-planning",
-    "technical-research",
-    "systematic-debugging",
+    "technical-research"
+  ],
+  "plannedSkills": [
     "refactoring",
-    "testing-strategy",
-    "verification",
+    "security-review",
+    "systematic-debugging",
     "technical-documentation",
-    "architecture-decision",
-    "security-review"
+    "testing-strategy",
+    "verification"
   ],
   "requiredBundles": [],
   "v1Release": true,
-  "notes": "Phase 3B populates the two approved Core representative skills (project-ideation and code-review) in skills[]; remaining 10 distinct V1 core skills and shared security-review reference stay separated in plannedSkills until Phases 4-7 after Gate B approval."
+  "notes": "Phase 4A populates 7 of 12 owned Core V1 skills in skills[]; remaining 5 Core V1 skills land in Phase 4B and shared canonical security-review reference links in Phase 5B."
 }

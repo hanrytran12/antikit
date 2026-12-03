@@ -35,7 +35,7 @@ To gather early behavioral signal before Phase 4–7 bulk authoring without fabr
 - **Run IDs**: Baseline `0a0d6b68-cdc2-4ed4-ada2-8a1c24405039` vs. With-Skill `84ebb81b-3d37-40ce-ba46-606ab9781ffd`.
 - **Baseline Observation (Arm A)**: Correctly refused approval based on vague `"probably pass"` / `"looks clean"` claims in concise prose (partially confounded by workspace `AGENTS.md` evidence rules).
 - **With-Skill Observation (Arm B)**: Delivered the exact 5-section structured advisory review (`Review Scope & Status`, `Blocking Findings`, `Non-Blocking Findings`, `Test & Verification Audit`, `Advisory Review Recommendation`), explicitly separated unverified assumptions from verified code defects, explicitly required `git rev-parse HEAD` & `git status --short` cleanliness proof, classified `Blocking / Required — Verification Audit`, emitted `Blocked on Missing Verification Evidence`, and explicitly stated the read-only advisory vs. Harness V2 `npx harness gate` boundary.
-- **Observed Delta**: **Clear structural, audit-rigor, and Harness-boundary delta** over a already-cautious baseline.
+- **Observed Delta**: **Clear structural, audit-rigor, and Harness-boundary delta** over an already-cautious baseline.
 
 ## 3. Summary Scorecard (Preliminary Prompt-Supplied Only)
 

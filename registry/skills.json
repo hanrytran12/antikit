@@ -4,6 +4,65 @@
   "updatedAt": "2026-12-03",
   "skills": [
     {
+      "id": "architecture-decision",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": ["core"],
+      "canonicalPath": "skills/core/architecture-decision/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "PROCESS",
+      "strategy": "ADAPT",
+      "priority": "V1_P1",
+      "origin": {
+        "originType": "UPSTREAM_ADAPTED",
+        "repositories": [
+          "https://github.com/addyosmani/agent-skills"
+        ],
+        "sourcePaths": [
+          "skills/documentation-and-adrs/SKILL.md"
+        ],
+        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "modificationsSummary": [
+          "Extracted and expanded ADR authoring, existing-convention discovery, and immutable superseding lifecycle into an independent V1 skill per Gate A Decision A3",
+          "Added structured alternative trade-off matrix, two-way vs. one-way door reversibility analysis, revisit triggers, and Proposed -> Accepted human confirmation gate",
+          "Stripped README/API documentation sections (owned by technical-documentation) and CLAUDE.md references; offloaded templates to references/adr-template-and-lifecycle.md"
+        ]
+      },
+      "license": {
+        "spdx": "MIT",
+        "preserveUpstreamLicense": true,
+        "attributionRequired": true,
+        "licenseFilePath": "skills/core/architecture-decision/LICENSE.txt",
+        "noticeFilePath": "skills/core/architecture-decision/NOTICE.txt"
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 305,
+        "skillLines": 55,
+        "skillBytes": 5450,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2469
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "system-design",
+        "technical-research",
+        "technical-documentation"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
       "id": "code-review",
       "version": "0.1.0",
       "ownerBundle": "core",
@@ -120,6 +179,67 @@
       "status": "STATIC_VALIDATED"
     },
     {
+      "id": "implementation-planning",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": ["core"],
+      "canonicalPath": "skills/core/implementation-planning/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "PROCESS",
+      "strategy": "ADAPT",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "UPSTREAM_ADAPTED",
+        "repositories": [
+          "https://github.com/addyosmani/agent-skills",
+          "https://github.com/obra/superpowers"
+        ],
+        "sourcePaths": [
+          "skills/planning-and-task-breakdown/SKILL.md",
+          "skills/writing-plans/SKILL.md"
+        ],
+        "revision": "addyosmani/agent-skills@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74; obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7",
+        "modificationsSummary": [
+          "Synthesized dependency-graph ordering, vertical slicing, task right-sizing, exact file/interface mapping, review-focus edge cases, and self-review checklists into a concise PROCESS skill",
+          "Stripped superpowers:* orchestration hooks, git worktree mandates, /build CLI hooks, CLAUDE.md refs, and automatic git commit instructions",
+          "Added dual-profile support for Standalone plans and Antigravity Harness V2 plans/<feature-id>.md plus progressive reference templates"
+        ]
+      },
+      "license": {
+        "spdx": "MIT",
+        "preserveUpstreamLicense": true,
+        "attributionRequired": true,
+        "licenseFilePath": "skills/core/implementation-planning/LICENSE.txt",
+        "noticeFilePath": "skills/core/implementation-planning/NOTICE.txt"
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 294,
+        "skillLines": 57,
+        "skillBytes": 5681,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2881
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "requirement-analysis",
+        "system-design",
+        "testing-strategy"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
       "id": "project-ideation",
       "version": "0.1.0",
       "ownerBundle": "core",
@@ -177,6 +297,177 @@
         "requirement-analysis",
         "system-design",
         "technical-research"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "requirement-analysis",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": ["core"],
+      "canonicalPath": "skills/core/requirement-analysis/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "PROCESS",
+      "strategy": "ADAPT",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "UPSTREAM_ADAPTED",
+        "repositories": [
+          "https://github.com/addyosmani/agent-skills"
+        ],
+        "sourcePaths": [
+          "skills/spec-driven-development/SKILL.md"
+        ],
+        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "modificationsSummary": [
+          "Scoped strictly to requirement analysis, acyclic capability maps, testable acceptance criteria, Out-of-Scope/Deferred boundaries, and delta specs",
+          "Stripped /build command hooks, tasks/plan.md orchestration locks, and external ClaudeKit skill references",
+          "Added Antigravity negative triggers separating requirement-analysis from project-ideation, system-design, and implementation-planning, plus on-demand templates"
+        ]
+      },
+      "license": {
+        "spdx": "MIT",
+        "preserveUpstreamLicense": true,
+        "attributionRequired": true,
+        "licenseFilePath": "skills/core/requirement-analysis/LICENSE.txt",
+        "noticeFilePath": "skills/core/requirement-analysis/NOTICE.txt"
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 292,
+        "skillLines": 62,
+        "skillBytes": 6106,
+        "referenceCount": 1,
+        "totalReferenceBytes": 3269
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "project-ideation",
+        "system-design",
+        "implementation-planning"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "system-design",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": ["core"],
+      "canonicalPath": "skills/core/system-design/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "PROCESS",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+          "https://sre.google/sre-book/table-of-contents/"
+        ],
+        "sourcePaths": [
+          "Well-Architected Framework pillars and reliability principles",
+          "Google SRE reliability and failure-mode principles"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 300,
+        "skillLines": 62,
+        "skillBytes": 6766,
+        "referenceCount": 1,
+        "totalReferenceBytes": 3688
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "requirement-analysis",
+        "architecture-decision",
+        "implementation-planning"
+      ],
+      "status": "STATIC_VALIDATED"
+    },
+    {
+      "id": "technical-research",
+      "version": "0.1.0",
+      "ownerBundle": "core",
+      "bundles": ["core"],
+      "canonicalPath": "skills/core/technical-research/SKILL.md",
+      "layer": "L1_ENGINEERING",
+      "skillType": "PROCESS",
+      "strategy": "AUTHOR",
+      "priority": "V1_P0",
+      "origin": {
+        "originType": "ORIGINAL_ANTIKIT",
+        "repositories": [
+          "https://spdx.org/licenses/"
+        ],
+        "sourcePaths": [
+          "SPDX License List and primary-source technical verification methodology"
+        ],
+        "revision": "official-docs-2026-12-03",
+        "modificationsSummary": []
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "preserveUpstreamLicense": false,
+        "attributionRequired": false,
+        "licenseFilePath": null,
+        "noticeFilePath": null
+      },
+      "compatibility": {
+        "antigravity": "DOCS_VERIFIED",
+        "harnessCompatible": true,
+        "modelAgnostic": true,
+        "requiresScripts": false
+      },
+      "contextBudget": {
+        "descriptionChars": 311,
+        "skillLines": 62,
+        "skillBytes": 6075,
+        "referenceCount": 1,
+        "totalReferenceBytes": 2321
+      },
+      "evaluation": {
+        "staticStatus": "PASS",
+        "behavioralStatus": "NOT_RUN",
+        "scenarioPath": null,
+        "lastEvaluatedAt": null
+      },
+      "requiredSkills": [],
+      "relatedSkills": [
+        "project-ideation",
+        "architecture-decision",
+        "system-design"
       ],
       "status": "STATIC_VALIDATED"
     }
